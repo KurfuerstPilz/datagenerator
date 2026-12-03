@@ -7,8 +7,7 @@ DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 # Files to download
 FILES = [
-    "https://zenodo.org/records/6382482/files/debs2022-gc-trading-day-12-11-21.csv?download=1",
-    "https://zenodo.org/records/6382482/files/debs2022-gc-trading-day-13-11-21.csv?download=1"
+    "https://zenodo.org/records/6382482/files/debs2022-gc-trading-day-12-11-21.csv?download=1"
 ]
 
 def download_file(url):
