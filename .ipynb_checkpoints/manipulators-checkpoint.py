@@ -12,6 +12,7 @@ from aggregate import (
     get_variance,
     get_correlation,
 )
+import shutil
 
 def set_null_ratio(
     input_file,
@@ -608,3 +609,340 @@ def set_correlation(
         "output_variance": np.var(final_y, ddof=1),
         "output_file": str(output_path)
     }
+
+# Outer-loop controller for the dataset generator
+
+def generate_dataset(
+    input_file,
+    output_file,
+    *,
+    # Allowed absolute errors are required; their units are explained below.
+    null_ratio_tolerance,
+    average_tolerance,
+    variance_tolerance,
+    correlation_tolerance,
+    # Desired values. None means: preserve the value measured in the input.
+    target_null_ratio=None,
+    target_average=None,
+    target_variance=None,
+    target_correlation=None,
+    # Columns to which the transformations apply.
+    null_column="Delay",
+    average_column="Delay",
+    variance_column="Delay",
+    correlation_columns=("AirportTo", "AirportFrom"),
+    seed=43,
+):
+    """Generate one output dataset and validate all four target metrics.
+
+    Tolerances are absolute:
+      - null_ratio_tolerance: fraction (0.01 means one percentage point)
+      - average_tolerance: same unit as the average column
+      - variance_tolerance: squared unit of the variance column
+      - correlation_tolerance: absolute Pearson-correlation units
+
+    The output file is reset to a copy of the input at the start of each run.
+    The function applies each setter once and returns a validation report.
+    """
+
+    input_path = Path(input_file)
+    output_path = Path(output_file)
+
+    if not input_path.is_file():
+        raise FileNotFoundError(f"Input file not found: {input_file}")
+    if input_path.resolve() == output_path.resolve():
+        raise ValueError("Input and output files must be different")
+    if len(correlation_columns) != 2:
+        raise ValueError("correlation_columns must contain exactly two column names")
+
+    tolerances = {
+        "null_ratio": null_ratio_tolerance,
+        "average": average_tolerance,
+        "variance": variance_tolerance,
+        "correlation": correlation_tolerance,
+    }
+    for name, tolerance in tolerances.items():
+        if not np.isfinite(tolerance) or tolerance < 0:
+            raise ValueError(f"{name}_tolerance must be finite and non-negative")
+
+    # Read the reference data once. All None targets are derived from this file.
+    input_df = pd.read_csv(input_path)
+    column_x, column_y = correlation_columns
+
+    for column in (null_column, average_column, variance_column, column_x, column_y):
+        if column not in input_df.columns:
+            raise KeyError(f"Column '{column}' not found in input dataset")
+
+    targets = {
+        "null_ratio": (
+            get_null_ratio(input_df, null_column)
+            if target_null_ratio is None else target_null_ratio
+        ),
+        "average": (
+            get_average(input_df, average_column)
+            if target_average is None else target_average
+        ),
+        "variance": (
+            get_variance(input_df, variance_column)
+            if target_variance is None else target_variance
+        ),
+        "correlation": (
+            get_correlation(input_df, column_x, column_y)
+            if target_correlation is None else target_correlation
+        ),
+    }
+
+    for name, target in targets.items():
+        if not np.isfinite(target):
+            raise ValueError(
+                f"Target for {name} is not finite. Check the input column(s) "
+                "or provide an explicit target."
+            )
+
+    # Validate ranges before creating or modifying the output.
+    if not 0 <= targets["null_ratio"] <= 1:
+        raise ValueError("target_null_ratio must be between 0 and 1")
+    if not -1 <= targets["correlation"] <= 1:
+        raise ValueError("target_correlation must be between -1 and 1")
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(input_path, output_path)
+
+    setter_results = {}
+
+    # 1. Set NULL ratio.
+    setter_results["null_ratio"] = set_null_ratio(
+        input_path,
+        output_path,
+        column=null_column,
+        target_ratio=targets["null_ratio"],
+        seed=seed,
+    )
+
+    # 2. Set variance around the mean of the currently valid input/output rows.
+    #    target_average=None is intentional: the average is set separately below.
+    setter_results["variance"] = set_variance(
+        input_path,
+        output_path,
+        column=variance_column,
+        target_variance=targets["variance"],
+        target_average=None,
+        randomness=0.0,
+        seed=seed,
+    )
+
+    # 3. Apply the final average as a constant shift. randomness=0 disables
+    #    perturbations so they do not obscure the controller's tolerance check.
+    setter_results["average"] = set_average(
+        input_path,
+        output_path,
+        column=average_column,
+        target_average=targets["average"],
+        randomness=0.0,
+        seed=seed,
+    )
+
+    # 4. Set correlation after the single-column transformations.
+    setter_results["correlation"] = set_correlation(
+        input_path,
+        output_path,
+        column_x=column_x,
+        column_y=column_y,
+        target_correlation=targets["correlation"],
+        seed=seed,
+    )
+
+    # Measure the final output and check every target against its tolerance.
+    output_df = pd.read_csv(output_path)
+    actual = {
+        "null_ratio": get_null_ratio(output_df, null_column),
+        "average": get_average(output_df, average_column),
+        "variance": get_variance(output_df, variance_column),
+        "correlation": get_correlation(output_df, column_x, column_y),
+    }
+
+    checks = {
+        name: bool(
+            np.isfinite(actual[name])
+            and abs(float(actual[name]) - float(targets[name])) <= tolerances[name]
+        )
+        for name in targets
+    }
+
+    return {
+        "input_file": str(input_path),
+        "output_file": str(output_path),
+        "targets": targets,
+        "actual": actual,
+        "tolerances": tolerances,
+        "checks": checks,
+        "all_constraints_met": all(checks.values()),
+        "setter_results": setter_results,
+    }
+
+def generate_dataset_with_relaxed_tolerances(
+    input_file,
+    output_file,
+    *,
+    null_ratio_tolerance,
+    average_tolerance,
+    variance_tolerance,
+    correlation_tolerance,
+    target_null_ratio=None,
+    target_average=None,
+    target_variance=None,
+    target_correlation=None,
+    tolerance_increments=None,
+    max_attempts=10,
+    seed=43,
+    vary_seed=True,
+    null_column="Delay",
+    average_column="Delay",
+    variance_column="Delay",
+    correlation_columns=("AirportTo", "AirportFrom"),
+):
+    """Retry dataset generation while gradually relaxing validation tolerances.
+
+    Important: the tolerances passed to ``generate_dataset`` are validation
+    limits. They do not directly change how the setters transform the data.
+    Each attempt therefore starts again from the original input file. A new
+    seed is used on each attempt by default, allowing randomized setters (most
+    notably NULL-position selection) to produce a different candidate.
+
+    Tolerance growth is additive:
+        tolerance_i = initial_tolerance + i * tolerance_increment
+
+    ``tolerance_increments`` is an optional dictionary with keys
+    ``null_ratio``, ``average``, ``variance`` and ``correlation``. When omitted
+    for a metric, its increment defaults to its initial tolerance. If the
+    initial tolerance is zero, an increment must be supplied explicitly
+    (positive to relax it, or zero to keep it strict).
+
+    Returns the same validation information as ``generate_dataset``, plus:
+      - converged: whether an attempt met every constraint
+      - attempts: number of attempts performed
+      - tolerance_at_success: tolerances accepted on the successful attempt,
+        or None if no attempt succeeded
+      - last_tolerances_tried: tolerances used on the final attempt
+      - absolute_errors: absolute difference between each actual and target
+      - attempt_history: compact summary of every attempt
+
+    If all attempts fail, ``output_file`` contains the dataset from the final
+    attempt. The function does not claim that a failed run is a valid result.
+    """
+
+    if isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or max_attempts < 1:
+        raise ValueError("max_attempts must be a positive integer")
+
+    initial_tolerances = {
+        "null_ratio": null_ratio_tolerance,
+        "average": average_tolerance,
+        "variance": variance_tolerance,
+        "correlation": correlation_tolerance,
+    }
+
+    for name, value in initial_tolerances.items():
+        if not np.isfinite(value) or value < 0:
+            raise ValueError(f"Initial {name} tolerance must be finite and non-negative")
+
+    if tolerance_increments is None:
+        tolerance_increments = {}
+    elif not isinstance(tolerance_increments, dict):
+        raise TypeError("tolerance_increments must be a dictionary")
+
+    unknown_metrics = set(tolerance_increments) - set(initial_tolerances)
+    if unknown_metrics:
+        raise ValueError(
+            "Unknown tolerance increment keys: "
+            + ", ".join(sorted(unknown_metrics))
+        )
+
+    increments = {}
+    for name, initial_value in initial_tolerances.items():
+        if name in tolerance_increments:
+            increment = tolerance_increments[name]
+        else:
+            increment = initial_value
+            if initial_value == 0:
+                raise ValueError(
+                    f"The initial {name} tolerance is zero. Provide an explicit "
+                    f"tolerance_increments['{name}'] value (use 0 to keep it strict)."
+                )
+
+        if not np.isfinite(increment) or increment < 0:
+            raise ValueError(
+                f"The {name} tolerance increment must be finite and non-negative"
+            )
+        increments[name] = float(increment)
+
+    attempt_history = []
+    last_report = None
+
+    for attempt_index in range(max_attempts):
+        current_tolerances = {
+            name: float(initial_tolerances[name])
+                  + attempt_index * increments[name]
+            for name in initial_tolerances
+        }
+        current_seed = seed + attempt_index if vary_seed else seed
+
+        # generate_dataset copies input_file over output_file at the beginning
+        # of every call, so each attempt is independent of previous attempts.
+        last_report = generate_dataset(
+            input_file,
+            output_file,
+            null_ratio_tolerance=current_tolerances["null_ratio"],
+            average_tolerance=current_tolerances["average"],
+            variance_tolerance=current_tolerances["variance"],
+            correlation_tolerance=current_tolerances["correlation"],
+            target_null_ratio=target_null_ratio,
+            target_average=target_average,
+            target_variance=target_variance,
+            target_correlation=target_correlation,
+            null_column=null_column,
+            average_column=average_column,
+            variance_column=variance_column,
+            correlation_columns=correlation_columns,
+            seed=current_seed,
+        )
+
+        absolute_errors = {
+            name: abs(float(last_report["actual"][name]) - float(last_report["targets"][name]))
+            for name in initial_tolerances
+        }
+
+        attempt_summary = {
+            "attempt": attempt_index + 1,
+            "seed": current_seed,
+            "tolerances": current_tolerances.copy(),
+            "absolute_errors": absolute_errors.copy(),
+            "checks": last_report["checks"].copy(),
+            "all_constraints_met": last_report["all_constraints_met"],
+        }
+        attempt_history.append(attempt_summary)
+
+        if last_report["all_constraints_met"]:
+            last_report.update({
+                "converged": True,
+                "attempts": attempt_index + 1,
+                "seed_used": current_seed,
+                "absolute_errors": absolute_errors,
+                "tolerance_at_success": current_tolerances.copy(),
+                "last_tolerances_tried": current_tolerances.copy(),
+                "tolerance_increments": increments.copy(),
+                "attempt_history": attempt_history,
+            })
+            return last_report
+
+    # No candidate met all constraints within the configured attempt budget.
+    last_report.update({
+        "converged": False,
+        "attempts": max_attempts,
+        "seed_used": current_seed,
+        "absolute_errors": absolute_errors,
+        "tolerance_at_success": None,
+        "last_tolerances_tried": current_tolerances.copy(),
+        "tolerance_increments": increments.copy(),
+        "attempt_history": attempt_history,
+    })
+    return last_report
