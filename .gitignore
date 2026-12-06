@@ -1,5 +1,11 @@
+# Ignore venv and intellij metadata
 .venv/
 .idea/
+# Ignore cahces and checkpoints related to python and jupyter notebook
 __pycache__/
 .ipynb_checkpoints/
+# Ignore models as most of them are too large for git
 *.bif
+# Ignore zenodo trade files
+debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
+
