@@ -1,0 +1,376 @@
+2026-12-06 03:03:15,519 - INFO - ======================================================================
+2026-12-06 03:03:15,519 - INFO - STARTING COMPLETE EXPERIMENT
+2026-12-06 03:03:15,519 - INFO - ======================================================================
+2026-12-06 03:03:15,519 - INFO - Starting dataset directory: ycsb_dataset
+2026-12-06 03:03:15,520 - INFO - Found 1 CSV files in ycsb_dataset
+2026-12-06 03:03:15,520 - INFO - ======================================================================
+2026-12-06 03:03:15,520 - INFO - PROCESSING CSV: ycsb_dataset/ycsb_dataset.csv
+2026-12-06 03:03:15,520 - INFO - ======================================================================
+2026-12-06 03:03:16,041 - INFO - Dataset contains 100000 observations and 11 columns.
+2026-12-06 03:03:16,074 - INFO - Starting configuration 1/3 | max_parents=1 | training_size=1000 | dataset=ycsb_dataset
+2026-12-06 03:03:16,075 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:03:16,075 - INFO - STARTING TRAINING STEP
+2026-12-06 03:03:16,075 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-06 03:03:16,075 - INFO - Dataset directory: ycsb_dataset
+2026-12-06 03:03:16,075 - INFO - Filename: ycsb_dataset
+2026-12-06 03:03:16,075 - INFO - Training configuration: 1/3
+2026-12-06 03:03:16,075 - INFO - Training observations: 1000
+2026-12-06 03:03:16,075 - INFO - Available observations: 100000
+2026-12-06 03:03:16,075 - INFO - Number of columns: 11
+2026-12-06 03:03:16,075 - INFO - Maximum allowed parents: 1
+2026-12-06 03:03:16,075 - INFO - Training data shape: (1000, 11)
+2026-12-06 03:03:16,075 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:03:16,075 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:03:16,075 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:03:16,086 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-06 03:03:17,703 - INFO - TRAINING FINISHED | Dataset: ycsb_dataset | Observations: 1000 | Max parents: 1 | Duration: 1.63 seconds.
+2026-12-06 03:03:18,060 - WARNING - Probability values don't exactly sum to 1. Differ by: -4.440892098500626e-16. Adjusting values.
+2026-12-06 03:03:18,926 - INFO - GENERATION FINISHED | Dataset: ycsb_dataset | Generated observations: 1000 | Duration: 1.22 seconds.
+2026-12-06 03:03:18,955 - INFO - MODEL SAVED: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:03:18,955 - INFO - SYNTHETIC DATA SAVED: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:03:18,955 - INFO - Starting configuration 2/3 | max_parents=1 | training_size=5000 | dataset=ycsb_dataset
+2026-12-06 03:03:18,956 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:03:18,956 - INFO - STARTING TRAINING STEP
+2026-12-06 03:03:18,956 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-06 03:03:18,956 - INFO - Dataset directory: ycsb_dataset
+2026-12-06 03:03:18,956 - INFO - Filename: ycsb_dataset
+2026-12-06 03:03:18,956 - INFO - Training configuration: 2/3
+2026-12-06 03:03:18,956 - INFO - Training observations: 5000
+2026-12-06 03:03:18,956 - INFO - Available observations: 100000
+2026-12-06 03:03:18,956 - INFO - Number of columns: 11
+2026-12-06 03:03:18,956 - INFO - Maximum allowed parents: 1
+2026-12-06 03:03:18,956 - INFO - Training data shape: (5000, 11)
+2026-12-06 03:03:18,956 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_5000.bif
+2026-12-06 03:03:18,956 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_5000.csv
+2026-12-06 03:03:18,956 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:03:18,992 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-06 03:03:54,355 - INFO - TRAINING FINISHED | Dataset: ycsb_dataset | Observations: 5000 | Max parents: 1 | Duration: 35.40 seconds.
+2026-12-06 03:03:57,187 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:04:02,023 - INFO - GENERATION FINISHED | Dataset: ycsb_dataset | Generated observations: 1000 | Duration: 7.67 seconds.
+2026-12-06 03:04:02,033 - INFO - MODEL SAVED: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_5000.bif
+2026-12-06 03:04:02,033 - INFO - SYNTHETIC DATA SAVED: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_5000.csv
+2026-12-06 03:04:02,033 - INFO - Starting configuration 3/3 | max_parents=1 | training_size=10000 | dataset=ycsb_dataset
+2026-12-06 03:04:02,037 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:04:02,037 - INFO - STARTING TRAINING STEP
+2026-12-06 03:04:02,037 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-06 03:04:02,037 - INFO - Dataset directory: ycsb_dataset
+2026-12-06 03:04:02,037 - INFO - Filename: ycsb_dataset
+2026-12-06 03:04:02,037 - INFO - Training configuration: 3/3
+2026-12-06 03:04:02,037 - INFO - Training observations: 10000
+2026-12-06 03:04:02,037 - INFO - Available observations: 100000
+2026-12-06 03:04:02,037 - INFO - Number of columns: 11
+2026-12-06 03:04:02,037 - INFO - Maximum allowed parents: 1
+2026-12-06 03:04:02,037 - INFO - Training data shape: (10000, 11)
+2026-12-06 03:04:02,037 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_10000.bif
+2026-12-06 03:04:02,037 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_10000.csv
+2026-12-06 03:04:02,037 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:04:02,107 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-06 03:09:28,790 - INFO - ======================================================================
+2026-12-06 03:09:28,791 - INFO - STARTING COMPLETE EXPERIMENT
+2026-12-06 03:09:28,791 - INFO - ======================================================================
+2026-12-06 03:09:28,791 - INFO - Starting dataset directory: ycsb_dataset
+2026-12-06 03:09:28,791 - INFO - Found 1 CSV files in ycsb_dataset
+2026-12-06 03:09:28,791 - INFO - ======================================================================
+2026-12-06 03:09:28,791 - INFO - PROCESSING CSV: ycsb_dataset/ycsb_dataset.csv
+2026-12-06 03:09:28,791 - INFO - ======================================================================
+2026-12-06 03:09:29,324 - INFO - Dataset contains 100000 observations and 11 columns.
+2026-12-06 03:09:29,361 - INFO - Starting configuration 1/2 | max_parents=1 | training_size=1000 | dataset=ycsb_dataset
+2026-12-06 03:09:29,361 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:09:29,361 - INFO - STARTING TRAINING STEP
+2026-12-06 03:09:29,361 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-06 03:09:29,361 - INFO - Dataset directory: ycsb_dataset
+2026-12-06 03:09:29,361 - INFO - Filename: ycsb_dataset
+2026-12-06 03:09:29,362 - INFO - Training configuration: 1/2
+2026-12-06 03:09:29,362 - INFO - Training observations: 1000
+2026-12-06 03:09:29,362 - INFO - Available observations: 100000
+2026-12-06 03:09:29,362 - INFO - Number of columns: 11
+2026-12-06 03:09:29,362 - INFO - Maximum allowed parents: 1
+2026-12-06 03:09:29,362 - INFO - Training data shape: (1000, 11)
+2026-12-06 03:09:29,362 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:09:29,362 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:09:29,362 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:09:29,378 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-06 03:09:31,119 - INFO - TRAINING FINISHED | Dataset: ycsb_dataset | Observations: 1000 | Max parents: 1 | Duration: 1.76 seconds.
+2026-12-06 03:09:31,573 - WARNING - Probability values don't exactly sum to 1. Differ by: -4.440892098500626e-16. Adjusting values.
+2026-12-06 03:09:32,424 - INFO - GENERATION FINISHED | Dataset: ycsb_dataset | Generated observations: 1000 | Duration: 1.30 seconds.
+2026-12-06 03:09:32,451 - INFO - MODEL SAVED: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:09:32,452 - INFO - SYNTHETIC DATA SAVED: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:09:32,452 - INFO - Starting configuration 2/2 | max_parents=1 | training_size=5000 | dataset=ycsb_dataset
+2026-12-06 03:09:32,453 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:09:32,453 - INFO - STARTING TRAINING STEP
+2026-12-06 03:09:32,453 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-06 03:09:32,453 - INFO - Dataset directory: ycsb_dataset
+2026-12-06 03:09:32,453 - INFO - Filename: ycsb_dataset
+2026-12-06 03:09:32,453 - INFO - Training configuration: 2/2
+2026-12-06 03:09:32,453 - INFO - Training observations: 5000
+2026-12-06 03:09:32,453 - INFO - Available observations: 100000
+2026-12-06 03:09:32,453 - INFO - Number of columns: 11
+2026-12-06 03:09:32,453 - INFO - Maximum allowed parents: 1
+2026-12-06 03:09:32,453 - INFO - Training data shape: (5000, 11)
+2026-12-06 03:09:32,453 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_5000.bif
+2026-12-06 03:09:32,453 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_5000.csv
+2026-12-06 03:09:32,453 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:09:32,490 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-06 03:10:09,681 - INFO - TRAINING FINISHED | Dataset: ycsb_dataset | Observations: 5000 | Max parents: 1 | Duration: 37.23 seconds.
+2026-12-06 03:10:12,410 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:10:17,347 - INFO - GENERATION FINISHED | Dataset: ycsb_dataset | Generated observations: 1000 | Duration: 7.67 seconds.
+2026-12-06 03:10:17,626 - INFO - MODEL SAVED: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_5000.bif
+2026-12-06 03:10:17,626 - INFO - SYNTHETIC DATA SAVED: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_5000.csv
+2026-12-06 03:10:17,666 - INFO - Finished dataset directory: ycsb_dataset
+2026-12-06 03:10:17,666 - INFO - Starting dataset directory: usp_ds_starlight
+2026-12-06 03:10:17,668 - INFO - Found 1 CSV files in usp_ds_starlight
+2026-12-06 03:10:17,668 - INFO - ======================================================================
+2026-12-06 03:10:17,668 - INFO - PROCESSING CSV: usp_ds_starlight/StarLightCurves.csv
+2026-12-06 03:10:17,668 - INFO - ======================================================================
+2026-12-06 03:10:17,836 - INFO - Dataset contains 9235 observations and 1025 columns.
+2026-12-06 03:10:17,859 - INFO - Starting configuration 1/2 | max_parents=1 | training_size=1000 | dataset=StarLightCurves
+2026-12-06 03:10:17,860 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:10:17,860 - INFO - STARTING TRAINING STEP
+2026-12-06 03:10:17,860 - INFO - Dataset: usp_ds_starlight/StarLightCurves.csv
+2026-12-06 03:10:17,860 - INFO - Dataset directory: usp_ds_starlight
+2026-12-06 03:10:17,860 - INFO - Filename: StarLightCurves
+2026-12-06 03:10:17,860 - INFO - Training configuration: 1/2
+2026-12-06 03:10:17,860 - INFO - Training observations: 1000
+2026-12-06 03:10:17,860 - INFO - Available observations: 9235
+2026-12-06 03:10:17,860 - INFO - Number of columns: 1025
+2026-12-06 03:10:17,860 - INFO - Maximum allowed parents: 1
+2026-12-06 03:10:17,860 - INFO - Training data shape: (1000, 1025)
+2026-12-06 03:10:17,860 - INFO - Model output: usp_ds_starlight/StarLightCurves_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:10:17,860 - INFO - Synthetic output: usp_ds_starlight/output_data/StarLightCurves_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:10:17,860 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:10:17,884 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'0.5373': 'N', '0.5311': 'N', '0.5285': 'N', '0.5294': 'N', '0.5336': 'N', '0.5409': 'N', '0.5511': 'N', '0.564': 'N', '0.5796': 'N', '0.5976': 'N', '0.6179': 'N', '0.6402': 'N', '0.6644': 'N', '0.6904': 'N', '0.718': 'N', '0.747': 'N', '0.7773': 'N', '0.8086': 'N', '0.8408': 'N', '0.8737': 'N', '0.9072': 'N', '0.9411': 'N', '0.9752': 'N', '1.0094': 'N', '1.0434': 'N', '1.0772': 'N', '1.1105': 'N', '1.1423': 'N', '1.173': 'N', '1.2023': 'N', '1.2302': 'N', '1.2564': 'N', '1.2807': 'N', '1.3031': 'N', '1.3235': 'N', '1.3416': 'N', '1.3573': 'N', '1.3707': 'N', '1.3817': 'N', '1.3901': 'N', '1.396': 'N', '1.3993': 'N', '1.4': 'N', '1.3982': 'N', '1.3939': 'N', '1.3871': 'N', '1.3779': 'N', '1.3664': 'N', '1.3527': 'N', '1.337': 'N', '1.3194': 'N', '1.3001': 'N', '1.2792': 'N', '1.2569': 'N', '1.2334': 'N', '1.2089': 'N', '1.1836': 'N', '1.1577': 'N', '1.1313': 'N', '1.1048': 'N', '1.0781': 'N', '1.0517': 'N', '1.0256': 'N', '1': 'N', '0.9751': 'N', '0.9511': 'N', '0.928': 'N', '0.9062': 'N', '0.8857': 'N', '0.8665': 'N', '0.8489': 'N', '0.833': 'N', '0.8187': 'N', '0.8061': 'N', '0.7953': 'N', '0.7863': 'N', '0.7791': 'N', '0.7736': 'N', '0.7698': 'N', '0.7677': 'N', '0.7672': 'N', '0.7683': 'N', '0.7708': 'N', '0.7746': 'N', '0.7796': 'N', '0.7857': 'N', '0.7928': 'N', '0.8008': 'N', '0.8095': 'N', '0.8189': 'N', '0.8287': 'N', '0.8389': 'N', '0.8494': 'N', '0.8599': 'N', '0.8705': 'N', '0.881': 'N', '0.8913': 'N', '0.9014': 'N', '0.9111': 'N', '0.9204': 'N', '0.9292': 'N', '0.9376': 'N', '0.9455': 'N', '0.9528': 'N', '0.9596': 'N', '0.9658': 'N', '0.9714': 'N', '0.9764': 'N', '0.9809': 'N', '0.9849': 'N', '0.9884': 'N', '0.9915': 'N', '0.9942': 'N', '0.9965': 'N', '0.9986': 'N', '1.0005': 'N', '1.0023': 'N', '1.004': 'N', '1.0057': 'N', '1.0074': 'N', '1.0093': 'N', '1.0114': 'N', '1.0137': 'N', '1.0162': 'N', '1.0191': 'N', '1.0223': 'N', '1.0259': 'N', '1.0299': 'N', '1.0343': 'N', '1.0393': 'N', '1.0446': 'N', '1.0505': 'N', '1.0568': 'N', '1.0636': 'N', '1.0709': 'N', '1.0786': 'N', '1.0867': 'N', '1.0952': 'N', '1.1041': 'N', '1.1134': 'N', '1.123': 'N', '1.133': 'N', '1.1433': 'N', '1.1538': 'N', '1.1646': 'N', '1.1756': 'N', '1.1869': 'N', '1.1982': 'N', '1.2098': 'N', '1.2214': 'N', '1.2331': 'N', '1.2449': 'N', '1.2567': 'N', '1.2685': 'N', '1.2802': 'N', '1.2919': 'N', '1.3035': 'N', '1.3149': 'N', '1.3262': 'N', '1.3372': 'N', '1.3481': 'N', '1.3586': 'N', '1.3689': 'N', '1.3788': 'N', '1.3884': 'N', '1.3976': 'N', '1.4064': 'N', '1.4147': 'N', '1.4225': 'N', '1.4299': 'N', '1.4367': 'N', '1.443': 'N', '1.4487': 'N', '1.4537': 'N', '1.4582': 'N', '1.462': 'N', '1.4652': 'N', '1.4677': 'N', '1.4695': 'N', '1.4707': 'N', '1.4712': 'N', '1.4711': 'N', '1.4702': 'N', '1.4687': 'N', '1.4665': 'N', '1.4636': 'N', '1.46': 'N', '1.4558': 'N', '1.4508': 'N', '1.4453': 'N', '1.4392': 'N', '1.4325': 'N', '1.4252': 'N', '1.4174': 'N', '1.4091': 'N', '1.4003': 'N', '1.3909': 'N', '1.3812': 'N', '1.3709': 'N', '1.3603': 'N', '1.3493': 'N', '1.3379': 'N', '1.3262.1': 'N', '1.3142': 'N', '1.3019': 'N', '1.2895': 'N', '1.2768': 'N', '1.2641': 'N', '1.2512': 'N', '1.2384': 'N', '1.2257': 'N', '1.2131': 'N', '1.2008': 'N', '1.1887': 'N', '1.1771': 'N', '1.166': 'N', '1.1554': 'N', '1.1456': 'N', '1.1365': 'N', '1.1282': 'N', '1.1209': 'N', '1.1147': 'N', '1.1095': 'N', '1.1055': 'N', '1.1028': 'N', '1.1014': 'N', '1.1014.1': 'N', '1.1027': 'N', '1.1056': 'N', '1.1099': 'N', '1.1156': 'N', '1.1229': 'N', '1.1315': 'N', '1.1414': 'N', '1.1527': 'N', '1.1651': 'N', '1.1786': 'N', '1.193': 'N', '1.2084': 'N', '1.2245': 'N', '1.2413': 'N', '1.2585': 'N', '1.276': 'N', '1.2936': 'N', '1.311': 'N', '1.3281': 'N', '1.3446': 'N', '1.3605': 'N', '1.3753': 'N', '1.3891': 'N', '1.4016': 'N', '1.4126': 'N', '1.422': 'N', '1.4296': 'N', '1.4354': 'N', '1.4391': 'N', '1.4408': 'N', '1.4405': 'N', '1.4379': 'N', '1.4333': 'N', '1.4265': 'N', '1.4176': 'N', '1.4067': 'N', '1.394': 'N', '1.3794': 'N', '1.3631': 'N', '1.3453': 'N', '1.3262.2': 'N', '1.3059': 'N', '1.2846': 'N', '1.2625': 'N', '1.2399': 'N', '1.2169': 'N', '1.1938': 'N', '1.1709': 'N', '1.1482': 'N', '1.1261': 'N', '1.1048.1': 'N', '1.0844': 'N', '1.0652': 'N', '1.0473': 'N', '1.0308': 'N', '1.0159': 'N', '1.0028': 'N', '0.9914': 'N', '0.9818': 'N', '0.9743': 'N', '0.9687': 'N', '0.965': 'N', '0.9634': 'N', '0.9637': 'N', '0.9659': 'N', '0.9698': 'N', '0.9754': 'N', '0.9826': 'N', '0.9911': 'N', '1.0008': 'N', '1.0117': 'N', '1.0234': 'N', '1.036': 'N', '1.0491': 'N', '1.0627': 'N', '1.0765': 'N', '1.0904': 'N', '1.1043': 'N', '1.1179': 'N', '1.1311': 'N', '1.1439': 'N', '1.1559': 'N', '1.1673': 'N', '1.1778': 'N', '1.1873': 'N', '1.1959': 'N', '1.2033': 'N', '1.2097': 'N', '1.2149': 'N', '1.2189': 'N', '1.2218': 'N', '1.2234': 'N', '1.2239': 'N', '1.2233': 'N', '1.2215': 'N', '1.2187': 'N', '1.2148': 'N', '1.21': 'N', '1.2042': 'N', '1.1976': 'N', '1.1902': 'N', '1.182': 'N', '1.1732': 'N', '1.1638': 'N', '1.1538.1': 'N', '1.1433.1': 'N', '1.1324': 'N', '1.121': 'N', '1.1093': 'N', '1.0973': 'N', '1.085': 'N', '1.0724': 'N', '1.0596': 'N', '1.0466': 'N', '1.0333': 'N', '1.0198': 'N', '1.0062': 'N', '0.9923': 'N', '0.9782': 'N', '0.9639': 'N', '0.9493': 'N', '0.9346': 'N', '0.9197': 'N', '0.9046': 'N', '0.8893': 'N', '0.8738': 'N', '0.8581': 'N', '0.8422': 'N', '0.8262': 'N', '0.81': 'N', '0.7937': 'N', '0.7773.1': 'N', '0.7608': 'N', '0.7443': 'N', '0.7278': 'N', '0.7114': 'N', '0.695': 'N', '0.6788': 'N', '0.6627': 'N', '0.6469': 'N', '0.6314': 'N', '0.6161': 'N', '0.6012': 'N', '0.5868': 'N', '0.5727': 'N', '0.5592': 'N', '0.5462': 'N', '0.5338': 'N', '0.522': 'N', '0.5109': 'N', '0.5004': 'N', '0.4905': 'N', '0.4813': 'N', '0.4728': 'N', '0.465': 'N', '0.4579': 'N', '0.4514': 'N', '0.4455': 'N', '0.4402': 'N', '0.4355': 'N', '0.4312': 'N', '0.4275': 'N', '0.4242': 'N', '0.4213': 'N', '0.4187': 'N', '0.4164': 'N', '0.4144': 'N', '0.4125': 'N', '0.4107': 'N', '0.4089': 'N', '0.4071': 'N', '0.4053': 'N', '0.4034': 'N', '0.4013': 'N', '0.399': 'N', '0.3965': 'N', '0.3937': 'N', '0.3906': 'N', '0.3872': 'N', '0.3835': 'N', '0.3794': 'N', '0.3749': 'N', '0.3701': 'N', '0.3648': 'N', '0.3592': 'N', '0.3531': 'N', '0.3466': 'N', '0.3397': 'N', '0.3325': 'N', '0.3249': 'N', '0.3169': 'N', '0.3086': 'N', '0.2999': 'N', '0.2908': 'N', '0.2814': 'N', '0.2717': 'N', '0.2616': 'N', '0.2511': 'N', '0.2402': 'N', '0.2288': 'N', '0.2171': 'N', '0.2048': 'N', '0.1921': 'N', '0.1789': 'N', '0.1651': 'N', '0.1508': 'N', '0.1358': 'N', '0.1203': 'N', '0.104': 'N', '0.087203': 'N', '0.069603': 'N', '0.051403': 'N', '0.032503': 'N', '0.013003': 'N', '-0.0071969': 'N', '-0.028097': 'N', '-0.049597': 'N', '-0.071697': 'N', '-0.094397': 'N', '-0.1175': 'N', '-0.1411': 'N', '-0.1651': 'N', '-0.1893': 'N', '-0.2139': 'N', '-0.2385': 'N', '-0.2633': 'N', '-0.288': 'N', '-0.3126': 'N', '-0.337': 'N', '-0.3611': 'N', '-0.3848': 'N', '-0.4081': 'N', '-0.4308': 'N', '-0.4528': 'N', '-0.4742': 'N', '-0.4947': 'N', '-0.5144': 'N', '-0.5332': 'N', '-0.551': 'N', '-0.5677': 'N', '-0.5834': 'N', '-0.598': 'N', '-0.6117': 'N', '-0.6243': 'N', '-0.6359': 'N', '-0.6466': 'N', '-0.6564': 'N', '-0.6654': 'N', '-0.6735': 'N', '-0.681': 'N', '-0.6878': 'N', '-0.6941': 'N', '-0.6999': 'N', '-0.7052': 'N', '-0.7103': 'N', '-0.7151': 'N', '-0.7197': 'N', '-0.7242': 'N', '-0.7287': 'N', '-0.7332': 'N', '-0.7378': 'N', '-0.7425': 'N', '-0.7474': 'N', '-0.7525': 'N', '-0.7579': 'N', '-0.7635': 'N', '-0.7695': 'N', '-0.7757': 'N', '-0.7823': 'N', '-0.7892': 'N', '-0.7963': 'N', '-0.8037': 'N', '-0.8114': 'N', '-0.8193': 'N', '-0.8273': 'N', '-0.8356': 'N', '-0.844': 'N', '-0.8525': 'N', '-0.861': 'N', '-0.8696': 'N', '-0.8782': 'N', '-0.8867': 'N', '-0.8951': 'N', '-0.9033': 'N', '-0.9114': 'N', '-0.9193': 'N', '-0.927': 'N', '-0.9344': 'N', '-0.9415': 'N', '-0.9483': 'N', '-0.9549': 'N', '-0.9611': 'N', '-0.9669': 'N', '-0.9725': 'N', '-0.9777': 'N', '-0.9826': 'N', '-0.9871': 'N', '-0.9912': 'N', '-0.995': 'N', '-0.9984': 'N', '-1.0014': 'N', '-1.0041': 'N', '-1.0063': 'N', '-1.0081': 'N', '-1.0096': 'N', '-1.0106': 'N', '-1.0112': 'N', '-1.0114': 'N', '-1.0112.1': 'N', '-1.0106.1': 'N', '-1.0096.1': 'N', '-1.0082': 'N', '-1.0064': 'N', '-1.0042': 'N', '-1.0016': 'N', '-0.9986': 'N', '-0.9953': 'N', '-0.9917': 'N', '-0.9878': 'N', '-0.9836': 'N', '-0.9792': 'N', '-0.9745': 'N', '-0.9696': 'N', '-0.9646': 'N', '-0.9595': 'N', '-0.9544': 'N', '-0.9493': 'N', '-0.9442': 'N', '-0.9392': 'N', '-0.9344.1': 'N', '-0.9297': 'N', '-0.9254': 'N', '-0.9213': 'N', '-0.9176': 'N', '-0.9142': 'N', '-0.9113': 'N', '-0.9089': 'N', '-0.907': 'N', '-0.9056': 'N', '-0.9047': 'N', '-0.9045': 'N', '-0.9048': 'N', '-0.9056.1': 'N', '-0.9071': 'N', '-0.9091': 'N', '-0.9117': 'N', '-0.9149': 'N', '-0.9186': 'N', '-0.9229': 'N', '-0.9276': 'N', '-0.9328': 'N', '-0.9385': 'N', '-0.9447': 'N', '-0.9512': 'N', '-0.9581': 'N', '-0.9653': 'N', '-0.9729': 'N', '-0.9807': 'N', '-0.9887': 'N', '-0.997': 'N', '-1.0054': 'N', '-1.0141': 'N', '-1.0228': 'N', '-1.0318': 'N', '-1.0408': 'N', '-1.0499': 'N', '-1.0592': 'N', '-1.0686': 'N', '-1.0781': 'N', '-1.0877': 'N', '-1.0975': 'N', '-1.1074': 'N', '-1.1174': 'N', '-1.1276': 'N', '-1.138': 'N', '-1.1487': 'N', '-1.1595': 'N', '-1.1706': 'N', '-1.1819': 'N', '-1.1935': 'N', '-1.2054': 'N', '-1.2175': 'N', '-1.2299': 'N', '-1.2425': 'N', '-1.2553': 'N', '-1.2683': 'N', '-1.2815': 'N', '-1.2947': 'N', '-1.3081': 'N', '-1.3216': 'N', '-1.335': 'N', '-1.3484': 'N', '-1.3617': 'N', '-1.3748': 'N', '-1.3878': 'N', '-1.4004': 'N', '-1.4128': 'N', '-1.4247': 'N', '-1.4362': 'N', '-1.4472': 'N', '-1.4576': 'N', '-1.4674': 'N', '-1.4765': 'N', '-1.4848': 'N', '-1.4923': 'N', '-1.499': 'N', '-1.5049': 'N', '-1.5098': 'N', '-1.5137': 'N', '-1.5168': 'N', '-1.5189': 'N', '-1.5201': 'N', '-1.5204': 'N', '-1.5198': 'N', '-1.5183': 'N', '-1.5161': 'N', '-1.5131': 'N', '-1.5094': 'N', '-1.505': 'N', '-1.5001': 'N', '-1.4945': 'N', '-1.4885': 'N', '-1.4821': 'N', '-1.4754': 'N', '-1.4684': 'N', '-1.4612': 'N', '-1.4539': 'N', '-1.4464': 'N', '-1.439': 'N', '-1.4316': 'N', '-1.4242': 'N', '-1.4169': 'N', '-1.4098': 'N', '-1.4028': 'N', '-1.3959': 'N', '-1.3893': 'N', '-1.3828': 'N', '-1.3766': 'N', '-1.3706': 'N', '-1.3648': 'N', '-1.3593': 'N', '-1.3539': 'N', '-1.3488': 'N', '-1.3438': 'N', '-1.339': 'N', '-1.3343': 'N', '-1.3298': 'N', '-1.3254': 'N', '-1.3211': 'N', '-1.3169': 'N', '-1.3127': 'N', '-1.3086': 'N', '-1.3046': 'N', '-1.3007': 'N', '-1.2968': 'N', '-1.293': 'N', '-1.2893': 'N', '-1.2858': 'N', '-1.2824': 'N', '-1.2792': 'N', '-1.2763': 'N', '-1.2736': 'N', '-1.2712': 'N', '-1.2693': 'N', '-1.2677': 'N', '-1.2666': 'N', '-1.2661': 'N', '-1.2661.1': 'N', '-1.2667': 'N', '-1.2679': 'N', '-1.2698': 'N', '-1.2724': 'N', '-1.2757': 'N', '-1.2799': 'N', '-1.2848': 'N', '-1.2906': 'N', '-1.2971': 'N', '-1.3045': 'N', '-1.3126': 'N', '-1.3215': 'N', '-1.3311': 'N', '-1.3415': 'N', '-1.3524': 'N', '-1.3639': 'N', '-1.376': 'N', '-1.3885': 'N', '-1.4014': 'N', '-1.4147': 'N', '-1.4282': 'N', '-1.4419': 'N', '-1.4557': 'N', '-1.4695': 'N', '-1.4832': 'N', '-1.4968': 'N', '-1.5101': 'N', '-1.5231': 'N', '-1.5357': 'N', '-1.5478': 'N', '-1.5594': 'N', '-1.5703': 'N', '-1.5804': 'N', '-1.5898': 'N', '-1.5984': 'N', '-1.6061': 'N', '-1.6129': 'N', '-1.6188': 'N', '-1.6236': 'N', '-1.6273': 'N', '-1.63': 'N', '-1.6315': 'N', '-1.6318': 'N', '-1.6309': 'N', '-1.6287': 'N', '-1.6253': 'N', '-1.6206': 'N', '-1.6147': 'N', '-1.6074': 'N', '-1.5989': 'N', '-1.5891': 'N', '-1.578': 'N', '-1.5658': 'N', '-1.5524': 'N', '-1.5378': 'N', '-1.5222': 'N', '-1.5056': 'N', '-1.488': 'N', '-1.4695.1': 'N', '-1.4501': 'N', '-1.43': 'N', '-1.4091': 'N', '-1.3877': 'N', '-1.3657': 'N', '-1.3433': 'N', '-1.3206': 'N', '-1.2976': 'N', '-1.2744': 'N', '-1.2513': 'N', '-1.2283': 'N', '-1.2054.1': 'N', '-1.1829': 'N', '-1.1608': 'N', '-1.1392': 'N', '-1.1182': 'N', '-1.098': 'N', '-1.0787': 'N', '-1.0602': 'N', '-1.0428': 'N', '-1.0265': 'N', '-1.0114.1': 'N', '-0.9975': 'N', '-0.9849': 'N', '-0.9737': 'N', '-0.9638': 'N', '-0.9554': 'N', '-0.9483.1': 'N', '-0.9426': 'N', '-0.9382': 'N', '-0.9351': 'N', '-0.933': 'N', '-0.9321': 'N', '-0.9321.1': 'N', '-0.933.1': 'N', '-0.9346': 'N', '-0.9369': 'N', '-0.9397': 'N', '-0.943': 'N', '-0.9465': 'N', '-0.9502': 'N', '-0.9541': 'N', '-0.9578': 'N', '-0.9615': 'N', '-0.9649': 'N', '-0.9679': 'N', '-0.9705': 'N', '-0.9726': 'N', '-0.974': 'N', '-0.9748': 'N', '-0.9749': 'N', '-0.9742': 'N', '-0.9727': 'N', '-0.9704': 'N', '-0.9673': 'N', '-0.9633': 'N', '-0.9585': 'N', '-0.9529': 'N', '-0.9466': 'N', '-0.9396': 'N', '-0.9319': 'N', '-0.9236': 'N', '-0.9148': 'N', '-0.9056.2': 'N', '-0.8961': 'N', '-0.8864': 'N', '-0.8765': 'N', '-0.8666': 'N', '-0.8567': 'N', '-0.847': 'N', '-0.8375': 'N', '-0.8283': 'N', '-0.8195': 'N', '-0.8111': 'N', '-0.8033': 'N', '-0.7959': 'N', '-0.7892.1': 'N', '-0.783': 'N', '-0.7773': 'N', '-0.7723': 'N', '-0.7677': 'N', '-0.7638': 'N', '-0.7602': 'N', '-0.7572': 'N', '-0.7546': 'N', '-0.7524': 'N', '-0.7505': 'N', '-0.7489': 'N', '-0.7476': 'N', '-0.7464': 'N', '-0.7454': 'N', '-0.7444': 'N', '-0.7435': 'N', '-0.7425.1': 'N', '-0.7414': 'N', '-0.7401': 'N', '-0.7386': 'N', '-0.7369': 'N', '-0.7349': 'N', '-0.7325': 'N', '-0.7297': 'N', '-0.7266': 'N', '-0.723': 'N', '-0.7189': 'N', '-0.7143': 'N', '-0.7091': 'N', '-0.7035': 'N', '-0.6972': 'N', '-0.6904': 'N', '-0.683': 'N', '-0.675': 'N', '-0.6663': 'N', '-0.6571': 'N', '-0.6473': 'N', '-0.6368': 'N', '-0.6257': 'N', '-0.614': 'N', '-0.6017': 'N', '-0.5888': 'N', '-0.5753': 'N', '-0.5612': 'N', '-0.5465': 'N', '-0.5312': 'N', '-0.5154': 'N', '-0.4991': 'N', '-0.4823': 'N', '-0.4649': 'N', '-0.4472': 'N', '-0.429': 'N', '-0.4104': 'N', '-0.3915': 'N', '-0.3723': 'N', '-0.3528': 'N', '-0.3332': 'N', '-0.3135': 'N', '-0.2938': 'N', '-0.274': 'N', '-0.2544': 'N', '-0.235': 'N', '-0.2158': 'N', '-0.1969': 'N', '-0.1784': 'N', '-0.1604': 'N', '-0.143': 'N', '-0.1261': 'N', '-0.1099': 'N', '-0.094497': 'N', '-0.079897': 'N', '-0.066097': 'N', '-0.053297': 'N', '-0.041397': 'N', '-0.030397': 'N', '-0.020497': 'N', '-0.011497': 'N', '-0.0033969': 'N', '0.0037031': 'N', '0.0099031': 'N', '0.015303': 'N', '0.020003': 'N', '0.023903': 'N', '0.027203': 'N', '0.029903': 'N', '0.032103': 'N', '0.033903': 'N', '0.035403': 'N', '0.036603': 'N', '0.037603': 'N', '0.038403': 'N', '0.039103': 'N', '0.039903': 'N', '0.040703': 'N', '0.041503': 'N', '0.042503': 'N', '0.043703': 'N', '0.045103': 'N', '0.046703': 'N', '0.048603': 'N', '0.050703': 'N', '0.053103': 'N', '0.055803': 'N', '0.058703': 'N', '0.061903': 'N', '0.065303': 'N', '0.069003': 'N', '0.072803': 'N', '0.076803': 'N', '0.080903': 'N', '0.085103': 'N', '0.089303': 'N', '0.093603': 'N', '0.097803': 'N', '0.1019': 'N', '0.106': 'N', '0.1099': 'N', '0.1136': 'N', '0.1172': 'N', '0.1205': 'N', '0.1236': 'N', '0.1265': 'N', '0.1291': 'N', '0.1315': 'N', '0.1337': 'N', '0.1357': 'N', '0.1376': 'N', '0.1395': 'N', '0.1414': 'N', '0.1434': 'N', '0.1456': 'N', '0.1479': 'N', '0.1504': 'N', '0.1533': 'N', '0.1565': 'N', '0.16': 'N', '0.1639': 'N', '0.1683': 'N', '0.1731': 'N', '0.1783': 'N', '0.184': 'N', '0.1902': 'N', '0.1968': 'N', '0.2039': 'N', '0.2115': 'N', '0.2195': 'N', '0.2279': 'N', '0.2368': 'N', '0.2461': 'N', '0.2558': 'N', '0.2659': 'N', '0.2763': 'N', '0.287': 'N', '0.298': 'N', '0.3092': 'N', '0.3206': 'N', '0.3321': 'N', '0.3438': 'N', '0.3556': 'N', '0.3673': 'N', '0.3791': 'N', '0.3907': 'N', '0.4022': 'N', '0.4136': 'N', '0.4247': 'N', '0.4355.1': 'N', '0.446': 'N', '0.456': 'N', '0.4656': 'N', '0.4749': 'N', '0.4837': 'N', '0.4921': 'N', '0.5': 'N', '0.5074': 'N', '0.5143': 'N', '0.5206': 'N', '0.5264': 'N', '0.5314': 'N', '0.5359': 'N', '0.5396': 'N', '0.5426': 'N', '0.5449': 'N', '0.5464': 'N', '0.5471': 'N', '0.5469': 'N', '0.5459': 'N', '0.5439': 'N', '0.541': 'N', '0.5372': 'N', '0.5323': 'N', '0.5264.1': 'N', '0.5195': 'N', '0.5114': 'N', '3': 'N'}
+2026-12-06 03:13:45,153 - INFO - ======================================================================
+2026-12-06 03:13:45,154 - INFO - STARTING COMPLETE EXPERIMENT
+2026-12-06 03:13:45,154 - INFO - ======================================================================
+2026-12-06 03:13:45,154 - INFO - Starting dataset directory: ycsb_dataset
+2026-12-06 03:13:45,154 - INFO - Found 1 CSV files in ycsb_dataset
+2026-12-06 03:13:45,154 - INFO - ======================================================================
+2026-12-06 03:13:45,154 - INFO - PROCESSING CSV: ycsb_dataset/ycsb_dataset.csv
+2026-12-06 03:13:45,154 - INFO - ======================================================================
+2026-12-06 03:13:45,692 - INFO - Dataset contains 100000 observations and 11 columns.
+2026-12-06 03:13:45,730 - INFO - Starting configuration 1/2 | max_parents=1 | training_size=1000 | dataset=ycsb_dataset
+2026-12-06 03:13:45,731 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:13:45,731 - INFO - STARTING TRAINING STEP
+2026-12-06 03:13:45,731 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-06 03:13:45,731 - INFO - Dataset directory: ycsb_dataset
+2026-12-06 03:13:45,731 - INFO - Filename: ycsb_dataset
+2026-12-06 03:13:45,731 - INFO - Training configuration: 1/2
+2026-12-06 03:13:45,731 - INFO - Training observations: 1000
+2026-12-06 03:13:45,731 - INFO - Available observations: 100000
+2026-12-06 03:13:45,731 - INFO - Number of columns: 11
+2026-12-06 03:13:45,731 - INFO - Maximum allowed parents: 1
+2026-12-06 03:13:45,731 - INFO - Training data shape: (1000, 11)
+2026-12-06 03:13:45,731 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:13:45,731 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:13:45,731 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:13:45,748 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-06 03:13:47,479 - INFO - TRAINING FINISHED | Dataset: ycsb_dataset | Observations: 1000 | Max parents: 1 | Duration: 1.75 seconds.
+2026-12-06 03:13:47,935 - WARNING - Probability values don't exactly sum to 1. Differ by: -4.440892098500626e-16. Adjusting values.
+2026-12-06 03:13:48,789 - INFO - GENERATION FINISHED | Dataset: ycsb_dataset | Generated observations: 1000 | Duration: 1.31 seconds.
+2026-12-06 03:13:48,817 - INFO - MODEL SAVED: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:13:48,817 - INFO - SYNTHETIC DATA SAVED: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:13:48,817 - INFO - Starting configuration 2/2 | max_parents=1 | training_size=5000 | dataset=ycsb_dataset
+2026-12-06 03:13:48,818 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:13:48,818 - INFO - STARTING TRAINING STEP
+2026-12-06 03:13:48,818 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-06 03:13:48,818 - INFO - Dataset directory: ycsb_dataset
+2026-12-06 03:13:48,818 - INFO - Filename: ycsb_dataset
+2026-12-06 03:13:48,818 - INFO - Training configuration: 2/2
+2026-12-06 03:13:48,818 - INFO - Training observations: 5000
+2026-12-06 03:13:48,818 - INFO - Available observations: 100000
+2026-12-06 03:13:48,818 - INFO - Number of columns: 11
+2026-12-06 03:13:48,818 - INFO - Maximum allowed parents: 1
+2026-12-06 03:13:48,818 - INFO - Training data shape: (5000, 11)
+2026-12-06 03:13:48,818 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_5000.bif
+2026-12-06 03:13:48,818 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_5000.csv
+2026-12-06 03:13:48,818 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:13:48,855 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-06 03:14:24,525 - INFO - TRAINING FINISHED | Dataset: ycsb_dataset | Observations: 5000 | Max parents: 1 | Duration: 35.71 seconds.
+2026-12-06 03:14:27,241 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,147 - INFO - GENERATION FINISHED | Dataset: ycsb_dataset | Generated observations: 1000 | Duration: 7.62 seconds.
+2026-12-06 03:14:32,391 - INFO - MODEL SAVED: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_5000.bif
+2026-12-06 03:14:32,391 - INFO - SYNTHETIC DATA SAVED: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_5000.csv
+2026-12-06 03:14:32,438 - INFO - Finished dataset directory: ycsb_dataset
+2026-12-06 03:14:32,438 - INFO - Starting dataset directory: scikit_airlines
+2026-12-06 03:14:32,438 - INFO - Found 3 CSV files in scikit_airlines
+2026-12-06 03:14:32,438 - INFO - ======================================================================
+2026-12-06 03:14:32,438 - INFO - PROCESSING CSV: scikit_airlines/generated.csv
+2026-12-06 03:14:32,438 - INFO - ======================================================================
+2026-12-06 03:14:32,512 - INFO - Dataset contains 269691 observations and 8 columns.
+2026-12-06 03:14:32,522 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=generated
+2026-12-06 03:14:32,522 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:14:32,522 - INFO - STARTING TRAINING STEP
+2026-12-06 03:14:32,522 - INFO - Dataset: scikit_airlines/generated.csv
+2026-12-06 03:14:32,522 - INFO - Dataset directory: scikit_airlines
+2026-12-06 03:14:32,523 - INFO - Filename: generated
+2026-12-06 03:14:32,523 - INFO - Training configuration: 1/1
+2026-12-06 03:14:32,523 - INFO - Training observations: 1000
+2026-12-06 03:14:32,523 - INFO - Available observations: 269691
+2026-12-06 03:14:32,523 - INFO - Number of columns: 8
+2026-12-06 03:14:32,523 - INFO - Maximum allowed parents: 1
+2026-12-06 03:14:32,523 - INFO - Training data shape: (1000, 8)
+2026-12-06 03:14:32,523 - INFO - Model output: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:14:32,523 - INFO - Synthetic output: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:14:32,523 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:14:32,524 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-06 03:14:32,632 - INFO - TRAINING FINISHED | Dataset: generated | Observations: 1000 | Max parents: 1 | Duration: 0.11 seconds.
+2026-12-06 03:14:32,643 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,644 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,694 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,694 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,695 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,695 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,695 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,696 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,696 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,696 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,703 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,703 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,703 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,703 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,703 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,704 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,704 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,704 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,706 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,706 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,707 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,722 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,722 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,722 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,723 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,723 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,723 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,724 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,724 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,724 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:32,749 - INFO - GENERATION FINISHED | Dataset: generated | Generated observations: 1000 | Duration: 0.12 seconds.
+2026-12-06 03:14:32,751 - INFO - MODEL SAVED: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:14:32,751 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:14:32,751 - INFO - ======================================================================
+2026-12-06 03:14:32,751 - INFO - PROCESSING CSV: scikit_airlines/output.csv
+2026-12-06 03:14:32,751 - INFO - ======================================================================
+2026-12-06 03:14:32,796 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-06 03:14:32,816 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=output
+2026-12-06 03:14:32,816 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:14:32,816 - INFO - STARTING TRAINING STEP
+2026-12-06 03:14:32,816 - INFO - Dataset: scikit_airlines/output.csv
+2026-12-06 03:14:32,816 - INFO - Dataset directory: scikit_airlines
+2026-12-06 03:14:32,816 - INFO - Filename: output
+2026-12-06 03:14:32,816 - INFO - Training configuration: 1/1
+2026-12-06 03:14:32,816 - INFO - Training observations: 1000
+2026-12-06 03:14:32,816 - INFO - Available observations: 539383
+2026-12-06 03:14:32,816 - INFO - Number of columns: 8
+2026-12-06 03:14:32,816 - INFO - Maximum allowed parents: 1
+2026-12-06 03:14:32,816 - INFO - Training data shape: (1000, 8)
+2026-12-06 03:14:32,816 - INFO - Model output: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:14:32,816 - INFO - Synthetic output: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:14:32,816 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:14:32,818 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-06 03:14:32,956 - INFO - TRAINING FINISHED | Dataset: output | Observations: 1000 | Max parents: 1 | Duration: 0.14 seconds.
+2026-12-06 03:14:32,971 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,026 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,026 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,027 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,027 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,027 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,027 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,027 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,028 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,028 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,035 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,035 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,035 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,035 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,035 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,036 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,036 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,036 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,036 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,038 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,054 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,054 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,055 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,055 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,055 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,055 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,056 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,056 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-06 03:14:33,075 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,075 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,076 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,081 - INFO - GENERATION FINISHED | Dataset: output | Generated observations: 1000 | Duration: 0.12 seconds.
+2026-12-06 03:14:33,097 - INFO - MODEL SAVED: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:14:33,097 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:14:33,097 - INFO - ======================================================================
+2026-12-06 03:14:33,097 - INFO - PROCESSING CSV: scikit_airlines/airlines.csv
+2026-12-06 03:14:33,097 - INFO - ======================================================================
+2026-12-06 03:14:33,138 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-06 03:14:33,159 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=airlines
+2026-12-06 03:14:33,159 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:14:33,159 - INFO - STARTING TRAINING STEP
+2026-12-06 03:14:33,159 - INFO - Dataset: scikit_airlines/airlines.csv
+2026-12-06 03:14:33,159 - INFO - Dataset directory: scikit_airlines
+2026-12-06 03:14:33,159 - INFO - Filename: airlines
+2026-12-06 03:14:33,159 - INFO - Training configuration: 1/1
+2026-12-06 03:14:33,159 - INFO - Training observations: 1000
+2026-12-06 03:14:33,159 - INFO - Available observations: 539383
+2026-12-06 03:14:33,159 - INFO - Number of columns: 8
+2026-12-06 03:14:33,159 - INFO - Maximum allowed parents: 1
+2026-12-06 03:14:33,159 - INFO - Training data shape: (1000, 8)
+2026-12-06 03:14:33,159 - INFO - Model output: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:14:33,159 - INFO - Synthetic output: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:14:33,159 - INFO - ----------------------------------------------------------------------
+2026-12-06 03:14:33,161 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-06 03:14:33,246 - INFO - TRAINING FINISHED | Dataset: airlines | Observations: 1000 | Max parents: 1 | Duration: 0.09 seconds.
+2026-12-06 03:14:33,255 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,292 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,292 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,292 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,292 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,293 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,299 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,299 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,299 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,300 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,300 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,300 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,300 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,300 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,300 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,303 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,327 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,328 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,328 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,328 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,328 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,328 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,329 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-06 03:14:33,329 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-06 03:14:33,339 - INFO - GENERATION FINISHED | Dataset: airlines | Generated observations: 1000 | Duration: 0.09 seconds.
+2026-12-06 03:14:33,341 - INFO - MODEL SAVED: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-06 03:14:33,341 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-06 03:14:33,341 - INFO - Finished dataset directory: scikit_airlines
+2026-12-06 03:14:33,341 - INFO - Starting dataset directory: debs_zenodo_trading
+2026-12-06 03:14:33,375 - WARNING - No CSV files found in: debs_zenodo_trading
+2026-12-06 03:14:33,375 - INFO - Starting dataset directory: beam_nexmark_events
+2026-12-06 03:14:33,376 - INFO - Found 1 CSV files in beam_nexmark_events
+2026-12-06 03:14:33,376 - INFO - ======================================================================
+2026-12-06 03:14:33,376 - INFO - PROCESSING CSV: beam_nexmark_events/events.csv
+2026-12-06 03:14:33,376 - INFO - ======================================================================
+2026-12-06 03:14:33,532 - WARNING - Dataset is empty: beam_nexmark_events/events.csv
+2026-12-06 03:14:33,532 - INFO - Finished dataset directory: beam_nexmark_events
+2026-12-06 03:14:33,532 - INFO - ======================================================================
+2026-12-06 03:14:33,532 - INFO - COMPLETE EXPERIMENT FINISHED | Total duration: 0h 0m 48.38s
+2026-12-06 03:14:33,532 - INFO - ======================================================================
