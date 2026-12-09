@@ -498,12 +498,12 @@
     },
     "correlations": {
         "AirportFrom__AirportTo": {
-            "pearson": 0.5999524712195125,
+            "pearson": 0.5999524712195132,
             "spearman": 0.5824954123721644,
             "kendall": 0.41326650268495985
         },
         "Delay__Length": {
-            "pearson": 0.040482836620439624,
+            "pearson": 0.04048283662043971,
             "spearman": 0.03153039905793702,
             "kendall": 0.021121278487218932
         }
