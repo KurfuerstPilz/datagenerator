@@ -2,3 +2,4 @@ pgmpy
 ipykernel
 matplotlib
 requests
+kagglehub

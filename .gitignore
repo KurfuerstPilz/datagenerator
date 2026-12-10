@@ -8,4 +8,8 @@ __pycache__/
 *.bif
 # Ignore zenodo trade files
 debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
-
+# Ignore retailrocket_kaggle
+retailrocket_kaggle/category_tree.csv
+retailrocket_kaggle/events.csv
+retailrocket_kaggle/item_properties_part1.csv
+retailrocket_kaggle/item_properties_part2.csv
