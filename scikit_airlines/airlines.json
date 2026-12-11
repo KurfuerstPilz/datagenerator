@@ -55,7 +55,9 @@
             ],
             "entry_size": {
                 "maximum_bytes": 2,
-                "average_bytes": 1.5572218627580032
+                "average_bytes": 1.5572218627580032,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": {
                 "minimum": 0,
@@ -63,11 +65,12 @@
             },
             "average": 9.334526672142058,
             "variance": 28.15753710048172,
-            "normality": {
-                "statistic": 32466627.690747898,
-                "p_value": 0.0,
-                "is_normal": false
-            }
+            "quantiles": {
+                "0.25": 5.0,
+                "0.5": 10.0,
+                "0.75": 15.0
+            },
+            "interquartile_range": 10.0
         },
         "Flight": {
             "dtype": "int64",
@@ -118,7 +121,9 @@
             ],
             "entry_size": {
                 "maximum_bytes": 4,
-                "average_bytes": 3.6340318474998283
+                "average_bytes": 3.6340318474998283,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": {
                 "minimum": 1,
@@ -126,11 +131,12 @@
             },
             "average": 2427.9286295637794,
             "variance": 4274266.129797664,
-            "normality": {
-                "statistic": 55694.60504690956,
-                "p_value": 0.0,
-                "is_normal": false
-            }
+            "quantiles": {
+                "0.25": 712.0,
+                "0.5": 1809.0,
+                "0.75": 3745.0
+            },
+            "interquartile_range": 3033.0
         },
         "AirportFrom": {
             "dtype": "int64",
@@ -181,7 +187,9 @@
             ],
             "entry_size": {
                 "maximum_bytes": 3,
-                "average_bytes": 2.628608984710308
+                "average_bytes": 2.628608984710308,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": {
                 "minimum": 0,
@@ -189,11 +197,12 @@
             },
             "average": 144.11632179731285,
             "variance": 6301.148825392381,
-            "normality": {
-                "statistic": 388410.01508424437,
-                "p_value": 0.0,
-                "is_normal": false
-            }
+            "quantiles": {
+                "0.25": 79.0,
+                "0.5": 153.0,
+                "0.75": 208.0
+            },
+            "interquartile_range": 129.0
         },
         "AirportTo": {
             "dtype": "int64",
@@ -244,7 +253,9 @@
             ],
             "entry_size": {
                 "maximum_bytes": 3,
-                "average_bytes": 2.628942699343509
+                "average_bytes": 2.628942699343509,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": {
                 "minimum": 0,
@@ -252,11 +263,12 @@
             },
             "average": 144.14316172367316,
             "variance": 6296.920312867058,
-            "normality": {
-                "statistic": 386233.65229092166,
-                "p_value": 0.0,
-                "is_normal": false
-            }
+            "quantiles": {
+                "0.25": 79.0,
+                "0.5": 153.0,
+                "0.75": 208.0
+            },
+            "interquartile_range": 129.0
         },
         "DayOfWeek": {
             "dtype": "int64",
@@ -295,7 +307,9 @@
             ],
             "entry_size": {
                 "maximum_bytes": 1,
-                "average_bytes": 1.0
+                "average_bytes": 1.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": {
                 "minimum": 1,
@@ -303,11 +317,12 @@
             },
             "average": 3.929667787082648,
             "variance": 3.6659396812848177,
-            "normality": {
-                "statistic": 213959.49626406215,
-                "p_value": 0.0,
-                "is_normal": false
-            }
+            "quantiles": {
+                "0.25": 2.0,
+                "0.5": 4.0,
+                "0.75": 5.0
+            },
+            "interquartile_range": 3.0
         },
         "Time": {
             "dtype": "int64",
@@ -358,7 +373,9 @@
             ],
             "entry_size": {
                 "maximum_bytes": 4,
-                "average_bytes": 3.285298201834318
+                "average_bytes": 3.285298201834318,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": {
                 "minimum": 10,
@@ -366,11 +383,12 @@
             },
             "average": 802.7289625368245,
             "variance": 77309.52852193834,
-            "normality": {
-                "statistic": 134817.73768252973,
-                "p_value": 0.0,
-                "is_normal": false
-            }
+            "quantiles": {
+                "0.25": 565.0,
+                "0.5": 795.0,
+                "0.75": 1035.0
+            },
+            "interquartile_range": 470.0
         },
         "Length": {
             "dtype": "int64",
@@ -421,7 +439,9 @@
             ],
             "entry_size": {
                 "maximum_bytes": 3,
-                "average_bytes": 2.61082199476068
+                "average_bytes": 2.61082199476068,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": {
                 "minimum": 0,
@@ -429,11 +449,12 @@
             },
             "average": 132.20200673732765,
             "variance": 4916.3958762952925,
-            "normality": {
-                "statistic": 146583.8207435704,
-                "p_value": 0.0,
-                "is_normal": false
-            }
+            "quantiles": {
+                "0.25": 81.0,
+                "0.5": 115.0,
+                "0.75": 162.0
+            },
+            "interquartile_range": 81.0
         },
         "Delay": {
             "dtype": "int64",
@@ -452,7 +473,9 @@
             ],
             "entry_size": {
                 "maximum_bytes": 1,
-                "average_bytes": 1.0
+                "average_bytes": 1.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": {
                 "minimum": 0,
@@ -460,23 +483,42 @@
             },
             "average": 0.4454422923970537,
             "variance": 0.24702391451608377,
-            "normality": {
-                "statistic": 1893341.3605699488,
-                "p_value": 0.0,
-                "is_normal": false
-            }
+            "quantiles": {
+                "0.25": 0.0,
+                "0.5": 0.0,
+                "0.75": 1.0
+            },
+            "interquartile_range": 1.0
         }
     },
     "correlations": {
         "AirportFrom__AirportTo": {
-            "pearson": 0.015138896176252564,
-            "spearman": 0.017623165579591878,
-            "kendall": 0.011882350929434828
+            "value_correlation": {
+                "pearson": 0.015138896176252564,
+                "spearman": 0.017623165579591878,
+                "kendall": 0.011882350929434828
+            },
+            "null_pattern_correlation": {
+                "pearson": null,
+                "spearman": null,
+                "kendall": null
+            }
         },
         "Delay__Length": {
-            "pearson": 0.04048947160806825,
-            "spearman": 0.03710262343174467,
-            "kendall": 0.030423898812278083
+            "value_correlation": {
+                "pearson": 0.04048947160806825,
+                "spearman": 0.03710262343174467,
+                "kendall": 0.030423898812278083
+            },
+            "null_pattern_correlation": {
+                "pearson": null,
+                "spearman": null,
+                "kendall": null
+            }
         }
-    }
+    },
+    "mutual_information": {},
+    "copulas": {},
+    "groups": {},
+    "relationships": {}
 }

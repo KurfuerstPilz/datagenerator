@@ -55,12 +55,15 @@
             ],
             "entry_size": {
                 "maximum_bytes": 9,
-                "average_bytes": 8.8889
+                "average_bytes": 8.8889,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": null,
             "average": null,
             "variance": null,
-            "normality": null
+            "quantiles": null,
+            "interquartile_range": null
         },
         "field0": {
             "dtype": "str",
@@ -111,12 +114,15 @@
             ],
             "entry_size": {
                 "maximum_bytes": 100,
-                "average_bytes": 100.0
+                "average_bytes": 100.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": null,
             "average": null,
             "variance": null,
-            "normality": null
+            "quantiles": null,
+            "interquartile_range": null
         },
         "field1": {
             "dtype": "str",
@@ -167,12 +173,15 @@
             ],
             "entry_size": {
                 "maximum_bytes": 100,
-                "average_bytes": 100.0
+                "average_bytes": 100.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": null,
             "average": null,
             "variance": null,
-            "normality": null
+            "quantiles": null,
+            "interquartile_range": null
         },
         "field2": {
             "dtype": "str",
@@ -223,12 +232,15 @@
             ],
             "entry_size": {
                 "maximum_bytes": 100,
-                "average_bytes": 100.0
+                "average_bytes": 100.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": null,
             "average": null,
             "variance": null,
-            "normality": null
+            "quantiles": null,
+            "interquartile_range": null
         },
         "field3": {
             "dtype": "str",
@@ -279,12 +291,15 @@
             ],
             "entry_size": {
                 "maximum_bytes": 100,
-                "average_bytes": 100.0
+                "average_bytes": 100.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": null,
             "average": null,
             "variance": null,
-            "normality": null
+            "quantiles": null,
+            "interquartile_range": null
         },
         "field4": {
             "dtype": "str",
@@ -335,12 +350,15 @@
             ],
             "entry_size": {
                 "maximum_bytes": 100,
-                "average_bytes": 100.0
+                "average_bytes": 100.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": null,
             "average": null,
             "variance": null,
-            "normality": null
+            "quantiles": null,
+            "interquartile_range": null
         },
         "field5": {
             "dtype": "str",
@@ -391,12 +409,15 @@
             ],
             "entry_size": {
                 "maximum_bytes": 100,
-                "average_bytes": 100.0
+                "average_bytes": 100.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": null,
             "average": null,
             "variance": null,
-            "normality": null
+            "quantiles": null,
+            "interquartile_range": null
         },
         "field6": {
             "dtype": "str",
@@ -447,12 +468,15 @@
             ],
             "entry_size": {
                 "maximum_bytes": 100,
-                "average_bytes": 100.0
+                "average_bytes": 100.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": null,
             "average": null,
             "variance": null,
-            "normality": null
+            "quantiles": null,
+            "interquartile_range": null
         },
         "field7": {
             "dtype": "str",
@@ -503,12 +527,15 @@
             ],
             "entry_size": {
                 "maximum_bytes": 100,
-                "average_bytes": 100.0
+                "average_bytes": 100.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": null,
             "average": null,
             "variance": null,
-            "normality": null
+            "quantiles": null,
+            "interquartile_range": null
         },
         "field8": {
             "dtype": "str",
@@ -559,12 +586,15 @@
             ],
             "entry_size": {
                 "maximum_bytes": 100,
-                "average_bytes": 100.0
+                "average_bytes": 100.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": null,
             "average": null,
             "variance": null,
-            "normality": null
+            "quantiles": null,
+            "interquartile_range": null
         },
         "field9": {
             "dtype": "str",
@@ -615,13 +645,20 @@
             ],
             "entry_size": {
                 "maximum_bytes": 100,
-                "average_bytes": 100.0
+                "average_bytes": 100.0,
+                "nulls_included": false,
+                "null_representation": null
             },
             "range": null,
             "average": null,
             "variance": null,
-            "normality": null
+            "quantiles": null,
+            "interquartile_range": null
         }
     },
-    "correlations": {}
+    "correlations": {},
+    "mutual_information": {},
+    "copulas": {},
+    "groups": {},
+    "relationships": {}
 }
