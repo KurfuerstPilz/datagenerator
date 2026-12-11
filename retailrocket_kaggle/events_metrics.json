@@ -1,0 +1,88 @@
+{
+    "dataset": {
+        "row_count": 2756101,
+        "column_count": 5,
+        "total_null_count": 2733644,
+        "overall_null_ratio": 0.1983703790245713
+    },
+    "columns": {
+        "itemid": {
+            "dtype": "string",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "distinct_values": 235061,
+            "most_common_values": [
+                {
+                    "value": "187946",
+                    "count": 3412
+                },
+                {
+                    "value": "461686",
+                    "count": 2978
+                },
+                {
+                    "value": "5411",
+                    "count": 2334
+                },
+                {
+                    "value": "370653",
+                    "count": 1854
+                },
+                {
+                    "value": "219512",
+                    "count": 1800
+                },
+                {
+                    "value": "257040",
+                    "count": 1647
+                },
+                {
+                    "value": "298009",
+                    "count": 1642
+                },
+                {
+                    "value": "96924",
+                    "count": 1633
+                },
+                {
+                    "value": "309778",
+                    "count": 1628
+                },
+                {
+                    "value": "384302",
+                    "count": 1608
+                }
+            ],
+            "entry_size": {
+                "maximum_bytes": 6,
+                "average_bytes": 5.765930566405222,
+                "nulls_included": false,
+                "null_representation": null
+            },
+            "range": null,
+            "average": null,
+            "variance": null,
+            "quantiles": null,
+            "interquartile_range": null
+        }
+    },
+    "correlations": {},
+    "mutual_information": {},
+    "copulas": {},
+    "groups": {},
+    "relationships": {
+        "events_to_item_properties": {
+            "source_columns": [
+                "itemid"
+            ],
+            "target_columns": [
+                "itemid"
+            ],
+            "source_row_count": 2756101,
+            "target_row_count": 10999999,
+            "null_policy": "ignore",
+            "referential_integrity": 0.9072657351816933,
+            "inclusion_dependency": false
+        }
+    }
+}

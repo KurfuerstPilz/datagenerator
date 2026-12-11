@@ -1,5 +1,22 @@
+"""High-level helpers for collecting and displaying dataset metrics.
+
+The statistical calculations live in :mod:`aggregators`; this module only
+orchestrates them, serializes the results, and presents compact tables.
+"""
+
+from __future__ import annotations
+
 from pathlib import Path
-from aggregate import (
+from typing import Any, Hashable, Iterable, Mapping, Sequence
+import json
+import shutil
+
+import numpy as np
+import pandas as pd
+from pandas.api.types import is_bool_dtype, is_complex_dtype, is_numeric_dtype
+from IPython.display import display, Markdown
+
+from aggregators import (
     count_entries,
     count_distinct_values,
     get_top_mcv,
@@ -7,574 +24,568 @@ from aggregate import (
     get_value_range,
     get_average,
     get_variance,
-    get_correlation
+    get_quantiles,
+    get_interquartile_range,
+    get_correlation,
+    get_null_correlation,
+    get_frequency_distribution,
+    get_mutual_information,
+    get_group_sizes,
+    get_group_size_distribution,
+    get_empirical_copula,
+    get_referential_integrity,
+    get_inclusion_dependency,
 )
-from statistical_tests import test_normality
-import numpy as np
-import matplotlib.pyplot as plt
-import pandas as pd
-import json
-import shutil
-
-from IPython.display import display, Markdown
 
 
-def _json_default(value):
-    """Convert common NumPy and pandas types into JSON-compatible values."""
+def _json_default(value: Any) -> Any:
+    """Convert common NumPy/pandas values into JSON-compatible values."""
     if value is pd.NA or value is pd.NaT:
         return None
-
-    if hasattr(value, "tolist"):
-        return value.tolist()
-
-    if hasattr(value, "item"):
+    if isinstance(value, np.generic):
         return value.item()
-
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, (pd.Timestamp, pd.Timedelta)):
+        return value.isoformat()
     if hasattr(value, "isoformat"):
         return value.isoformat()
+    raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")
 
-    raise TypeError(
-        f"Object of type {type(value).__name__} is not JSON serializable"
+
+def _json_value(value: Any) -> Any:
+    """Convert a scalar value, including pandas/NumPy NULLs, for JSON lists."""
+    if value is pd.NA or value is pd.NaT:
+        return None
+    if isinstance(value, (float, np.floating)) and not np.isfinite(value):
+        return None
+    try:
+        missing = pd.isna(value)
+        if isinstance(missing, (bool, np.bool_)) and missing:
+            return None
+    except (TypeError, ValueError):
+        pass
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, (pd.Timestamp, pd.Timedelta)):
+        return value.isoformat()
+    if isinstance(value, tuple):
+        return [_json_value(item) for item in value]
+    return value
+
+
+def _is_real_numeric(series: pd.Series) -> bool:
+    return (
+        is_numeric_dtype(series.dtype)
+        and not is_bool_dtype(series.dtype)
+        and not is_complex_dtype(series.dtype)
     )
 
 
+def _normalize_pairs(
+    pairs: Iterable[Sequence[Hashable]] | None,
+    *,
+    argument_name: str,
+    available_columns: pd.Index,
+) -> list[tuple[Hashable, Hashable]]:
+    """Validate and normalize an iterable of two-column specifications."""
+    if pairs is None:
+        return []
+    normalized: list[tuple[Hashable, Hashable]] = []
+    for pair in pairs:
+        if isinstance(pair, (str, bytes)) or len(pair) != 2:
+            raise ValueError(f"Each entry in {argument_name} must contain exactly two columns")
+        column1, column2 = pair
+        for column in (column1, column2):
+            if column not in available_columns:
+                raise KeyError(f"Column '{column}' in {argument_name} not found")
+        normalized.append((column1, column2))
+    return normalized
+
+
 def collect_dataset_metrics(
-        df,
-        columns=None,
-        correlation_pairs=None,
-        mcv_n=10,
-        alpha=0.05,
-        encoding="utf-8",
-        include_normality=True,
-        correlation_methods=("pearson", "spearman", "kendall"),
-        *,
-        stat_file
-):
+    df: pd.DataFrame,
+    *,
+    columns: Sequence[Hashable] | None = None,
+    correlation_pairs: Iterable[Sequence[Hashable]] | None = None,
+    mutual_information_pairs: Iterable[Sequence[Hashable]] | None = None,
+    copula_pairs: Iterable[Sequence[Hashable]] | None = None,
+    group_columns: Sequence[Hashable] | None = None,
+    relationships: Sequence[Mapping[str, Any]] | None = None,
+    quantiles: Sequence[float] = (0.25, 0.5, 0.75),
+    mcv_n: int = 10,
+    correlation_methods: Sequence[str] = ("pearson", "spearman", "kendall"),
+    include_null_category: bool = True,
+    include_frequency_distributions: bool = False,
+    include_entry_size: bool = True,
+    include_null_in_entry_size: bool = False,
+    null_representation: str = "NULL",
+    encoding: str = "utf-8",
+    include_null_group: bool = True,
+    copula_grid_size: int = 11,
+    stat_file: str | Path | None = None,
+) -> dict[str, Any]:
+    """Collect column, pairwise, group, copula and table-relationship metrics.
+
+    Parameters
+    ----------
+    df:
+        Main DataFrame to summarize.
+    columns:
+        Columns for univariate metrics; defaults to all columns.
+    correlation_pairs:
+        Numeric column pairs for ordinary correlations and missingness
+        correlations. NULL observations are handled by the underlying
+        aggregators (pairwise-complete for value correlations).
+    mutual_information_pairs:
+        Discrete/categorical column pairs for empirical mutual information.
+        Do not use continuous columns without discretizing them first.
+    copula_pairs:
+        Numeric column pairs for empirical bivariate copulas. Each copula is
+        stored as a compact grid, not as one pseudo-observation per input row.
+    group_columns:
+        Columns to group by for group-size metrics.
+    relationships:
+        Optional table relationships. Each entry is a mapping with
+        ``source_df``, ``source_columns``, ``target_df``, and ``target_columns``.
+        Optional keys are ``name`` and ``null_policy``. Single and composite
+        keys are supported by the referential-integrity aggregators.
+    quantiles:
+        Quantile probabilities calculated for every real numeric column.
+    include_null_category:
+        Whether NULL is included as a category in distinct counts, MCVs,
+        frequency distributions, and mutual information.
+    include_frequency_distributions:
+        Store the complete marginal frequency distribution for every selected
+        column. Defaults to False because high-cardinality columns can produce
+        very large JSON files. MCVs are always collected.
+    include_null_in_entry_size:
+        Whether NULLs contribute to encoded value-size statistics, using
+        ``null_representation`` as their explicit serialized representation.
+    stat_file:
+        Optional JSON output path. If omitted, no file is written.
+
+    Returns
+    -------
+    dict
+        JSON-compatible nested metrics dictionary.
     """
-    Collect all currently implemented dataset metrics.
-
-    Args:
-        df: Input pandas DataFrame.
-        stat_file: Path to the JSON file where the metrics are stored.
-        columns: Columns for which metrics should be collected.
-        correlation_pairs: Column pairs for which correlations are calculated.
-        mcv_n: Number of most common values to collect per column.
-        alpha: Significance level for normality tests.
-        encoding: Encoding used for entry size calculations.
-        include_normality: Whether to perform normality tests.
-        correlation_methods: Correlation methods to apply.
-
-    Returns:
-        dict: Nested dictionary containing dataset,
-              column and correlation metrics.
-    """
-
     if not isinstance(df, pd.DataFrame):
-        raise TypeError("Input must be a pandas DataFrame")
-
+        raise TypeError("df must be a pandas DataFrame")
     if df.empty:
         raise ValueError("DataFrame is empty")
+    if not df.columns.is_unique:
+        raise ValueError("DataFrame column names must be unique")
 
-    if columns is None:
-        columns = list(df.columns)
-
-    for column in columns:
+    selected_columns = list(df.columns) if columns is None else list(columns)
+    if not selected_columns:
+        raise ValueError("columns must contain at least one column")
+    if len(set(selected_columns)) != len(selected_columns):
+        raise ValueError("columns must not contain duplicates")
+    for column in selected_columns:
         if column not in df.columns:
             raise KeyError(f"Column '{column}' not found")
 
-    if mcv_n < 1:
-        raise ValueError("mcv_n must be at least 1")
+    grouped_columns = [] if group_columns is None else list(group_columns)
+    for column in grouped_columns:
+        if column not in df.columns:
+            raise KeyError(f"Group column '{column}' not found")
 
-    if not 0 < alpha < 1:
-        raise ValueError("alpha must be between 0 and 1")
+    if isinstance(mcv_n, bool) or not isinstance(mcv_n, (int, np.integer)) or mcv_n < 1:
+        raise ValueError("mcv_n must be a positive integer")
+    if (
+        isinstance(copula_grid_size, bool)
+        or not isinstance(copula_grid_size, (int, np.integer))
+        or copula_grid_size < 2
+    ):
+        raise ValueError("copula_grid_size must be an integer of at least 2")
 
-    if correlation_pairs is None:
-        correlation_pairs = []
+    allowed_methods = {"pearson", "spearman", "kendall"}
+    methods = tuple(correlation_methods)
+    if not set(methods).issubset(allowed_methods):
+        raise ValueError("correlation_methods must contain only pearson, spearman, or kendall")
 
-    supported_methods = {"pearson", "spearman", "kendall"}
+    corr_pairs = _normalize_pairs(
+        correlation_pairs, argument_name="correlation_pairs", available_columns=df.columns
+    )
+    mi_pairs = _normalize_pairs(
+        mutual_information_pairs,
+        argument_name="mutual_information_pairs",
+        available_columns=df.columns,
+    )
+    cop_pairs = _normalize_pairs(
+        copula_pairs, argument_name="copula_pairs", available_columns=df.columns
+    )
 
-    if not set(correlation_methods).issubset(supported_methods):
-        raise ValueError("Unsupported correlation method")
-
-    metrics = {
+    # Dataset-level overview.
+    total_nulls = int(df.isna().sum().sum())
+    metrics: dict[str, Any] = {
         "dataset": {
             "row_count": count_entries(df),
-            "column_count": len(df.columns),
-            "total_null_count": int(df.isna().sum().sum()),
-            "overall_null_ratio": float(
-                df.isna().to_numpy().mean()
-            )
+            "column_count": int(len(df.columns)),
+            "total_null_count": total_nulls,
+            "overall_null_ratio": float(total_nulls / df.size) if df.size else 0.0,
         },
         "columns": {},
-        "correlations": {}
+        "correlations": {},
+        "mutual_information": {},
+        "copulas": {},
+        "groups": {},
+        "relationships": {},
     }
 
-    # Collect individual column metrics
-    for column in columns:
-
+    # One consistent pass over each selected column.
+    for column in selected_columns:
         series = df[column]
-
-        # Basic metrics
-        column_metrics = {
+        column_metrics: dict[str, Any] = {
             "dtype": str(series.dtype),
             "null_count": int(series.isna().sum()),
             "null_ratio": float(series.isna().mean()),
-
             "distinct_values": count_distinct_values(
-                df, column
+                df, column, include_null=include_null_category
             ),
-
             "most_common_values": [
-                {"value": value, "count": int(count)}
+                {"value": _json_value(value), "count": int(count)}
                 for value, count in get_top_mcv(
-                    df, column, n=mcv_n
+                    df,
+                    column,
+                    n=mcv_n,
+                    include_null=include_null_category,
                 ).items()
+            ],
+        }
+
+        if include_frequency_distributions:
+            distribution = get_frequency_distribution(
+                df,
+                column,
+                include_null=include_null_category,
+                normalize=True,
+                sort=True,
+            )
+            column_metrics["frequency_distribution"] = [
+                {"value": _json_value(value), "frequency": float(frequency)}
+                for value, frequency in distribution.items()
             ]
-        }
 
-        # Entry size
-        max_size, avg_size = get_entry_size_stats(
-            df, column, encoding=encoding
-        )
-
-        column_metrics["entry_size"] = {
-            "maximum_bytes": max_size,
-            "average_bytes": avg_size
-        }
-
-        # Integer-specific metrics
-        if pd.api.types.is_integer_dtype(series.dtype):
-
-            minimum, maximum = get_value_range(df, column)
-
-            column_metrics["range"] = {
-                "minimum": minimum,
-                "maximum": maximum
+        if include_entry_size:
+            max_size, avg_size = get_entry_size_stats(
+                df,
+                column,
+                encoding=encoding,
+                include_null=include_null_in_entry_size,
+                null_representation=null_representation,
+            )
+            column_metrics["entry_size"] = {
+                "maximum_bytes": max_size,
+                "average_bytes": avg_size,
+                "nulls_included": bool(include_null_in_entry_size),
+                "null_representation": null_representation if include_null_in_entry_size else None,
             }
+
+        if _is_real_numeric(series):
+            minimum, maximum = get_value_range(df, column)
+            quantile_values = get_quantiles(df, column, quantiles=quantiles)
+            column_metrics.update(
+                {
+                    "range": {"minimum": _json_value(minimum), "maximum": _json_value(maximum)},
+                    "average": _json_value(get_average(df, column)),
+                    "variance": _json_value(get_variance(df, column)),
+                    "quantiles": {
+                        str(float(probability)): _json_value(value)
+                        for probability, value in quantile_values.items()
+                    },
+                    "interquartile_range": _json_value(get_interquartile_range(df, column)),
+                }
+            )
         else:
-            column_metrics["range"] = None
-
-        # Numeric metrics
-        is_numeric = (
-                pd.api.types.is_numeric_dtype(series.dtype)
-                and not pd.api.types.is_bool_dtype(series.dtype)
-        )
-
-        if is_numeric:
-
-            column_metrics["average"] = get_average(
-                df, column
+            column_metrics.update(
+                {
+                    "range": None,
+                    "average": None,
+                    "variance": None,
+                    "quantiles": None,
+                    "interquartile_range": None,
+                }
             )
 
-            column_metrics["variance"] = get_variance(
-                df, column
-            )
+        metrics["columns"][str(column)] = column_metrics
 
-            # Normality test
-            if include_normality:
-                try:
-                    column_metrics["normality"] = test_normality(
-                        df, column, alpha=alpha
-                    )
-                except (ValueError, TypeError) as error:
-                    column_metrics["normality"] = {
-                        "tested": False,
-                        "reason": str(error)
-                    }
-            else:
-                column_metrics["normality"] = None
-
-        else:
-            column_metrics["average"] = None
-            column_metrics["variance"] = None
-            column_metrics["normality"] = None
-
-        metrics["columns"][column] = column_metrics
-
-    # Collect correlations between explicitly specified pairs
-    for column1, column2 in correlation_pairs:
-
+    # Pairwise dependence: numeric value correlations plus missingness patterns.
+    for column1, column2 in corr_pairs:
         pair_name = f"{column1}__{column2}"
-
-        if column1 not in df.columns or column2 not in df.columns:
-            raise KeyError(
-                f"Invalid correlation pair: {column1}, {column2}"
+        metrics["correlations"][pair_name] = {
+            "value_correlation": {},
+            "null_pattern_correlation": {},
+        }
+        for method in methods:
+            value = get_correlation(df, column1, column2, method=method)
+            metrics["correlations"][pair_name]["value_correlation"][method] = (
+                float(value) if pd.notna(value) else None
+            )
+        # Missingness correlation is well-defined for any pair of columns.
+        metrics["correlations"][pair_name]["null_pattern_correlation"] = {}
+        for method in methods:
+            value = get_null_correlation(df, column1, column2, method=method)
+            metrics["correlations"][pair_name]["null_pattern_correlation"][method] = (
+                float(value) if pd.notna(value) else None
             )
 
-        metrics["correlations"][pair_name] = {}
-
-        for method in correlation_methods:
-
-            correlation = get_correlation(
-                df, column1, column2, method=method
-            )
-
-            metrics["correlations"][pair_name][method] = (
-                float(correlation)
-                if pd.notna(correlation)
-                else None
-            )
-
-    # Write aggregated metrics to JSON file
-    with open(stat_file, "w", encoding="utf-8") as file:
-        json.dump(
-            metrics,
-            file,
-            indent=4,
-            ensure_ascii=False,
-            default=_json_default
+    # MI is explicit because this estimator is for discrete/categorical data.
+    for column1, column2 in mi_pairs:
+        pair_name = f"{column1}__{column2}"
+        value = get_mutual_information(
+            df, column1, column2, include_null=include_null_category
         )
+        metrics["mutual_information"][pair_name] = _json_value(value)
+
+    # Empirical copulas are compact grid summaries, not row-sized pseudo-data.
+    grid = np.linspace(0.0, 1.0, int(copula_grid_size))
+    for column1, column2 in cop_pairs:
+        if not (_is_real_numeric(df[column1]) and _is_real_numeric(df[column2])):
+            raise TypeError(f"Copula columns must be real numeric: {column1}, {column2}")
+        pair_name = f"{column1}__{column2}"
+        copula = get_empirical_copula(
+            df,
+            column1,
+            column2,
+            u_values=grid,
+            v_values=grid,
+            null_policy="complete",
+        )
+        metrics["copulas"][pair_name] = [
+            {"u": float(row.u), "v": float(row.v), "copula": _json_value(row.copula)}
+            for row in copula.itertuples(index=False)
+        ]
+
+    # Group-size metrics for selected categorical or identifier columns.
+    for column in grouped_columns:
+        sizes = get_group_sizes(df, column, include_null_group=include_null_group)
+        distribution = get_group_size_distribution(
+            df, column, include_null_group=include_null_group, normalize=False
+        )
+        metrics["groups"][str(column)] = {
+            "group_sizes": [
+                {"group": _json_value(group), "row_count": int(size)}
+                for group, size in sizes.items()
+            ],
+            "group_size_distribution": [
+                {"group_size": int(size), "group_count": int(count)}
+                for size, count in distribution.items()
+            ],
+        }
+
+    # Table relationships can describe simple or composite foreign keys.
+    for index, relationship in enumerate(relationships or []):
+        required = {"source_df", "source_columns", "target_df", "target_columns"}
+        missing = required.difference(relationship)
+        if missing:
+            raise ValueError(
+                f"Relationship {index} is missing required fields: {sorted(missing)}"
+            )
+        source_df = relationship["source_df"]
+        target_df = relationship["target_df"]
+        if not isinstance(source_df, pd.DataFrame) or not isinstance(target_df, pd.DataFrame):
+            raise TypeError("source_df and target_df in relationships must be DataFrames")
+        name = str(relationship.get("name", f"relationship_{index + 1}"))
+        if name in metrics["relationships"]:
+            raise ValueError(f"Duplicate relationship name: {name}")
+        source_columns = relationship["source_columns"]
+        target_columns = relationship["target_columns"]
+        null_policy = relationship.get("null_policy", "ignore")
+        metrics["relationships"][name] = {
+            "source_columns": list(source_columns) if isinstance(source_columns, (list, tuple)) else [source_columns],
+            "target_columns": list(target_columns) if isinstance(target_columns, (list, tuple)) else [target_columns],
+            "source_row_count": int(len(source_df)),
+            "target_row_count": int(len(target_df)),
+            "null_policy": null_policy,
+            "referential_integrity": _json_value(get_referential_integrity(
+                source_df, source_columns, target_df, target_columns, null_policy=null_policy
+            )),
+            "inclusion_dependency": get_inclusion_dependency(
+                source_df, source_columns, target_df, target_columns, null_policy=null_policy
+            ),
+        }
+
+    # Optional persistent output.
+    if stat_file is not None:
+        output_path = Path(stat_file)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        with output_path.open("w", encoding="utf-8") as file:
+            json.dump(
+                metrics,
+                file,
+                indent=4,
+                ensure_ascii=False,
+                default=_json_default,
+                allow_nan=False,
+            )
 
     return metrics
 
 
-def display_dataset_metrics(metrics):
+def display_dataset_metrics(metrics: Mapping[str, Any]) -> dict[str, pd.DataFrame]:
+    """Display collected metrics as a small set of consistent notebook tables.
+
+    The function does no statistical calculations; it only reshapes the
+    dictionary returned by :func:`collect_dataset_metrics` into DataFrames.
+    The returned dictionary contains the same tables that are displayed.
     """
-    Display collected dataset metrics in formatted tables.
+    if not isinstance(metrics, Mapping):
+        raise TypeError("metrics must be a mapping")
 
-    Args:
-        metrics (dict): Output of collect_dataset_metrics()
+    tables: dict[str, pd.DataFrame] = {}
 
-    Returns:
-        dict: Generated display tables.
-    """
+    def show_table(title: str, name: str, frame: pd.DataFrame) -> None:
+        display(Markdown(f"## {title}"))
+        tables[name] = frame
+        display(frame)
 
-    if not isinstance(metrics, dict):
-        raise TypeError("Metrics must be a dictionary")
-
-    tables = {}
-
-    # --------------------------------------------------
-    # 1. Dataset overview
-    # --------------------------------------------------
-    display(Markdown("## Dataset Overview"))
-
+    # Dataset overview.
     dataset = metrics.get("dataset", {})
-
-    tables["dataset"] = pd.DataFrame.from_dict(
-        dataset,
-        orient="index",
-        columns=["Value"]
+    show_table(
+        "Dataset overview",
+        "dataset",
+        pd.DataFrame([dataset]).T.rename(columns={0: "Value"}),
     )
 
-    display(tables["dataset"])
-
-    # --------------------------------------------------
-    # 2. Individual column metrics
-    # --------------------------------------------------
-    display(Markdown("## Column Metrics"))
-
-    column_rows = {}
-
+    # One row per column; nested values are rendered compactly.
+    column_rows = []
     for column, values in metrics.get("columns", {}).items():
-
-        row = {
-            "Data type": values.get("dtype"),
-            "NULL count": values.get("null_count"),
-            "NULL ratio": values.get("null_ratio"),
-            "Distinct values": values.get("distinct_values"),
-            "Average": values.get("average"),
-            "Variance": values.get("variance")
-        }
-
-        # Range
-        value_range = values.get("range")
-
-        if isinstance(value_range, dict):
-            row["Minimum"] = value_range.get("minimum")
-            row["Maximum"] = value_range.get("maximum")
-
-        # Entry size
-        entry_size = values.get("entry_size")
-
-        if isinstance(entry_size, dict):
-            row["Max size (bytes)"] = entry_size.get("maximum_bytes")
-            row["Avg size (bytes)"] = entry_size.get("average_bytes")
-
-        # Most common values
-        mcv = values.get("most_common_values", [])
-
-        row["Most common values"] = ", ".join(
-            f"{item['value']} (n={item['count']})"
-            for item in mcv
+        value_range = values.get("range") or {}
+        entry_size = values.get("entry_size") or {}
+        quantile_values = values.get("quantiles") or {}
+        quantile_text = ", ".join(
+            f"q{float(probability) * 100:g}: {value}"
+            for probability, value in quantile_values.items()
         )
+        mcv_text = ", ".join(
+            f"{item.get('value')} (n={item.get('count')})"
+            for item in values.get("most_common_values", [])
+        )
+        column_rows.append(
+            {
+                "Column": column,
+                "Data type": values.get("dtype"),
+                "NULL count": values.get("null_count"),
+                "NULL ratio": values.get("null_ratio"),
+                "Distinct values": values.get("distinct_values"),
+                "Minimum": value_range.get("minimum"),
+                "Maximum": value_range.get("maximum"),
+                "Mean": values.get("average"),
+                "Variance": values.get("variance"),
+                "Quantiles": quantile_text or None,
+                "IQR": values.get("interquartile_range"),
+                "Max bytes": entry_size.get("maximum_bytes"),
+                "Avg bytes": entry_size.get("average_bytes"),
+                "Most common values": mcv_text,
+            }
+        )
+    show_table("Column metrics", "columns", pd.DataFrame(column_rows).set_index("Column") if column_rows else pd.DataFrame())
 
-        # Normality
-        normality = values.get("normality")
-
-        if isinstance(normality, dict):
-            row["Normality statistic"] = normality.get("statistic")
-            row["Normality p-value"] = normality.get("p_value")
-            row["Normally distributed"] = normality.get("is_normal")
-
-        column_rows[column] = row
-
-    tables["columns"] = pd.DataFrame.from_dict(
-        column_rows,
-        orient="index"
-    )
-
-    display(tables["columns"])
-
-    # --------------------------------------------------
-    # 3. Correlations
-    # --------------------------------------------------
-    display(Markdown("## Correlations"))
-
-    correlation_rows = []
-
-    for pair, methods in metrics.get("correlations", {}).items():
-
-        row = {"Column pair": pair}
-        row.update(methods)
-        correlation_rows.append(row)
-
-    tables["correlations"] = pd.DataFrame(
-        correlation_rows
-    )
-
-    display(tables["correlations"])
-
-    # --------------------------------------------------
-    # 4. Kolmogorov-Smirnov test
-    # --------------------------------------------------
-    ks_metrics = metrics.get("ks_test")
-
-    if ks_metrics is not None:
-
-        display(Markdown("## Kolmogorov-Smirnov Test"))
-
-        statistic = float(ks_metrics["statistic"])
-        p_value = float(ks_metrics["p_value"])
-        alpha = float(ks_metrics.get("alpha", 0.05))
-
-        # Validate statistics
-        if not 0 <= statistic <= 1:
-            raise ValueError("KS statistic must be between 0 and 1")
-
-        if not 0 <= p_value <= 1:
-            raise ValueError("P-value must be between 0 and 1")
-
-        if not 0 < alpha < 1:
-            raise ValueError("Alpha must be between 0 and 1")
-
-        sample_a = ks_metrics.get("sample_a", "Sample A")
-        sample_b = ks_metrics.get("sample_b", "Sample B")
-
-        # Statistical conclusion
-        if p_value < alpha:
-            decision = "Reject H0"
-            interpretation = (
-                "Distributions are significantly different"
+    # Pairwise correlations and missingness correlations.
+    pair_rows = []
+    for pair, sections in metrics.get("correlations", {}).items():
+        value_corr = sections.get("value_correlation", {})
+        null_corr = sections.get("null_pattern_correlation", {})
+        for method in sorted(set(value_corr) | set(null_corr)):
+            pair_rows.append(
+                {
+                    "Column pair": pair,
+                    "Method": method,
+                    "Value correlation": value_corr.get(method),
+                    "NULL-pattern correlation": null_corr.get(method),
+                }
             )
-        else:
-            decision = "Cannot reject H0"
-            interpretation = (
-                "No significant difference detected"
+    show_table("Pairwise correlations", "correlations", pd.DataFrame(pair_rows))
+
+    # Mutual information.
+    mi_rows = [
+        {"Column pair": pair, "Mutual information (nats)": value}
+        for pair, value in metrics.get("mutual_information", {}).items()
+    ]
+    show_table("Mutual information", "mutual_information", pd.DataFrame(mi_rows))
+
+    # Frequency distributions, included only when requested during collection.
+    frequency_rows = []
+    for column, values in metrics.get("columns", {}).items():
+        for item in values.get("frequency_distribution", []):
+            frequency_rows.append(
+                {"Column": column, "Value": item.get("value"), "Frequency": item.get("frequency")}
             )
+    if frequency_rows:
+        show_table("Empirical frequency distributions", "frequency_distributions", pd.DataFrame(frequency_rows))
 
-        # Construct result table
-        ks_row = {
-            "Sample A": sample_a,
-            "Sample B": sample_b,
-            "KS Statistic (D)": statistic,
-            "P-value": p_value,
-            "Significance level": alpha,
-            "Decision": decision,
-            "Interpretation": interpretation
-        }
-
-        # Maximum distance location
-        location = ks_metrics.get("statistic_location")
-
-        if location is not None:
-            ks_row["Maximum distance location"] = location
-
-        # Direction of maximum distance
-        sign = ks_metrics.get("statistic_sign")
-
-        if sign is not None:
-
-            if sign not in (-1, 1):
-                raise ValueError("KS statistic sign must be -1 or 1")
-
-            ks_row["Direction"] = (
-                f"{sample_a} ECDF is above {sample_b} ECDF"
-                if sign == 1
-                else f"{sample_b} ECDF is above {sample_a} ECDF"
+    # Copula grid values.
+    copula_rows = []
+    for pair, grid_values in metrics.get("copulas", {}).items():
+        for item in grid_values:
+            copula_rows.append(
+                {
+                    "Column pair": pair,
+                    "u": item.get("u"),
+                    "v": item.get("v"),
+                    "Copula": item.get("copula"),
+                }
             )
+    if copula_rows:
+        show_table("Empirical copulas", "copulas", pd.DataFrame(copula_rows))
 
-        tables["ks_test"] = pd.DataFrame([ks_row])
+    # Group-size summaries.
+    group_rows = []
+    for column, group_metrics in metrics.get("groups", {}).items():
+        for item in group_metrics.get("group_size_distribution", []):
+            group_rows.append(
+                {
+                    "Group column": column,
+                    "Group size": item.get("group_size"),
+                    "Number of groups": item.get("group_count"),
+                }
+            )
+    if group_rows:
+        show_table("Group-size distributions", "groups", pd.DataFrame(group_rows))
 
-        display(tables["ks_test"])
+    # Referential integrity and inclusion dependencies.
+    relationship_rows = []
+    for name, result in metrics.get("relationships", {}).items():
+        relationship_rows.append(
+            {
+                "Relationship": name,
+                "Source columns": ", ".join(map(str, result.get("source_columns", []))),
+                "Target columns": ", ".join(map(str, result.get("target_columns", []))),
+                "Referential integrity": result.get("referential_integrity"),
+                "Inclusion dependency": result.get("inclusion_dependency"),
+                "NULL policy": result.get("null_policy"),
+            }
+        )
+    if relationship_rows:
+        show_table("Referential integrity and inclusion dependencies", "relationships", pd.DataFrame(relationship_rows))
 
     return tables
 
+
 def load_input_output(input_file, output_file, column):
+    """Load matching input/output CSVs, copying the input if output is absent."""
     input_path = Path(input_file)
     output_path = Path(output_file)
 
     if not input_path.is_file():
         raise FileNotFoundError(f"Input file not found: {input_file}")
-
     if input_path.resolve() == output_path.resolve():
         raise ValueError("Input and output files must be different")
 
     input_df = pd.read_csv(input_path)
-
     if column not in input_df.columns:
         raise KeyError(f"Column '{column}' not found in input file")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-
     if not output_path.exists():
         shutil.copy2(input_path, output_path)
 
     output_df = pd.read_csv(output_path)
-
     if column not in output_df.columns:
         raise KeyError(f"Column '{column}' not found in output file")
-
     if len(input_df) != len(output_df):
         raise ValueError("Input and output must have the same number of rows")
 
     return input_df, output_df, output_path
-
-def generate_bounded_noise(
-        n,
-        reference_variance,
-        variance_tolerance=0.05,
-        absolute_variance_tolerance=0.0,
-        randomness=1.0,
-        seed=43,
-        rng=None
-):
-    """
-    Generates bounded random perturbations with zero mean.
-
-    The maximum perturbation is derived from the
-    permitted variance deviation.
-
-    randomness:
-        0.0 = no randomness
-        1.0 = maximum permitted randomness
-    """
-
-    if n < 2:
-        raise ValueError(
-            "At least two observations are required"
-        )
-
-    if (
-            reference_variance < 0
-            or not np.isfinite(reference_variance)
-    ):
-        raise ValueError(
-            "Reference variance must be finite and non-negative"
-        )
-
-    if (
-            variance_tolerance < 0
-            or absolute_variance_tolerance < 0
-            or not np.isfinite(variance_tolerance)
-            or not np.isfinite(absolute_variance_tolerance)
-    ):
-        raise ValueError(
-            "Variance tolerances must be finite and non-negative"
-        )
-
-    if not 0 <= randomness <= 1:
-        raise ValueError(
-            "Randomness must be between 0 and 1"
-        )
-
-    if rng is None:
-        rng = np.random.default_rng(seed)
-
-    # Calculate allowed variance deviation
-    allowed_variance_error = (
-            reference_variance * variance_tolerance
-            + absolute_variance_tolerance
-    )
-
-    reference_std = np.sqrt(reference_variance)
-
-    # Maximum standard deviation of random noise
-    max_noise_std = (
-            np.sqrt(reference_variance + allowed_variance_error)
-            - reference_std
-    )
-
-    # Maximum individual perturbation
-    max_deviation = (
-            max_noise_std * np.sqrt((n - 1) / n)
-    )
-
-    if max_deviation == 0 or randomness == 0:
-        return np.zeros(n), max_deviation
-
-    # Generate random values in opposite pairs
-    # This guarantees that the perturbations sum to zero
-    half = rng.uniform(-1, 1, size=n // 2)
-
-    noise = np.concatenate([half, -half])
-
-    if n % 2:
-        noise = np.append(noise, 0.0)
-
-    rng.shuffle(noise)
-
-    peak = np.max(np.abs(noise))
-
-    if peak == 0:
-        return np.zeros(n), max_deviation
-
-    # Determine actual perturbation strength
-    actual_deviation = (
-            rng.uniform(0, randomness) * max_deviation
-    )
-
-    noise = noise / peak * actual_deviation
-
-    return noise, max_deviation
-
-
-def get_valid_values(input_df, output_df, column):
-
-    if (
-            not pd.api.types.is_numeric_dtype(input_df[column])
-            or pd.api.types.is_bool_dtype(input_df[column])
-    ):
-        raise TypeError("Input column must be numeric")
-
-    if (
-            not pd.api.types.is_numeric_dtype(output_df[column])
-            or pd.api.types.is_bool_dtype(output_df[column])
-    ):
-        raise TypeError("Output column must be numeric")
-
-    # Only consider rows that are valid in BOTH datasets
-    valid_mask = (
-            input_df[column].notna()
-            & output_df[column].notna()
-    )
-
-    # Extract corresponding values
-    input_values = input_df.loc[
-        valid_mask, column
-    ].to_numpy(dtype=float)
-
-    output_values = output_df.loc[
-        valid_mask, column
-    ].to_numpy(dtype=float)
-
-    if len(input_values) < 2:
-        raise ValueError("At least two valid observations required")
-
-    if not np.isfinite(input_values).all():
-        raise ValueError("Input contains infinite values")
-
-    if not np.isfinite(output_values).all():
-        raise ValueError("Output contains infinite values")
-
-    return valid_mask, input_values, output_values
