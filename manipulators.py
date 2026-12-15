@@ -6,10 +6,12 @@ The module separates three concerns:
 2. Constraint specifications: declare what should be preserved or achieved.
 3. Validators: check those constraints after a transformation.
 
-NullRatioManipulator, FrequencyDistributionManipulator, DependencyManipulator,
+NullRatioManipulator, FrequencyDistributionManipulator, HistogramManipulator,
+DependencyManipulator, JointDistributionManipulator, NullPatternManipulator,
 JoinKeyManipulator, and GroupSizeManipulator contain first-version
-transformations. The latter two implement deliberately narrow relational
-semantics that can be extended as the research requirements become clearer.
+transformations. The relational manipulators implement
+deliberately narrow semantics that can be extended as research requirements
+become clearer.
 
 Assumptions
 -----------
@@ -22,6 +24,7 @@ Assumptions
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Literal, Mapping, Protocol, Sequence, TypeAlias
 
@@ -152,6 +155,20 @@ class FrequencyDistributionTarget:
 
 
 @dataclass(frozen=True)
+class HistogramTarget:
+    table: str
+    column: str
+    # Strictly increasing bin boundaries. The first and last bins must contain
+    # the observed minimum and maximum, respectively.
+    bin_edges: tuple[float, ...]
+    # Desired proportions of non-NULL rows per bin; they must sum to 1.0.
+    # Exact proportions may not be achievable when duplicate values are kept
+    # together, so strict=False reports the closest order-preserving profile.
+    bin_proportions: tuple[float, ...]
+    strict: bool = False
+
+
+@dataclass(frozen=True)
 class DependencyTarget:
     table: str
     columns: tuple[str, ...]
@@ -160,6 +177,27 @@ class DependencyTarget:
     # "shuffle" randomizes pairing; "align" / "anti_align" create monotone
     # positive / negative rank pairings while preserving both marginals.
     association_specification: Mapping[str, Any]
+
+
+@dataclass(frozen=True)
+class JointDistributionTarget:
+    table: str
+    columns: tuple[str, ...]
+    # Version 1 independently permutes each selected column's non-NULL values
+    # among that column's existing non-NULL row positions. This preserves each
+    # column's exact marginal distribution and NULL mask while disrupting the
+    # observed row-wise joint distribution.
+    operation: Literal["independent_shuffle"] = "independent_shuffle"
+
+
+@dataclass(frozen=True)
+class NullPatternTarget:
+    table: str
+    columns: tuple[str, ...]
+    # Exact histogram of row-wise NULL patterns. Each key is a tuple of bools
+    # in column order: True means NULL, False means non-NULL. Counts must sum
+    # to the table row count and imply the existing per-column NULL counts.
+    target_pattern_counts: Mapping[tuple[bool, ...], int]
 
 
 @dataclass(frozen=True)
@@ -535,7 +573,411 @@ class FrequencyDistributionManipulator:
 
 
 # ---------------------------------------------------------------------------
-# 3. Dependency manipulator
+# 3. Histogram manipulator
+# ---------------------------------------------------------------------------
+
+
+def _largest_remainder_counts(total: int, proportions: Sequence[float]) -> np.ndarray:
+    """Convert proportions into integer counts summing exactly to ``total``."""
+
+    raw_counts = np.asarray(proportions, dtype=float) * int(total)
+    counts = np.floor(raw_counts).astype(int)
+    remaining = int(total - counts.sum())
+    if remaining:
+        order = np.argsort(-(raw_counts - counts), kind="stable")
+        counts[order[:remaining]] += 1
+    return counts
+
+
+def _best_contiguous_weighted_partition(
+    weights: Sequence[int],
+    target_counts: Sequence[int],
+) -> list[int]:
+    """Partition ordered value groups into contiguous bins near target counts.
+
+    Each distinct input value is treated as an indivisible group weighted by
+    its row frequency. Dynamic programming minimizes squared cumulative-count
+    error while preserving the order of distinct values. The first and last
+    bins are required to receive at least one group so the observed extrema
+    remain in the outer bins.
+    """
+
+    weights_array = np.asarray(weights, dtype=np.int64)
+    targets_array = np.asarray(target_counts, dtype=np.int64)
+    distinct_count = len(weights_array)
+    bin_count = len(targets_array)
+
+    if bin_count == 1:
+        return [0, distinct_count]
+    if distinct_count < 2:
+        raise ValueError("At least two distinct values are needed for a non-trivial histogram change")
+
+    prefix = np.concatenate(([0], np.cumsum(weights_array)))
+    previous_cost = np.full(distinct_count + 1, np.inf, dtype=float)
+    previous_cost[0] = 0.0
+    back_pointers: list[np.ndarray] = []
+
+    cumulative_targets = np.cumsum(targets_array)[:-1]
+    for boundary_number, cumulative_target in enumerate(cumulative_targets, start=1):
+        current_cost = np.full(distinct_count + 1, np.inf, dtype=float)
+        back_pointer = np.zeros(distinct_count + 1, dtype=int)
+
+        best_cost = np.inf
+        best_index = 0
+        for cut in range(distinct_count + 1):
+            if previous_cost[cut] < best_cost:
+                best_cost = previous_cost[cut]
+                best_index = cut
+            current_cost[cut] = (
+                best_cost + float(prefix[cut] - cumulative_target) ** 2
+            )
+            back_pointer[cut] = best_index
+
+        # Keep the minimum in the first bin and the maximum in the last bin.
+        if boundary_number == 1:
+            current_cost[0] = np.inf
+        if boundary_number == bin_count - 1:
+            current_cost[distinct_count] = np.inf
+        if not np.isfinite(current_cost).any():
+            raise ValueError("Unable to partition distinct values across the requested bins")
+
+        back_pointers.append(back_pointer)
+        previous_cost = current_cost
+
+    final_cut = int(np.argmin(previous_cost))
+    cuts = [0] * (bin_count + 1)
+    cuts[-1] = distinct_count
+    for boundary_index in range(bin_count - 2, -1, -1):
+        cuts[boundary_index + 1] = final_cut
+        final_cut = int(back_pointers[boundary_index][final_cut])
+    cuts[0] = 0
+    return cuts
+
+
+def _spaced_integer_values(low: int, high: int, count: int) -> list[int]:
+    """Return ``count`` ordered, distinct integers inside an inclusive range."""
+
+    if count == 0:
+        return []
+    if high - low + 1 < count:
+        raise ValueError(
+            "A target histogram bin does not contain enough representable integer "
+            "values to preserve the original cardinality"
+        )
+    if count == 1:
+        return [int(low)]
+    offsets = np.floor(np.linspace(0, high - low, count)).astype(np.int64)
+    values = (offsets + int(low)).tolist()
+    if len(set(values)) != count:
+        raise ValueError("Unable to generate distinct integer values inside a target bin")
+    return [int(value) for value in values]
+
+
+def _values_for_histogram_bin(
+    bin_index: int,
+    bin_count: int,
+    count: int,
+    *,
+    edges: np.ndarray,
+    minimum: float,
+    maximum: float,
+    integer_values: bool,
+) -> list[float] | list[int]:
+    """Generate increasing distinct values in one target bin."""
+
+    if count == 0:
+        return []
+
+    is_first = bin_index == 0
+    is_last = bin_index == bin_count - 1
+
+    if integer_values:
+        min_int = int(minimum)
+        max_int = int(maximum)
+        if bin_count == 1:
+            return _spaced_integer_values(min_int, max_int, count)
+        if is_first:
+            if count == 1:
+                return [min_int]
+            upper = int(np.ceil(edges[1])) - 1
+            return [min_int] + _spaced_integer_values(min_int + 1, upper, count - 1)
+        if is_last:
+            if count == 1:
+                return [max_int]
+            lower = int(np.ceil(edges[-2]))
+            return _spaced_integer_values(lower, max_int - 1, count - 1) + [max_int]
+        lower = int(np.ceil(edges[bin_index]))
+        upper = int(np.ceil(edges[bin_index + 1])) - 1
+        return _spaced_integer_values(lower, upper, count)
+
+    if bin_count == 1:
+        if count == 1:
+            return [float(minimum)]
+        return np.linspace(minimum, maximum, count).tolist()
+    if is_first:
+        if count == 1:
+            return [float(minimum)]
+        interior = np.linspace(minimum, edges[1], count + 1)[1:-1]
+        return [float(minimum)] + interior.tolist()
+    if is_last:
+        if count == 1:
+            return [float(maximum)]
+        interior = np.linspace(edges[-2], maximum, count + 1)[1:-1]
+        return interior.tolist() + [float(maximum)]
+
+    return np.linspace(
+        edges[bin_index], edges[bin_index + 1], count + 2
+    )[1:-1].tolist()
+
+
+@dataclass
+class HistogramManipulator:
+    """Reshape a numeric column's histogram while retaining its value weights.
+
+    Version-1 semantics
+    -------------------
+    - The column must contain finite, real numeric values and at least one
+      non-NULL observation.
+    - ``bin_edges`` define left-closed, right-open bins, with the final bin
+      including its right edge (the same convention as ``numpy.histogram``).
+    - ``bin_proportions`` specifies desired proportions among non-NULL rows.
+    - Distinct input values are kept as indivisible, ordered groups: the
+      multiplicity of each rank group and the number of distinct values are
+      preserved exactly, although the numeric values themselves are remapped.
+    - Distinct values are mapped monotonically into the requested bins. The
+      observed minimum and maximum, NULL positions, and row count are preserved.
+    - Because duplicate-value groups cannot be split, the requested histogram
+      may only be approximated. Set ``strict=True`` to reject a non-exact fit.
+
+    The operation is deterministic; ``rng`` is accepted for interface
+    compatibility but is not needed for this rank-preserving transformation.
+    """
+
+    target: HistogramTarget
+
+    @property
+    def name(self) -> str:
+        return "histogram"
+
+    def constraints(self) -> tuple[ConstraintSpec, ...]:
+        return (
+            ConstraintSpec(
+                "row_count", "preserve", "Keep the number of rows unchanged.", 0.0,
+                {"table": self.target.table},
+            ),
+            ConstraintSpec(
+                "null_mask", "preserve", "Keep the column NULL positions unchanged.", 0.0,
+                {"table": self.target.table, "column": self.target.column},
+            ),
+            ConstraintSpec(
+                "distinct_value_multiplicities", "preserve",
+                "Keep the row-frequency weight of each ordered distinct-value group.", 0.0,
+                {"table": self.target.table, "column": self.target.column},
+            ),
+            ConstraintSpec(
+                "distinct_value_count", "preserve",
+                "Keep the number of distinct non-NULL values unchanged.", 0.0,
+                {"table": self.target.table, "column": self.target.column},
+            ),
+            ConstraintSpec(
+                "value_range", "preserve", "Keep the observed minimum and maximum unchanged.", 0.0,
+                {"table": self.target.table, "column": self.target.column},
+            ),
+            ConstraintSpec(
+                "histogram", "target", "Approach the requested histogram proportions.", None,
+                {
+                    "table": self.target.table,
+                    "column": self.target.column,
+                    "bin_edges": self.target.bin_edges,
+                    "bin_proportions": self.target.bin_proportions,
+                    "strict": self.target.strict,
+                },
+            ),
+        )
+
+    def apply(
+        self,
+        reference: Dataset,
+        candidate: Dataset,
+        *,
+        rng: np.random.Generator,
+    ) -> ManipulationResult:
+        del rng  # The rank-preserving mapping is deterministic.
+        table = self.target.table
+        column = self.target.column
+        ref_df = _get_table(reference, table, "reference")
+        candidate_df = _get_table(candidate, table, "candidate")
+        _validate_aligned_tables(ref_df, candidate_df, table)
+
+        if column not in ref_df.columns or column not in candidate_df.columns:
+            raise KeyError(f"Column '{column}' not found in table '{table}'")
+
+        series = candidate_df[column]
+        dtype = series.dtype
+        if (
+            not pd.api.types.is_numeric_dtype(dtype)
+            or pd.api.types.is_bool_dtype(dtype)
+            or pd.api.types.is_complex_dtype(dtype)
+        ):
+            raise TypeError("HistogramManipulator requires a real numeric column")
+
+        edges = np.asarray(self.target.bin_edges, dtype=float)
+        proportions = np.asarray(self.target.bin_proportions, dtype=float)
+        if edges.ndim != 1 or len(edges) < 2 or not np.isfinite(edges).all():
+            raise ValueError("bin_edges must contain at least two finite numeric boundaries")
+        if np.any(np.diff(edges) <= 0):
+            raise ValueError("bin_edges must be strictly increasing")
+        if proportions.ndim != 1 or len(proportions) != len(edges) - 1:
+            raise ValueError("bin_proportions must contain one value per histogram bin")
+        if (
+            not np.isfinite(proportions).all()
+            or np.any(proportions < 0)
+            or not np.isclose(float(proportions.sum()), 1.0, rtol=1e-9, atol=1e-12)
+        ):
+            raise ValueError("bin_proportions must be finite, non-negative, and sum to 1.0")
+        proportions = proportions / float(proportions.sum())
+
+        null_mask = series.isna().to_numpy()
+        non_null_positions = np.flatnonzero(~null_mask)
+        if len(non_null_positions) == 0:
+            raise ValueError("Cannot manipulate a histogram with no non-NULL observations")
+
+        non_null_original = series.iloc[non_null_positions].to_numpy()
+        try:
+            numeric_values = np.asarray(non_null_original, dtype=np.float64)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise TypeError("HistogramManipulator requires values convertible to float64") from exc
+        if not np.isfinite(numeric_values).all():
+            raise ValueError("HistogramManipulator does not support infinite values")
+
+        is_integer = pd.api.types.is_integer_dtype(dtype)
+        if is_integer:
+            # Float bin boundaries cannot distinguish adjacent integers above
+            # 2**53 reliably, so fail rather than silently alter large keys.
+            if np.any(np.abs(numeric_values) > 2**53):
+                raise ValueError("Integer values outside the exact float64 range are unsupported")
+            numeric_values = np.asarray([int(value) for value in non_null_original], dtype=np.float64)
+
+        minimum = float(np.min(numeric_values))
+        maximum = float(np.max(numeric_values))
+        if edges[0] > minimum or edges[-1] < maximum:
+            raise ValueError("bin_edges must cover the observed minimum and maximum")
+        if minimum != maximum and (
+            not (edges[0] <= minimum < edges[1])
+            or not (edges[-2] <= maximum <= edges[-1])
+        ):
+            raise ValueError(
+                "The first bin must contain the observed minimum and the last bin "
+                "must contain the observed maximum"
+            )
+
+        unique_values, inverse, weights = np.unique(
+            numeric_values, return_inverse=True, return_counts=True
+        )
+        target_counts = _largest_remainder_counts(len(numeric_values), proportions)
+        histogram_before = np.histogram(numeric_values, bins=edges)[0].astype(int)
+
+        if len(unique_values) == 1:
+            # A constant column has no movable support while preserving its
+            # range and cardinality. It is returned unchanged and reported.
+            mapped_non_null_values = numeric_values.copy()
+            # A constant column has only one possible histogram bin.
+        else:
+            cuts = _best_contiguous_weighted_partition(weights, target_counts)
+            achieved_group_counts = np.asarray(
+                [int(np.sum(weights[cuts[i]:cuts[i + 1]])) for i in range(len(target_counts))],
+                dtype=int,
+            )
+            if self.target.strict and not np.array_equal(achieved_group_counts, target_counts):
+                raise ValueError(
+                    "Exact target histogram is incompatible with preserving each distinct "
+                    "value's frequency; use strict=False or choose a feasible target"
+                )
+
+            mapped_unique: list[float | int] = []
+            for bin_index in range(len(target_counts)):
+                start, stop = cuts[bin_index], cuts[bin_index + 1]
+                mapped_unique.extend(
+                    _values_for_histogram_bin(
+                        bin_index,
+                        len(target_counts),
+                        stop - start,
+                        edges=edges,
+                        minimum=minimum,
+                        maximum=maximum,
+                        integer_values=is_integer,
+                    )
+                )
+
+            if len(mapped_unique) != len(unique_values):
+                raise RuntimeError("Internal error: histogram mapping changed distinct-value count")
+            output_unique_values = np.asarray(mapped_unique, dtype=np.float64)
+            if not np.all(np.diff(output_unique_values) > 0):
+                raise ValueError(
+                    "Target bins do not provide enough distinct numeric positions "
+                    "to preserve the value cardinality"
+                )
+            mapped_non_null_values = output_unique_values[inverse]
+
+        result_dataset = _copy_dataset(candidate)
+        result_df = result_dataset[table]
+        updated = result_df[column].astype("object")
+        updated.iloc[non_null_positions] = mapped_non_null_values
+        try:
+            updated = updated.astype(dtype)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError(
+                f"The transformed values cannot be represented by the original dtype {dtype}"
+            ) from exc
+        result_df[column] = updated
+
+        realized_values = result_df[column].iloc[non_null_positions].to_numpy(dtype=float)
+        realized_unique = np.unique(realized_values)
+        if len(realized_unique) != len(unique_values):
+            raise ValueError("Casting to the original dtype would collapse distinct values")
+        histogram_after = np.histogram(realized_values, bins=edges)[0].astype(int)
+        if self.target.strict and not np.array_equal(histogram_after, target_counts):
+            raise ValueError("Exact target histogram could not be reached")
+        null_mask_preserved = np.array_equal(null_mask, result_df[column].isna().to_numpy())
+        value_frequency_profile_preserved = np.array_equal(
+            np.sort(weights),
+            np.sort(pd.Series(realized_values).value_counts(sort=False).to_numpy(dtype=int)),
+        )
+
+        return ManipulationResult(
+            dataset=result_dataset,
+            manipulator=self.name,
+            metadata={
+                "table": table,
+                "column": column,
+                "bin_edges": edges.tolist(),
+                "target_bin_proportions": proportions.tolist(),
+                "target_bin_counts": target_counts.tolist(),
+                "histogram_before": histogram_before.tolist(),
+                "histogram_after": histogram_after.tolist(),
+                "histogram_after_proportions": (
+                    (histogram_after / len(realized_values)).tolist()
+                    if len(realized_values) else []
+                ),
+                "strict_target": bool(self.target.strict),
+                "exact_target_reached": bool(np.array_equal(histogram_after, target_counts)),
+                "row_count_preserved": len(result_df) == len(candidate_df),
+                "null_mask_preserved": bool(null_mask_preserved),
+                "distinct_value_multiplicities_preserved": bool(value_frequency_profile_preserved),
+                "distinct_count_before": int(len(unique_values)),
+                "distinct_count_after": int(result_df[column].nunique(dropna=True)),
+                "minimum_before": minimum,
+                "minimum_after": float(np.min(realized_values)),
+                "maximum_before": maximum,
+                "maximum_after": float(np.max(realized_values)),
+                "rank_order_preserved": True,
+                "seed_controlled_by_caller": False,
+            },
+        )
+
+
+# ---------------------------------------------------------------------------
+# 4. Dependency manipulator
 # ---------------------------------------------------------------------------
 
 
@@ -729,7 +1171,520 @@ class DependencyManipulator:
 
 
 # ---------------------------------------------------------------------------
-# 4. Join-key manipulator
+# 5. Joint-distribution manipulator
+# ---------------------------------------------------------------------------
+
+
+def _joint_value_key(value: Any) -> tuple[Any, ...]:
+    """Return a hashable, type-aware key for a scalar value, including NULL.
+
+    Type information avoids treating values such as ``1`` and ``True`` as the
+    same category. NULL values from different pandas/NumPy dtypes are treated
+    as the same missing-value marker.
+    """
+
+    if not pd.api.types.is_scalar(value):
+        raise TypeError(
+            "Joint-distribution manipulation requires scalar column values; "
+            f"got {type(value).__name__}"
+        )
+
+    null_test = pd.isna(value)
+    if isinstance(null_test, (bool, np.bool_)) and bool(null_test):
+        return ("__NULL__",)
+
+    try:
+        hash(value)
+    except TypeError as exc:
+        raise TypeError(
+            "Joint-distribution manipulation requires hashable column values; "
+            f"got {type(value).__name__}"
+        ) from exc
+
+    value_type = type(value)
+    return ("__VALUE__", value_type.__module__, value_type.__qualname__, value)
+
+
+def _column_value_profile(series: pd.Series) -> Counter[tuple[Any, ...]]:
+    """Count a column's exact empirical value support, including NULL."""
+
+    return Counter(_joint_value_key(value) for value in series.array)
+
+
+def _joint_value_profile(
+    frame: pd.DataFrame,
+    columns: Sequence[str],
+) -> Counter[tuple[tuple[Any, ...], ...]]:
+    """Count observed row-wise combinations, treating NULL as a value state."""
+
+    return Counter(
+        tuple(_joint_value_key(value) for value in row)
+        for row in frame.loc[:, list(columns)].itertuples(index=False, name=None)
+    )
+
+
+def _profile_entropy_bits(
+    profile: Counter[tuple[tuple[Any, ...], ...]],
+) -> float:
+    """Return plug-in entropy of an empirical categorical profile in bits."""
+
+    total = sum(profile.values())
+    if total == 0:
+        return 0.0
+    probabilities = np.fromiter(
+        (count / total for count in profile.values()), dtype=float
+    )
+    return float(-np.sum(probabilities * np.log2(probabilities)))
+
+
+@dataclass
+class JointDistributionManipulator:
+    """Disrupt row-wise dependencies across multiple columns.
+
+    Version-1 semantics
+    -------------------
+    - At least two distinct columns from one table are required.
+    - Each selected column is independently permuted across its own non-NULL
+      row positions. A column's exact non-NULL values and NULL positions are
+      therefore preserved.
+    - Row count, selected-column marginal distributions, and selected-column
+      NULL masks are preserved exactly.
+    - The joint distribution is changed by re-pairing values across columns.
+      The operation does not guarantee a particular mutual information,
+      correlation, or number of distinct combinations; those are measured in
+      the result metadata rather than treated as exact targets.
+    - Unselected columns and all other tables are left unchanged.
+
+    Reference and candidate tables must be positionally aligned. The reference
+    is used for alignment/schema validation; the candidate is transformed.
+    """
+
+    target: JointDistributionTarget
+
+    @property
+    def name(self) -> str:
+        return "joint_distribution"
+
+    def constraints(self) -> tuple[ConstraintSpec, ...]:
+        return (
+            ConstraintSpec(
+                "row_count",
+                "preserve",
+                "Keep the number of rows unchanged.",
+                0.0,
+                {"table": self.target.table},
+            ),
+            ConstraintSpec(
+                "column_null_masks",
+                "preserve",
+                "Keep the NULL positions of every selected column unchanged.",
+                0.0,
+                {"table": self.target.table, "columns": self.target.columns},
+            ),
+            ConstraintSpec(
+                "column_marginal_distributions",
+                "preserve",
+                "Preserve the exact empirical value distribution of every selected column.",
+                0.0,
+                {"table": self.target.table, "columns": self.target.columns},
+            ),
+            ConstraintSpec(
+                "joint_distribution",
+                "target",
+                "Independently re-pair selected-column values across rows.",
+                None,
+                {
+                    "table": self.target.table,
+                    "columns": self.target.columns,
+                    "operation": self.target.operation,
+                },
+            ),
+        )
+
+    def apply(
+        self,
+        reference: Dataset,
+        candidate: Dataset,
+        *,
+        rng: np.random.Generator,
+    ) -> ManipulationResult:
+        table = self.target.table
+        columns = self.target.columns
+
+        if not isinstance(columns, tuple) or len(columns) < 2:
+            raise ValueError(
+                "JointDistributionManipulator requires a tuple of at least two columns"
+            )
+        if any(not isinstance(column, str) or not column for column in columns):
+            raise ValueError("Selected column names must be non-empty strings")
+        if len(set(columns)) != len(columns):
+            raise ValueError("Selected columns must be distinct")
+        if self.target.operation != "independent_shuffle":
+            raise ValueError(
+                "Unsupported joint-distribution operation. "
+                "Version 1 supports only 'independent_shuffle'."
+            )
+
+        ref_df = _get_table(reference, table, "reference")
+        candidate_df = _get_table(candidate, table, "candidate")
+        _validate_aligned_tables(ref_df, candidate_df, table)
+
+        missing_columns = [
+            column
+            for column in columns
+            if column not in ref_df.columns or column not in candidate_df.columns
+        ]
+        if missing_columns:
+            raise KeyError(
+                f"Selected columns not found in table '{table}': {missing_columns!r}"
+            )
+
+        # Validate values and capture the candidate's initial empirical profiles.
+        marginal_profiles_before = {
+            column: _column_value_profile(candidate_df[column])
+            for column in columns
+        }
+        joint_profile_before = _joint_value_profile(candidate_df, columns)
+        joint_entropy_before = _profile_entropy_bits(joint_profile_before)
+        null_masks_before = {
+            column: candidate_df[column].isna().to_numpy(copy=True)
+            for column in columns
+        }
+
+        result_dataset = _copy_dataset(candidate)
+        result_df = result_dataset[table]
+        shuffled_value_counts: dict[str, int] = {}
+
+        for column in columns:
+            current_series = result_df[column]
+            non_null_positions = np.flatnonzero(current_series.notna().to_numpy())
+            shuffled_value_counts[column] = int(len(non_null_positions))
+
+            # A single non-NULL value cannot be re-paired with another row.
+            if len(non_null_positions) < 2:
+                continue
+
+            original_dtype = current_series.dtype
+            values = current_series.iloc[non_null_positions].to_numpy(copy=True)
+            shuffled_values = rng.permutation(values)
+
+            updated_series = current_series.copy(deep=True)
+            try:
+                updated_series.iloc[non_null_positions] = shuffled_values
+            except (TypeError, ValueError):
+                # Object dtype is a safe fallback for categorical and extension
+                # dtypes if pandas rejects an otherwise valid permutation.
+                updated_series = updated_series.astype("object")
+                updated_series.iloc[non_null_positions] = shuffled_values
+
+            # Keep the original dtype whenever pandas can represent the values.
+            if updated_series.dtype != original_dtype:
+                try:
+                    updated_series = updated_series.astype(original_dtype)
+                except (TypeError, ValueError, OverflowError):
+                    pass
+            result_df[column] = updated_series
+
+        marginal_preserved = {
+            column: (
+                marginal_profiles_before[column]
+                == _column_value_profile(result_df[column])
+            )
+            for column in columns
+        }
+        null_masks_preserved = {
+            column: np.array_equal(
+                null_masks_before[column],
+                result_df[column].isna().to_numpy(),
+            )
+            for column in columns
+        }
+
+        joint_profile_after = _joint_value_profile(result_df, columns)
+        joint_entropy_after = _profile_entropy_bits(joint_profile_after)
+        before_rows = [
+            tuple(_joint_value_key(value) for value in row)
+            for row in candidate_df.loc[:, list(columns)].itertuples(
+                index=False, name=None
+            )
+        ]
+        after_rows = [
+            tuple(_joint_value_key(value) for value in row)
+            for row in result_df.loc[:, list(columns)].itertuples(
+                index=False, name=None
+            )
+        ]
+        changed_row_assignments = sum(
+            before != after for before, after in zip(before_rows, after_rows)
+        )
+
+        return ManipulationResult(
+            dataset=result_dataset,
+            manipulator=self.name,
+            metadata={
+                "table": table,
+                "columns": columns,
+                "operation": self.target.operation,
+                "row_count": len(result_df),
+                "non_null_values_per_column": shuffled_value_counts,
+                "null_masks_preserved": null_masks_preserved,
+                "marginal_distributions_preserved": marginal_preserved,
+                "joint_distinct_combinations_before": len(joint_profile_before),
+                "joint_distinct_combinations_after": len(joint_profile_after),
+                "joint_entropy_bits_before": joint_entropy_before,
+                "joint_entropy_bits_after": joint_entropy_after,
+                "joint_frequency_profile_changed": (
+                    joint_profile_before != joint_profile_after
+                ),
+                "joint_row_assignments_changed": int(changed_row_assignments),
+                "all_selected_marginals_preserved": all(marginal_preserved.values()),
+                "all_selected_null_masks_preserved": all(
+                    null_masks_preserved.values()
+                ),
+                "seed_controlled_by_caller": True,
+            },
+        )
+
+
+# ---------------------------------------------------------------------------
+# 6. NULL-pattern manipulator
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class NullPatternManipulator:
+    """Control row-wise NULL co-occurrence across multiple columns.
+
+    Version-1 semantics
+    -------------------
+    - At least two distinct columns from one table are required.
+    - ``target_pattern_counts`` is an exact histogram of NULL patterns, with
+      ``True`` representing NULL and positions following ``target.columns``.
+    - The target profile must preserve the current number of NULL values in
+      each selected column; it changes their row-wise co-occurrence, not their
+      individual NULL ratios.
+    - Each selected column's non-NULL empirical value distribution is retained.
+      Values from rows that become NULL are moved, in row order, into newly
+      non-NULL positions. Values already in positions that remain non-NULL do
+      not move.
+    - Row count and all unselected data remain unchanged.
+    """
+
+    target: NullPatternTarget
+
+    @property
+    def name(self) -> str:
+        return "null_pattern"
+
+    def constraints(self) -> tuple[ConstraintSpec, ...]:
+        return (
+            ConstraintSpec(
+                "row_count", "preserve", "Keep the number of rows unchanged.", 0.0,
+                {"table": self.target.table},
+            ),
+            ConstraintSpec(
+                "per_column_null_count", "preserve",
+                "Keep the NULL count of each selected column unchanged.", 0.0,
+                {"table": self.target.table, "columns": self.target.columns},
+            ),
+            ConstraintSpec(
+                "per_column_non_null_distribution", "preserve",
+                "Preserve each selected column's non-NULL value distribution.", 0.0,
+                {"table": self.target.table, "columns": self.target.columns},
+            ),
+            ConstraintSpec(
+                "null_pattern_distribution", "target",
+                "Reach the requested exact histogram of row-wise NULL patterns.", 0.0,
+                {
+                    "table": self.target.table,
+                    "columns": self.target.columns,
+                    "target_pattern_counts": self.target.target_pattern_counts,
+                },
+            ),
+        )
+
+    def apply(
+        self,
+        reference: Dataset,
+        candidate: Dataset,
+        *,
+        rng: np.random.Generator,
+    ) -> ManipulationResult:
+        table = self.target.table
+        columns = self.target.columns
+        if not isinstance(columns, tuple) or len(columns) < 2:
+            raise ValueError("NullPatternManipulator requires a tuple of at least two columns")
+        if any(not isinstance(column, str) or not column for column in columns):
+            raise ValueError("Selected column names must be non-empty strings")
+        if len(set(columns)) != len(columns):
+            raise ValueError("Selected columns must be distinct")
+
+        ref_df = _get_table(reference, table, "reference")
+        candidate_df = _get_table(candidate, table, "candidate")
+        _validate_aligned_tables(ref_df, candidate_df, table)
+        missing_columns = [
+            column for column in columns
+            if column not in ref_df.columns or column not in candidate_df.columns
+        ]
+        if missing_columns:
+            raise KeyError(f"Selected columns not found in table '{table}': {missing_columns!r}")
+        if len(candidate_df) == 0:
+            raise ValueError("Cannot manipulate NULL patterns in an empty table")
+
+        profile = self.target.target_pattern_counts
+        if not isinstance(profile, Mapping) or not profile:
+            raise ValueError("target_pattern_counts must be a non-empty mapping")
+
+        normalized_profile: dict[tuple[bool, ...], int] = {}
+        for pattern, count in profile.items():
+            if not isinstance(pattern, tuple) or len(pattern) != len(columns):
+                raise ValueError(
+                    "Each NULL pattern must be a tuple of bools matching the selected columns"
+                )
+            if any(not isinstance(value, (bool, np.bool_)) for value in pattern):
+                raise TypeError("NULL pattern entries must be bool values (True means NULL)")
+            if (
+                isinstance(count, (bool, np.bool_))
+                or not isinstance(count, (int, np.integer))
+                or int(count) < 0
+            ):
+                raise ValueError("NULL pattern counts must be non-negative integers")
+            normalized_profile[tuple(bool(value) for value in pattern)] = int(count)
+
+        if sum(normalized_profile.values()) != len(candidate_df):
+            raise ValueError(
+                "target_pattern_counts must account for every table row: "
+                f"expected {len(candidate_df)}, got {sum(normalized_profile.values())}"
+            )
+        normalized_profile = {
+            pattern: count for pattern, count in normalized_profile.items() if count > 0
+        }
+        if not normalized_profile:
+            raise ValueError("At least one NULL pattern must have a positive count")
+
+        null_masks_before = {
+            column: candidate_df[column].isna().to_numpy(copy=True)
+            for column in columns
+        }
+        for column_index, column in enumerate(columns):
+            requested_nulls = sum(
+                count for pattern, count in normalized_profile.items()
+                if pattern[column_index]
+            )
+            actual_nulls = int(null_masks_before[column].sum())
+            if requested_nulls != actual_nulls:
+                raise ValueError(
+                    f"Target profile implies {requested_nulls} NULLs for '{column}', "
+                    f"but the candidate currently has {actual_nulls}; per-column NULL "
+                    "ratios must be preserved"
+                )
+
+        def pattern_key(row: Sequence[Any]) -> tuple[bool, ...]:
+            return tuple(bool(value) for value in row)
+
+        patterns_before = np.column_stack([null_masks_before[column] for column in columns])
+        before_counts: Counter[tuple[bool, ...]] = Counter(
+            pattern_key(row) for row in patterns_before
+        )
+
+        assigned_patterns = np.empty((len(candidate_df), len(columns)), dtype=bool)
+        cursor = 0
+        for pattern, count in normalized_profile.items():
+            assigned_patterns[cursor:cursor + count, :] = np.asarray(pattern, dtype=bool)
+            cursor += count
+        rng.shuffle(assigned_patterns, axis=0)
+
+        result_dataset = _copy_dataset(candidate)
+        result_df = result_dataset[table]
+        moved_values: dict[str, int] = {}
+        marginal_profiles_before = {
+            column: _column_value_profile(candidate_df[column])
+            for column in columns
+        }
+
+        for column_index, column in enumerate(columns):
+            current_series = candidate_df[column]
+            current_null_mask = null_masks_before[column]
+            target_null_mask = assigned_patterns[:, column_index]
+            newly_null_positions = np.flatnonzero(~current_null_mask & target_null_mask)
+            newly_non_null_positions = np.flatnonzero(current_null_mask & ~target_null_mask)
+            if len(newly_null_positions) != len(newly_non_null_positions):
+                raise RuntimeError(
+                    "Internal error: target NULL pattern changed a column's NULL count"
+                )
+
+            updated_series = result_df[column].astype("object")
+            if len(newly_null_positions):
+                displaced_values = current_series.iloc[newly_null_positions].to_numpy(dtype=object)
+                updated_series.iloc[newly_null_positions] = pd.NA
+                # Stable positional transfer minimizes unrelated changes to
+                # the non-NULL value ordering within this column.
+                updated_series.iloc[newly_non_null_positions] = displaced_values
+            try:
+                updated_series = updated_series.astype(current_series.dtype)
+            except (TypeError, ValueError, OverflowError):
+                # Object is a safe fallback for mixed/extension values. The
+                # selected column's values and missingness remain explicit.
+                pass
+            result_df[column] = updated_series
+            moved_values[column] = int(len(newly_null_positions))
+
+        output_patterns = np.column_stack(
+            [result_df[column].isna().to_numpy() for column in columns]
+        )
+        after_counts: Counter[tuple[bool, ...]] = Counter(
+            pattern_key(row) for row in output_patterns
+        )
+        null_masks_preserved_as_marginals = {
+            column: int(result_df[column].isna().sum()) == int(null_masks_before[column].sum())
+            for column in columns
+        }
+        marginal_profiles_preserved = {
+            column: (
+                marginal_profiles_before[column] == _column_value_profile(result_df[column])
+            )
+            for column in columns
+        }
+
+        def printable_profile(counts: Mapping[tuple[bool, ...], int]) -> dict[str, int]:
+            return {
+                "".join("1" if is_null else "0" for is_null in pattern): int(count)
+                for pattern, count in sorted(counts.items())
+            }
+
+        row_null_patterns_changed = bool(np.any(patterns_before != output_patterns))
+        pattern_profile_changed = before_counts != after_counts
+
+        return ManipulationResult(
+            dataset=result_dataset,
+            manipulator=self.name,
+            metadata={
+                "table": table,
+                "columns": columns,
+                "pattern_encoding": "1 = NULL, 0 = non-NULL; bit order follows columns",
+                "target_pattern_counts": printable_profile(normalized_profile),
+                "pattern_counts_before": printable_profile(before_counts),
+                "pattern_counts_after": printable_profile(after_counts),
+                "per_column_null_counts_before": {
+                    column: int(null_masks_before[column].sum()) for column in columns
+                },
+                "per_column_null_counts_after": {
+                    column: int(result_df[column].isna().sum()) for column in columns
+                },
+                "moved_non_null_values_per_column": moved_values,
+                "row_null_patterns_changed": row_null_patterns_changed,
+                "null_pattern_profile_changed": pattern_profile_changed,
+                "target_pattern_reached": after_counts == Counter(normalized_profile),
+                "per_column_null_counts_preserved": null_masks_preserved_as_marginals,
+                "per_column_value_distributions_preserved": marginal_profiles_preserved,
+                "row_count_preserved": len(result_df) == len(candidate_df),
+                "seed_controlled_by_caller": True,
+            },
+        )
+
+
+# ---------------------------------------------------------------------------
+# 7. Join-key manipulator
 # ---------------------------------------------------------------------------
 
 
@@ -1066,7 +2021,7 @@ class JoinKeyManipulator:
 
 
 # ---------------------------------------------------------------------------
-# 5. Group-size manipulator
+# 8. Group-size manipulator
 # ---------------------------------------------------------------------------
 
 
@@ -1361,6 +2316,81 @@ def example_null_ratio_manipulation(
 
     manipulator = NullRatioManipulator(
         NullRatioTarget(table="main", column=column, ratio=target_ratio)
+    )
+    rng = np.random.default_rng(seed)
+    return manipulator.apply(
+        reference={"main": reference_df},
+        candidate={"main": candidate_df},
+        rng=rng,
+    )
+
+
+def example_histogram_manipulation(
+    reference_df: pd.DataFrame,
+    candidate_df: pd.DataFrame,
+    *,
+    column: str,
+    bin_edges: tuple[float, ...],
+    bin_proportions: tuple[float, ...],
+    strict: bool = False,
+    seed: int = 43,
+) -> ManipulationResult:
+    """Demonstrate a rank-preserving histogram manipulation."""
+
+    manipulator = HistogramManipulator(
+        HistogramTarget(
+            table="main",
+            column=column,
+            bin_edges=bin_edges,
+            bin_proportions=bin_proportions,
+            strict=strict,
+        )
+    )
+    return manipulator.apply(
+        reference={"main": reference_df},
+        candidate={"main": candidate_df},
+        rng=np.random.default_rng(seed),
+    )
+
+
+def example_null_pattern_manipulation(
+    reference_df: pd.DataFrame,
+    candidate_df: pd.DataFrame,
+    *,
+    columns: tuple[str, ...],
+    target_pattern_counts: Mapping[tuple[bool, ...], int],
+    seed: int = 43,
+) -> ManipulationResult:
+    """Demonstrate control over NULL co-occurrence across selected columns."""
+
+    manipulator = NullPatternManipulator(
+        NullPatternTarget(
+            table="main",
+            columns=columns,
+            target_pattern_counts=target_pattern_counts,
+        )
+    )
+    return manipulator.apply(
+        reference={"main": reference_df},
+        candidate={"main": candidate_df},
+        rng=np.random.default_rng(seed),
+    )
+
+
+def example_joint_distribution_manipulation(
+    reference_df: pd.DataFrame,
+    candidate_df: pd.DataFrame,
+    *,
+    columns: tuple[str, ...],
+    seed: int = 43,
+) -> ManipulationResult:
+    """Demonstrate marginal-preserving joint-distribution manipulation."""
+
+    manipulator = JointDistributionManipulator(
+        JointDistributionTarget(
+            table="main",
+            columns=columns,
+        )
     )
     rng = np.random.default_rng(seed)
     return manipulator.apply(

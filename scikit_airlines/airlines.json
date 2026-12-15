@@ -494,7 +494,7 @@
     "correlations": {
         "AirportFrom__AirportTo": {
             "value_correlation": {
-                "pearson": 0.015138896176252564,
+                "pearson": 0.015138896176252598,
                 "spearman": 0.017623165579591878,
                 "kendall": 0.011882350929434828
             },
@@ -506,7 +506,7 @@
         },
         "Delay__Length": {
             "value_correlation": {
-                "pearson": 0.04048947160806825,
+                "pearson": 0.04048947160806789,
                 "spearman": 0.03710262343174467,
                 "kendall": 0.030423898812278083
             },

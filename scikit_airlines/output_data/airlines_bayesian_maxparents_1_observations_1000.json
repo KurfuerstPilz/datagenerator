@@ -6,106 +6,6 @@
         "overall_null_ratio": 0.0
     },
     "columns": {
-        "AirportTo": {
-            "dtype": "int64",
-            "null_count": 0,
-            "null_ratio": 0.0,
-            "distinct_values": 134,
-            "most_common_values": [
-                {
-                    "value": 16,
-                    "count": 62
-                },
-                {
-                    "value": 208,
-                    "count": 61
-                },
-                {
-                    "value": 80,
-                    "count": 43
-                },
-                {
-                    "value": 135,
-                    "count": 35
-                },
-                {
-                    "value": 79,
-                    "count": 33
-                },
-                {
-                    "value": 154,
-                    "count": 28
-                },
-                {
-                    "value": 153,
-                    "count": 23
-                },
-                {
-                    "value": 148,
-                    "count": 22
-                },
-                {
-                    "value": 35,
-                    "count": 20
-                },
-                {
-                    "value": 253,
-                    "count": 20
-                }
-            ],
-            "entry_size": {
-                "maximum_bytes": 3,
-                "average_bytes": 2.623,
-                "nulls_included": false,
-                "null_representation": null
-            },
-            "range": {
-                "minimum": 2,
-                "maximum": 290
-            },
-            "average": 143.3,
-            "variance": 6638.804804804805,
-            "quantiles": {
-                "0.25": 79.0,
-                "0.5": 148.0,
-                "0.75": 208.0
-            },
-            "interquartile_range": 129.0
-        },
-        "Delay": {
-            "dtype": "int64",
-            "null_count": 0,
-            "null_ratio": 0.0,
-            "distinct_values": 2,
-            "most_common_values": [
-                {
-                    "value": 0,
-                    "count": 571
-                },
-                {
-                    "value": 1,
-                    "count": 429
-                }
-            ],
-            "entry_size": {
-                "maximum_bytes": 1,
-                "average_bytes": 1.0,
-                "nulls_included": false,
-                "null_representation": null
-            },
-            "range": {
-                "minimum": 0,
-                "maximum": 1
-            },
-            "average": 0.429,
-            "variance": 0.24520420420420422,
-            "quantiles": {
-                "0.25": 0.0,
-                "0.5": 0.0,
-                "0.75": 1.0
-            },
-            "interquartile_range": 1.0
-        },
         "Time": {
             "dtype": "int64",
             "null_count": 0,
@@ -171,6 +71,160 @@
                 "0.75": 1030.0
             },
             "interquartile_range": 460.0
+        },
+        "DayOfWeek": {
+            "dtype": "int64",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "distinct_values": 7,
+            "most_common_values": [
+                {
+                    "value": 4,
+                    "count": 196
+                },
+                {
+                    "value": 3,
+                    "count": 162
+                },
+                {
+                    "value": 5,
+                    "count": 139
+                },
+                {
+                    "value": 2,
+                    "count": 135
+                },
+                {
+                    "value": 7,
+                    "count": 128
+                },
+                {
+                    "value": 1,
+                    "count": 128
+                },
+                {
+                    "value": 6,
+                    "count": 112
+                }
+            ],
+            "entry_size": {
+                "maximum_bytes": 1,
+                "average_bytes": 1.0,
+                "nulls_included": false,
+                "null_representation": null
+            },
+            "range": {
+                "minimum": 1,
+                "maximum": 7
+            },
+            "average": 3.931,
+            "variance": 3.59183083083083,
+            "quantiles": {
+                "0.25": 2.0,
+                "0.5": 4.0,
+                "0.75": 5.0
+            },
+            "interquartile_range": 3.0
+        },
+        "Delay": {
+            "dtype": "int64",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "distinct_values": 2,
+            "most_common_values": [
+                {
+                    "value": 0,
+                    "count": 571
+                },
+                {
+                    "value": 1,
+                    "count": 429
+                }
+            ],
+            "entry_size": {
+                "maximum_bytes": 1,
+                "average_bytes": 1.0,
+                "nulls_included": false,
+                "null_representation": null
+            },
+            "range": {
+                "minimum": 0,
+                "maximum": 1
+            },
+            "average": 0.429,
+            "variance": 0.24520420420420422,
+            "quantiles": {
+                "0.25": 0.0,
+                "0.5": 0.0,
+                "0.75": 1.0
+            },
+            "interquartile_range": 1.0
+        },
+        "AirportTo": {
+            "dtype": "int64",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "distinct_values": 134,
+            "most_common_values": [
+                {
+                    "value": 16,
+                    "count": 62
+                },
+                {
+                    "value": 208,
+                    "count": 61
+                },
+                {
+                    "value": 80,
+                    "count": 43
+                },
+                {
+                    "value": 135,
+                    "count": 35
+                },
+                {
+                    "value": 79,
+                    "count": 33
+                },
+                {
+                    "value": 154,
+                    "count": 28
+                },
+                {
+                    "value": 153,
+                    "count": 23
+                },
+                {
+                    "value": 148,
+                    "count": 22
+                },
+                {
+                    "value": 35,
+                    "count": 20
+                },
+                {
+                    "value": 253,
+                    "count": 20
+                }
+            ],
+            "entry_size": {
+                "maximum_bytes": 3,
+                "average_bytes": 2.623,
+                "nulls_included": false,
+                "null_representation": null
+            },
+            "range": {
+                "minimum": 2,
+                "maximum": 290
+            },
+            "average": 143.3,
+            "variance": 6638.804804804805,
+            "quantiles": {
+                "0.25": 79.0,
+                "0.5": 148.0,
+                "0.75": 208.0
+            },
+            "interquartile_range": 129.0
         },
         "AirportFrom": {
             "dtype": "int64",
@@ -238,72 +292,6 @@
             },
             "interquartile_range": 136.0
         },
-        "Flight": {
-            "dtype": "int64",
-            "null_count": 0,
-            "null_ratio": 0.0,
-            "distinct_values": 609,
-            "most_common_values": [
-                {
-                    "value": 1434,
-                    "count": 8
-                },
-                {
-                    "value": 3814,
-                    "count": 7
-                },
-                {
-                    "value": 1222,
-                    "count": 6
-                },
-                {
-                    "value": 138,
-                    "count": 5
-                },
-                {
-                    "value": 467,
-                    "count": 5
-                },
-                {
-                    "value": 6667,
-                    "count": 5
-                },
-                {
-                    "value": 1965,
-                    "count": 5
-                },
-                {
-                    "value": 2211,
-                    "count": 5
-                },
-                {
-                    "value": 1609,
-                    "count": 5
-                },
-                {
-                    "value": 3053,
-                    "count": 4
-                }
-            ],
-            "entry_size": {
-                "maximum_bytes": 4,
-                "average_bytes": 3.656,
-                "nulls_included": false,
-                "null_representation": null
-            },
-            "range": {
-                "minimum": 1,
-                "maximum": 7812
-            },
-            "average": 2525.045,
-            "variance": 4435806.885860861,
-            "quantiles": {
-                "0.25": 793.0,
-                "0.5": 1926.5,
-                "0.75": 3814.0
-            },
-            "interquartile_range": 3021.0
-        },
         "Airline": {
             "dtype": "int64",
             "null_count": 0,
@@ -370,60 +358,6 @@
             },
             "interquartile_range": 10.0
         },
-        "DayOfWeek": {
-            "dtype": "int64",
-            "null_count": 0,
-            "null_ratio": 0.0,
-            "distinct_values": 7,
-            "most_common_values": [
-                {
-                    "value": 4,
-                    "count": 196
-                },
-                {
-                    "value": 3,
-                    "count": 162
-                },
-                {
-                    "value": 5,
-                    "count": 139
-                },
-                {
-                    "value": 2,
-                    "count": 135
-                },
-                {
-                    "value": 7,
-                    "count": 128
-                },
-                {
-                    "value": 1,
-                    "count": 128
-                },
-                {
-                    "value": 6,
-                    "count": 112
-                }
-            ],
-            "entry_size": {
-                "maximum_bytes": 1,
-                "average_bytes": 1.0,
-                "nulls_included": false,
-                "null_representation": null
-            },
-            "range": {
-                "minimum": 1,
-                "maximum": 7
-            },
-            "average": 3.931,
-            "variance": 3.59183083083083,
-            "quantiles": {
-                "0.25": 2.0,
-                "0.5": 4.0,
-                "0.75": 5.0
-            },
-            "interquartile_range": 3.0
-        },
         "Length": {
             "dtype": "int64",
             "null_count": 0,
@@ -489,6 +423,72 @@
                 "0.75": 165.0
             },
             "interquartile_range": 83.0
+        },
+        "Flight": {
+            "dtype": "int64",
+            "null_count": 0,
+            "null_ratio": 0.0,
+            "distinct_values": 609,
+            "most_common_values": [
+                {
+                    "value": 1434,
+                    "count": 8
+                },
+                {
+                    "value": 3814,
+                    "count": 7
+                },
+                {
+                    "value": 1222,
+                    "count": 6
+                },
+                {
+                    "value": 138,
+                    "count": 5
+                },
+                {
+                    "value": 467,
+                    "count": 5
+                },
+                {
+                    "value": 6667,
+                    "count": 5
+                },
+                {
+                    "value": 1965,
+                    "count": 5
+                },
+                {
+                    "value": 2211,
+                    "count": 5
+                },
+                {
+                    "value": 1609,
+                    "count": 5
+                },
+                {
+                    "value": 3053,
+                    "count": 4
+                }
+            ],
+            "entry_size": {
+                "maximum_bytes": 4,
+                "average_bytes": 3.656,
+                "nulls_included": false,
+                "null_representation": null
+            },
+            "range": {
+                "minimum": 1,
+                "maximum": 7812
+            },
+            "average": 2525.045,
+            "variance": 4435806.885860861,
+            "quantiles": {
+                "0.25": 793.0,
+                "0.5": 1926.5,
+                "0.75": 3814.0
+            },
+            "interquartile_range": 3021.0
         }
     },
     "correlations": {
