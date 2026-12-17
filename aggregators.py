@@ -49,9 +49,10 @@ __all__ = [
     "get_join_fanout",
     "get_group_size_distribution",
     "get_mutual_information",
-    "get_copula_pseudo_observations",
-    "get_empirical_copula",
     "get_referential_integrity",
+    "get_histogram",
+    "count_distinct_combinations",
+    "get_top_mcv_combinations",
 ]
 
 
@@ -60,6 +61,23 @@ def _require_column(df: pd.DataFrame, column: Hashable) -> None:
     if column not in df.columns:
         raise KeyError(f"Column '{column}' not found")
 
+def _normalize_stat_columns(
+    columns: Hashable | Sequence[Hashable],
+) -> list[Hashable]:
+    """Normalize one column or a sequence of columns into a list."""
+    if isinstance(columns, (str, bytes)):
+        result = [columns]
+    elif isinstance(columns, (list, tuple, pd.Index, np.ndarray)):
+        result = list(columns)
+    else:
+        result = [columns]
+
+    if not result:
+        raise ValueError("columns must contain at least one column")
+    if len(set(result)) != len(result):
+        raise ValueError("columns must not contain duplicates")
+
+    return result
 
 def _require_real_numeric(df: pd.DataFrame, column: Hashable) -> None:
     """Require a real numeric column; booleans and complex values are excluded."""
@@ -462,6 +480,166 @@ def get_mutual_information(
 
     return float(np.sum(p_xy * np.log(p_xy / (p_x * p_y))))
 
+def get_histogram(
+    df: pd.DataFrame,
+    column: Hashable,
+    bins: int | Sequence[float] = 10,
+    normalize: bool = False,
+) -> pd.Series:
+    """Return a histogram of a real numeric column.
+
+    NULL observations are excluded.
+
+    ``bins`` can either be:
+    - An integer specifying the number of equally spaced bins.
+    - A sequence specifying explicit bin edges.
+
+    Bin intervals are left-closed and right-open, except that the
+    final bin also includes its rightmost edge (NumPy convention).
+
+    Values outside explicitly supplied bin edges are ignored.
+
+    With ``normalize=True``, return proportions instead of counts.
+    If no observations fall within the bins, proportions are NaN.
+
+    Infinite values are rejected.
+
+    Returns
+    -------
+    pd.Series
+        Histogram indexed by numerical intervals.
+    """
+    _require_real_numeric(df, column)
+
+    if isinstance(bins, (bool, np.bool_)):
+        raise ValueError("bins must be a positive integer or a sequence of bin edges")
+
+    if isinstance(bins, (int, np.integer)):
+        if bins < 1:
+            raise ValueError("bins must be a positive integer")
+        bin_spec = int(bins)
+        infer_bins = True
+    else:
+        if isinstance(bins, (str, bytes)):
+            raise ValueError("bins must be a positive integer or a sequence of bin edges")
+
+        try:
+            edges = np.asarray(list(bins), dtype=float)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Invalid bin specification") from exc
+
+        if edges.ndim != 1 or edges.size < 2:
+            raise ValueError("Explicit bins must contain at least two edges")
+
+        if not np.isfinite(edges).all() or np.any(np.diff(edges) <= 0):
+            raise ValueError("Bin edges must be finite and strictly increasing")
+
+        bin_spec = edges
+        infer_bins = False
+
+    values = df[column].dropna().to_numpy(dtype=float)
+
+    if not np.isfinite(values).all():
+        raise ValueError("Histogram requires finite numeric observations")
+
+    if infer_bins and values.size == 0:
+        raise ValueError(
+            "Cannot infer bins from an all-NULL column; provide explicit bin edges"
+        )
+
+    counts, edges = np.histogram(values, bins=bin_spec)
+
+    intervals = pd.IntervalIndex.from_breaks(
+        edges,
+        closed="left",
+        name="bin",
+    )
+
+    histogram = pd.Series(
+        counts,
+        index=intervals,
+        dtype="int64",
+        name="count",
+    )
+
+    if normalize:
+        total = int(histogram.sum())
+        histogram = histogram.astype(float)
+
+        if total > 0:
+            histogram /= total
+        else:
+            histogram[:] = np.nan
+
+        histogram.name = "proportion"
+
+    return histogram
+
+def count_distinct_combinations(
+    df: pd.DataFrame,
+    columns: Hashable | Sequence[Hashable],
+    include_null: bool = False,
+) -> int:
+    """Count distinct combinations of values across multiple columns.
+
+    By default, rows containing NULL in any selected column are excluded.
+
+    With ``include_null=True``, NULL is treated as a distinct value
+    in each column.
+
+    Returns
+    -------
+    int
+        Number of distinct combinations.
+    """
+    selected = _normalize_stat_columns(columns)
+
+    for column in selected:
+        _require_column(df, column)
+
+    values = df.loc[:, selected]
+
+    if not include_null:
+        values = values.dropna(axis=0, how="any")
+
+    return int(len(values.drop_duplicates()))
+
+def get_top_mcv_combinations(
+    df: pd.DataFrame,
+    columns: Hashable | Sequence[Hashable],
+    n: int = 10,
+    include_null: bool = False,
+    normalize: bool = False,
+) -> pd.Series:
+    """Return the n most common combinations of values across columns.
+
+    By default, rows containing NULL in any selected column are excluded.
+
+    With ``include_null=True``, NULL is treated as a distinct value.
+
+    With ``normalize=True``, return proportions instead of absolute counts.
+
+    The returned Series uses a MultiIndex corresponding to the selected
+    columns.
+    """
+    selected = _normalize_stat_columns(columns)
+
+    for column in selected:
+        _require_column(df, column)
+
+    if isinstance(n, bool) or not isinstance(n, (int, np.integer)) or n < 0:
+        raise ValueError("n must be a non-negative integer")
+
+    result = df.loc[:, selected].value_counts(
+        dropna=not include_null,
+        normalize=normalize,
+        sort=True,
+    ).head(int(n))
+
+    result.index.names = selected
+    result.name = "proportion" if normalize else "count"
+
+    return result
 
 # ---------------------------------------------------------------------------
 # Quantiles
@@ -536,115 +714,6 @@ def get_interquartile_range(
     if quartiles.isna().any():
         return None
     return float(quartiles.iloc[1] - quartiles.iloc[0])
-
-
-# ---------------------------------------------------------------------------
-# Copula aggregators
-# ---------------------------------------------------------------------------
-
-
-def get_copula_pseudo_observations(
-    df: pd.DataFrame,
-    columns: Sequence[Hashable],
-    null_policy: str = "complete",
-) -> pd.DataFrame:
-    """Transform numeric columns to empirical-copula pseudo-observations.
-
-    Each marginal is replaced by its scaled rank, ``rank / (n + 1)``, placing
-    observations strictly inside (0, 1). The transformation removes marginal
-    scale while retaining rank dependence. Ties use average ranks.
-
-    ``null_policy='complete'`` (default) drops rows containing NULL in any
-    selected column. ``null_policy='raise'`` rejects such input instead. NULLs
-    are not assigned ranks because they have no natural ordering. All selected
-    columns must be real numeric.
-
-    For discrete data or data with many ties, this is a rank-based convention;
-    the underlying copula is not uniquely identified by the marginals.
-    """
-    if isinstance(columns, (str, bytes)):
-        selected = [columns]
-    else:
-        selected = list(columns)
-    if not selected:
-        raise ValueError("columns must contain at least one column")
-    if len(set(selected)) != len(selected):
-        raise ValueError("columns must not contain duplicates")
-    if null_policy not in {"complete", "raise"}:
-        raise ValueError("null_policy must be 'complete' or 'raise'")
-
-    for column in selected:
-        _require_real_numeric(df, column)
-
-    values = df.loc[:, selected]
-    if null_policy == "raise" and values.isna().any().any():
-        raise ValueError("selected columns contain NULL values")
-    complete = values.dropna(axis=0, how="any")
-    n = len(complete)
-    if n == 0:
-        return pd.DataFrame(index=complete.index, columns=selected, dtype=float)
-
-    pseudo = complete.rank(method="average", ascending=True) / float(n + 1)
-    pseudo.columns = selected
-    return pseudo.astype(float)
-
-
-def get_empirical_copula(
-    df: pd.DataFrame,
-    column1: Hashable,
-    column2: Hashable,
-    u_values: Optional[Sequence[float]] = None,
-    v_values: Optional[Sequence[float]] = None,
-    null_policy: str = "complete",
-) -> pd.DataFrame:
-    """Evaluate the bivariate empirical copula on a grid.
-
-    Returns a long-form DataFrame with columns ``u``, ``v`` and ``copula``
-    containing C_n(u, v) = mean(U1 <= u and U2 <= v). Pseudo-observations use
-    average ranks divided by n+1, as in :func:`get_copula_pseudo_observations`.
-    By default each grid contains 11 equally spaced points from 0 to 1.
-
-    NULL handling follows ``get_copula_pseudo_observations``: complete cases
-    are used by default, or ``null_policy='raise'`` rejects missing values.
-    """
-    if u_values is None:
-        u_grid = np.linspace(0.0, 1.0, 11)
-    else:
-        u_grid = np.asarray(list(u_values), dtype=float)
-    if v_values is None:
-        v_grid = np.linspace(0.0, 1.0, 11)
-    else:
-        v_grid = np.asarray(list(v_values), dtype=float)
-
-    for name, grid in (("u_values", u_grid), ("v_values", v_grid)):
-        if grid.ndim != 1 or grid.size == 0:
-            raise ValueError(f"{name} must be a non-empty one-dimensional sequence")
-        if not np.isfinite(grid).all() or ((grid < 0.0) | (grid > 1.0)).any():
-            raise ValueError(f"all {name} must be between 0 and 1")
-
-    pseudo = get_copula_pseudo_observations(
-        df, [column1, column2], null_policy=null_policy
-    )
-    if pseudo.empty:
-        copula_values = [np.nan] * (len(u_grid) * len(v_grid))
-    else:
-        u_obs = pseudo[column1].to_numpy(dtype=float)
-        v_obs = pseudo[column2].to_numpy(dtype=float)
-        n = len(pseudo)
-        copula_values = [
-            float(np.mean((u_obs <= u) & (v_obs <= v)))
-            for v in v_grid
-            for u in u_grid
-        ]
-
-    return pd.DataFrame(
-        [
-            {"u": float(u), "v": float(v), "copula": copula_values[i * len(u_grid) + j]}
-            for i, v in enumerate(v_grid)
-            for j, u in enumerate(u_grid)
-        ]
-    )
-
 
 # ---------------------------------------------------------------------------
 # Referential integrity and inclusion dependencies

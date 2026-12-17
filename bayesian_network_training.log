@@ -5791,3 +5791,1063 @@ pandas.errors.ParserError: Error tokenizing data. C error: Expected 1 fields in 
 2026-12-17 12:43:42,119 - INFO - ======================================================================
 2026-12-17 12:43:42,119 - INFO - COMPLETE EXPERIMENT FINISHED | Total duration: 0h 0m 2.78s
 2026-12-17 12:43:42,119 - INFO - ======================================================================
+2026-12-17 12:52:59,753 - INFO - ======================================================================
+2026-12-17 12:52:59,753 - INFO - STARTING COMPLETE EXPERIMENT
+2026-12-17 12:52:59,753 - INFO - ======================================================================
+2026-12-17 12:52:59,753 - INFO - Starting dataset directory: ycsb_dataset
+2026-12-17 12:52:59,754 - INFO - Found 1 CSV files in ycsb_dataset
+2026-12-17 12:52:59,754 - INFO - ======================================================================
+2026-12-17 12:52:59,754 - INFO - PROCESSING CSV: ycsb_dataset/ycsb_dataset.csv
+2026-12-17 12:52:59,754 - INFO - ======================================================================
+2026-12-17 12:53:00,148 - INFO - Dataset contains 100000 observations and 11 columns.
+2026-12-17 12:53:00,174 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=ycsb_dataset
+2026-12-17 12:53:00,174 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:53:00,174 - INFO - STARTING TRAINING STEP
+2026-12-17 12:53:00,174 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-17 12:53:00,174 - INFO - Dataset directory: ycsb_dataset
+2026-12-17 12:53:00,174 - INFO - Filename: ycsb_dataset
+2026-12-17 12:53:00,174 - INFO - Training configuration: 1/1
+2026-12-17 12:53:00,174 - INFO - Training observations: 1000
+2026-12-17 12:53:00,174 - INFO - Available observations: 100000
+2026-12-17 12:53:00,174 - INFO - Number of columns: 11
+2026-12-17 12:53:00,174 - INFO - Maximum allowed parents: 1
+2026-12-17 12:53:00,174 - INFO - Training data shape: (1000, 11)
+2026-12-17 12:53:00,174 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:53:00,174 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:53:00,174 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:53:00,181 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-17 12:53:01,155 - INFO - TRAINING FINISHED | Dataset: ycsb_dataset | Observations: 1000 | Max parents: 1 | Duration: 0.98 seconds.
+2026-12-17 12:53:01,363 - WARNING - Probability values don't exactly sum to 1. Differ by: -4.440892098500626e-16. Adjusting values.
+2026-12-17 12:53:01,868 - INFO - GENERATION FINISHED | Dataset: ycsb_dataset | Generated observations: 1000 | Duration: 0.71 seconds.
+2026-12-17 12:53:01,896 - INFO - MODEL SAVED: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:53:01,897 - INFO - SYNTHETIC DATA SAVED: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:53:01,927 - INFO - Finished dataset directory: ycsb_dataset
+2026-12-17 12:53:01,927 - INFO - Starting dataset directory: scikit_airlines
+2026-12-17 12:53:01,927 - INFO - Found 3 CSV files in scikit_airlines
+2026-12-17 12:53:01,927 - INFO - ======================================================================
+2026-12-17 12:53:01,927 - INFO - PROCESSING CSV: scikit_airlines/output.csv
+2026-12-17 12:53:01,927 - INFO - ======================================================================
+2026-12-17 12:53:01,949 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-17 12:53:01,961 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=output
+2026-12-17 12:53:01,961 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:53:01,961 - INFO - STARTING TRAINING STEP
+2026-12-17 12:53:01,961 - INFO - Dataset: scikit_airlines/output.csv
+2026-12-17 12:53:01,961 - INFO - Dataset directory: scikit_airlines
+2026-12-17 12:53:01,961 - INFO - Filename: output
+2026-12-17 12:53:01,961 - INFO - Training configuration: 1/1
+2026-12-17 12:53:01,961 - INFO - Training observations: 1000
+2026-12-17 12:53:01,962 - INFO - Available observations: 539383
+2026-12-17 12:53:01,962 - INFO - Number of columns: 8
+2026-12-17 12:53:01,962 - INFO - Maximum allowed parents: 1
+2026-12-17 12:53:01,962 - INFO - Training data shape: (1000, 8)
+2026-12-17 12:53:01,962 - INFO - Model output: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:53:01,962 - INFO - Synthetic output: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:53:01,962 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:53:01,963 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 12:53:02,037 - INFO - TRAINING FINISHED | Dataset: output | Observations: 1000 | Max parents: 1 | Duration: 0.08 seconds.
+2026-12-17 12:53:02,045 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,074 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,074 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,074 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,074 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,074 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,075 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,075 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,075 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,075 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,079 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,079 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,079 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,079 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,079 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,079 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,079 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,079 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,079 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,081 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,090 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,090 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,090 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,090 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,090 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,090 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,091 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,091 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-17 12:53:02,158 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,158 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,158 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,162 - INFO - GENERATION FINISHED | Dataset: output | Generated observations: 1000 | Duration: 0.12 seconds.
+2026-12-17 12:53:02,174 - INFO - MODEL SAVED: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:53:02,174 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:53:02,174 - INFO - ======================================================================
+2026-12-17 12:53:02,174 - INFO - PROCESSING CSV: scikit_airlines/generated.csv
+2026-12-17 12:53:02,174 - INFO - ======================================================================
+2026-12-17 12:53:02,197 - INFO - Dataset contains 269691 observations and 8 columns.
+2026-12-17 12:53:02,203 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=generated
+2026-12-17 12:53:02,203 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:53:02,203 - INFO - STARTING TRAINING STEP
+2026-12-17 12:53:02,203 - INFO - Dataset: scikit_airlines/generated.csv
+2026-12-17 12:53:02,203 - INFO - Dataset directory: scikit_airlines
+2026-12-17 12:53:02,203 - INFO - Filename: generated
+2026-12-17 12:53:02,203 - INFO - Training configuration: 1/1
+2026-12-17 12:53:02,203 - INFO - Training observations: 1000
+2026-12-17 12:53:02,203 - INFO - Available observations: 269691
+2026-12-17 12:53:02,203 - INFO - Number of columns: 8
+2026-12-17 12:53:02,203 - INFO - Maximum allowed parents: 1
+2026-12-17 12:53:02,203 - INFO - Training data shape: (1000, 8)
+2026-12-17 12:53:02,203 - INFO - Model output: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:53:02,203 - INFO - Synthetic output: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:53:02,203 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:53:02,204 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 12:53:02,264 - INFO - TRAINING FINISHED | Dataset: generated | Observations: 1000 | Max parents: 1 | Duration: 0.06 seconds.
+2026-12-17 12:53:02,273 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,273 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,302 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,302 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,303 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,303 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,303 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,303 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,303 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,303 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,307 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,307 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,307 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,307 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,307 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,308 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,308 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,308 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,309 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,309 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,309 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,318 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,318 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,318 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,319 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,319 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,319 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,319 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,319 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,319 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,327 - INFO - GENERATION FINISHED | Dataset: generated | Generated observations: 1000 | Duration: 0.06 seconds.
+2026-12-17 12:53:02,329 - INFO - MODEL SAVED: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:53:02,329 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:53:02,329 - INFO - ======================================================================
+2026-12-17 12:53:02,329 - INFO - PROCESSING CSV: scikit_airlines/airlines.csv
+2026-12-17 12:53:02,329 - INFO - ======================================================================
+2026-12-17 12:53:02,346 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-17 12:53:02,358 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=airlines
+2026-12-17 12:53:02,359 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:53:02,359 - INFO - STARTING TRAINING STEP
+2026-12-17 12:53:02,359 - INFO - Dataset: scikit_airlines/airlines.csv
+2026-12-17 12:53:02,359 - INFO - Dataset directory: scikit_airlines
+2026-12-17 12:53:02,359 - INFO - Filename: airlines
+2026-12-17 12:53:02,359 - INFO - Training configuration: 1/1
+2026-12-17 12:53:02,359 - INFO - Training observations: 1000
+2026-12-17 12:53:02,359 - INFO - Available observations: 539383
+2026-12-17 12:53:02,359 - INFO - Number of columns: 8
+2026-12-17 12:53:02,359 - INFO - Maximum allowed parents: 1
+2026-12-17 12:53:02,359 - INFO - Training data shape: (1000, 8)
+2026-12-17 12:53:02,359 - INFO - Model output: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:53:02,359 - INFO - Synthetic output: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:53:02,359 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:53:02,360 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 12:53:02,407 - INFO - TRAINING FINISHED | Dataset: airlines | Observations: 1000 | Max parents: 1 | Duration: 0.05 seconds.
+2026-12-17 12:53:02,413 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,433 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,433 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,433 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,433 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,433 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,437 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,437 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,437 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,437 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,437 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,437 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,438 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,438 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,438 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,439 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,448 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,448 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,448 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,449 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,449 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,449 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,449 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:53:02,449 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-17 12:53:02,456 - INFO - GENERATION FINISHED | Dataset: airlines | Generated observations: 1000 | Duration: 0.05 seconds.
+2026-12-17 12:53:02,457 - INFO - MODEL SAVED: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:53:02,457 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:53:02,458 - INFO - Finished dataset directory: scikit_airlines
+2026-12-17 12:53:02,458 - INFO - Starting dataset directory: debs_zenodo_trading
+2026-12-17 12:53:02,458 - INFO - Found 1 CSV files in debs_zenodo_trading
+2026-12-17 12:53:02,458 - INFO - ======================================================================
+2026-12-17 12:53:02,458 - INFO - PROCESSING CSV: debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
+2026-12-17 12:53:02,458 - INFO - ======================================================================
+2026-12-17 12:53:02,474 - WARNING - Dataset is empty: debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
+2026-12-17 12:53:02,474 - INFO - Finished dataset directory: debs_zenodo_trading
+2026-12-17 12:53:02,474 - INFO - Starting dataset directory: beam_nexmark_events
+2026-12-17 12:53:02,474 - INFO - Found 1 CSV files in beam_nexmark_events
+2026-12-17 12:53:02,474 - INFO - ======================================================================
+2026-12-17 12:53:02,474 - INFO - PROCESSING CSV: beam_nexmark_events/events.csv
+2026-12-17 12:53:02,474 - INFO - ======================================================================
+2026-12-17 12:53:02,567 - WARNING - Dataset is empty: beam_nexmark_events/events.csv
+2026-12-17 12:53:02,567 - INFO - Finished dataset directory: beam_nexmark_events
+2026-12-17 12:53:02,567 - INFO - ======================================================================
+2026-12-17 12:53:02,567 - INFO - COMPLETE EXPERIMENT FINISHED | Total duration: 0h 0m 2.81s
+2026-12-17 12:53:02,567 - INFO - ======================================================================
+2026-12-17 12:57:10,616 - INFO - ======================================================================
+2026-12-17 12:57:10,616 - INFO - STARTING COMPLETE EXPERIMENT
+2026-12-17 12:57:10,616 - INFO - ======================================================================
+2026-12-17 12:57:10,617 - INFO - Starting dataset directory: ycsb_dataset
+2026-12-17 12:57:10,626 - INFO - Found 1 CSV files in ycsb_dataset
+2026-12-17 12:57:10,626 - INFO - ======================================================================
+2026-12-17 12:57:10,626 - INFO - PROCESSING CSV: ycsb_dataset/ycsb_dataset.csv
+2026-12-17 12:57:10,626 - INFO - ======================================================================
+2026-12-17 12:57:11,014 - INFO - Dataset contains 100000 observations and 11 columns.
+2026-12-17 12:57:11,040 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=ycsb_dataset
+2026-12-17 12:57:11,040 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:57:11,040 - INFO - STARTING TRAINING STEP
+2026-12-17 12:57:11,040 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-17 12:57:11,040 - INFO - Dataset directory: ycsb_dataset
+2026-12-17 12:57:11,040 - INFO - Filename: ycsb_dataset
+2026-12-17 12:57:11,040 - INFO - Training configuration: 1/1
+2026-12-17 12:57:11,040 - INFO - Training observations: 1000
+2026-12-17 12:57:11,040 - INFO - Available observations: 100000
+2026-12-17 12:57:11,040 - INFO - Number of columns: 11
+2026-12-17 12:57:11,040 - INFO - Maximum allowed parents: 1
+2026-12-17 12:57:11,040 - INFO - Training data shape: (1000, 11)
+2026-12-17 12:57:11,040 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:57:11,040 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:57:11,040 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:57:11,047 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-17 12:57:12,040 - INFO - TRAINING FINISHED | Dataset: ycsb_dataset | Observations: 1000 | Max parents: 1 | Duration: 1.00 seconds.
+2026-12-17 12:57:12,256 - WARNING - Probability values don't exactly sum to 1. Differ by: -4.440892098500626e-16. Adjusting values.
+2026-12-17 12:57:12,770 - INFO - GENERATION FINISHED | Dataset: ycsb_dataset | Generated observations: 1000 | Duration: 0.73 seconds.
+2026-12-17 12:57:12,794 - INFO - MODEL SAVED: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:57:12,794 - INFO - SYNTHETIC DATA SAVED: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:57:12,825 - INFO - Finished dataset directory: ycsb_dataset
+2026-12-17 12:57:12,825 - INFO - Starting dataset directory: scikit_airlines
+2026-12-17 12:57:12,825 - INFO - Found 3 CSV files in scikit_airlines
+2026-12-17 12:57:12,825 - INFO - ======================================================================
+2026-12-17 12:57:12,825 - INFO - PROCESSING CSV: scikit_airlines/output.csv
+2026-12-17 12:57:12,825 - INFO - ======================================================================
+2026-12-17 12:57:12,849 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-17 12:57:12,863 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=output
+2026-12-17 12:57:12,863 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:57:12,863 - INFO - STARTING TRAINING STEP
+2026-12-17 12:57:12,863 - INFO - Dataset: scikit_airlines/output.csv
+2026-12-17 12:57:12,863 - INFO - Dataset directory: scikit_airlines
+2026-12-17 12:57:12,863 - INFO - Filename: output
+2026-12-17 12:57:12,863 - INFO - Training configuration: 1/1
+2026-12-17 12:57:12,863 - INFO - Training observations: 1000
+2026-12-17 12:57:12,863 - INFO - Available observations: 539383
+2026-12-17 12:57:12,863 - INFO - Number of columns: 8
+2026-12-17 12:57:12,863 - INFO - Maximum allowed parents: 1
+2026-12-17 12:57:12,863 - INFO - Training data shape: (1000, 8)
+2026-12-17 12:57:12,863 - INFO - Model output: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:57:12,863 - INFO - Synthetic output: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:57:12,863 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:57:12,864 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 12:57:12,943 - INFO - TRAINING FINISHED | Dataset: output | Observations: 1000 | Max parents: 1 | Duration: 0.08 seconds.
+2026-12-17 12:57:12,952 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,981 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,982 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,982 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,982 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,982 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,982 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,982 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,982 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,983 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,986 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,986 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,986 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,987 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,987 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,987 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,987 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,987 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,987 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,988 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,998 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,998 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,998 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,998 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,998 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,998 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,998 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:12,999 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-17 12:57:13,069 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,069 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,069 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,073 - INFO - GENERATION FINISHED | Dataset: output | Generated observations: 1000 | Duration: 0.13 seconds.
+2026-12-17 12:57:13,085 - INFO - MODEL SAVED: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:57:13,085 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:57:13,085 - INFO - ======================================================================
+2026-12-17 12:57:13,085 - INFO - PROCESSING CSV: scikit_airlines/generated.csv
+2026-12-17 12:57:13,085 - INFO - ======================================================================
+2026-12-17 12:57:13,109 - INFO - Dataset contains 269691 observations and 8 columns.
+2026-12-17 12:57:13,115 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=generated
+2026-12-17 12:57:13,115 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:57:13,115 - INFO - STARTING TRAINING STEP
+2026-12-17 12:57:13,115 - INFO - Dataset: scikit_airlines/generated.csv
+2026-12-17 12:57:13,115 - INFO - Dataset directory: scikit_airlines
+2026-12-17 12:57:13,115 - INFO - Filename: generated
+2026-12-17 12:57:13,115 - INFO - Training configuration: 1/1
+2026-12-17 12:57:13,115 - INFO - Training observations: 1000
+2026-12-17 12:57:13,115 - INFO - Available observations: 269691
+2026-12-17 12:57:13,115 - INFO - Number of columns: 8
+2026-12-17 12:57:13,115 - INFO - Maximum allowed parents: 1
+2026-12-17 12:57:13,115 - INFO - Training data shape: (1000, 8)
+2026-12-17 12:57:13,115 - INFO - Model output: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:57:13,115 - INFO - Synthetic output: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:57:13,115 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:57:13,116 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 12:57:13,179 - INFO - TRAINING FINISHED | Dataset: generated | Observations: 1000 | Max parents: 1 | Duration: 0.06 seconds.
+2026-12-17 12:57:13,186 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,187 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,216 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,217 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,217 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,217 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,217 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,218 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,218 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,218 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,221 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,221 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,222 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,222 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,222 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,222 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,222 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,222 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,224 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,224 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,224 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,233 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,233 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,233 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,233 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,233 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,233 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,234 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,234 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,234 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,241 - INFO - GENERATION FINISHED | Dataset: generated | Generated observations: 1000 | Duration: 0.06 seconds.
+2026-12-17 12:57:13,242 - INFO - MODEL SAVED: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:57:13,242 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:57:13,243 - INFO - ======================================================================
+2026-12-17 12:57:13,243 - INFO - PROCESSING CSV: scikit_airlines/airlines.csv
+2026-12-17 12:57:13,243 - INFO - ======================================================================
+2026-12-17 12:57:13,261 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-17 12:57:13,275 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=airlines
+2026-12-17 12:57:13,275 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:57:13,275 - INFO - STARTING TRAINING STEP
+2026-12-17 12:57:13,275 - INFO - Dataset: scikit_airlines/airlines.csv
+2026-12-17 12:57:13,275 - INFO - Dataset directory: scikit_airlines
+2026-12-17 12:57:13,275 - INFO - Filename: airlines
+2026-12-17 12:57:13,275 - INFO - Training configuration: 1/1
+2026-12-17 12:57:13,275 - INFO - Training observations: 1000
+2026-12-17 12:57:13,275 - INFO - Available observations: 539383
+2026-12-17 12:57:13,275 - INFO - Number of columns: 8
+2026-12-17 12:57:13,275 - INFO - Maximum allowed parents: 1
+2026-12-17 12:57:13,275 - INFO - Training data shape: (1000, 8)
+2026-12-17 12:57:13,275 - INFO - Model output: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:57:13,275 - INFO - Synthetic output: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:57:13,275 - INFO - ----------------------------------------------------------------------
+2026-12-17 12:57:13,276 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 12:57:13,325 - INFO - TRAINING FINISHED | Dataset: airlines | Observations: 1000 | Max parents: 1 | Duration: 0.05 seconds.
+2026-12-17 12:57:13,333 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,354 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,354 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,354 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,354 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,355 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,359 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,359 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,359 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,359 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,359 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,359 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,359 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,359 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,359 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,361 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,370 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,370 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,370 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,370 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,370 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,370 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,371 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 12:57:13,371 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-17 12:57:13,382 - INFO - GENERATION FINISHED | Dataset: airlines | Generated observations: 1000 | Duration: 0.06 seconds.
+2026-12-17 12:57:13,383 - INFO - MODEL SAVED: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 12:57:13,383 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 12:57:13,384 - INFO - Finished dataset directory: scikit_airlines
+2026-12-17 12:57:13,384 - INFO - Starting dataset directory: debs_zenodo_trading
+2026-12-17 12:57:13,384 - INFO - Found 1 CSV files in debs_zenodo_trading
+2026-12-17 12:57:13,384 - INFO - ======================================================================
+2026-12-17 12:57:13,384 - INFO - PROCESSING CSV: debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
+2026-12-17 12:57:13,384 - INFO - ======================================================================
+2026-12-17 12:57:13,401 - WARNING - Dataset is empty: debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
+2026-12-17 12:57:13,401 - INFO - Finished dataset directory: debs_zenodo_trading
+2026-12-17 12:57:13,401 - INFO - Starting dataset directory: beam_nexmark_events
+2026-12-17 12:57:13,401 - INFO - Found 1 CSV files in beam_nexmark_events
+2026-12-17 12:57:13,401 - INFO - ======================================================================
+2026-12-17 12:57:13,401 - INFO - PROCESSING CSV: beam_nexmark_events/events.csv
+2026-12-17 12:57:13,401 - INFO - ======================================================================
+2026-12-17 12:57:13,492 - WARNING - Dataset is empty: beam_nexmark_events/events.csv
+2026-12-17 12:57:13,493 - INFO - Finished dataset directory: beam_nexmark_events
+2026-12-17 12:57:13,493 - INFO - ======================================================================
+2026-12-17 12:57:13,493 - INFO - COMPLETE EXPERIMENT FINISHED | Total duration: 0h 0m 2.88s
+2026-12-17 12:57:13,493 - INFO - ======================================================================
+2026-12-17 13:41:20,900 - INFO - ======================================================================
+2026-12-17 13:41:20,900 - INFO - STARTING COMPLETE EXPERIMENT
+2026-12-17 13:41:20,900 - INFO - ======================================================================
+2026-12-17 13:41:20,900 - INFO - Starting dataset directory: ycsb_dataset
+2026-12-17 13:41:20,901 - INFO - Found 1 CSV files in ycsb_dataset
+2026-12-17 13:41:20,901 - INFO - ======================================================================
+2026-12-17 13:41:20,901 - INFO - PROCESSING CSV: ycsb_dataset/ycsb_dataset.csv
+2026-12-17 13:41:20,901 - INFO - ======================================================================
+2026-12-17 13:41:21,293 - INFO - Dataset contains 100000 observations and 11 columns.
+2026-12-17 13:41:21,318 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=ycsb_dataset
+2026-12-17 13:41:21,318 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:41:21,318 - INFO - STARTING TRAINING STEP
+2026-12-17 13:41:21,318 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-17 13:41:21,318 - INFO - Dataset directory: ycsb_dataset
+2026-12-17 13:41:21,318 - INFO - Filename: ycsb_dataset
+2026-12-17 13:41:21,318 - INFO - Training configuration: 1/1
+2026-12-17 13:41:21,318 - INFO - Training observations: 1000
+2026-12-17 13:41:21,318 - INFO - Available observations: 100000
+2026-12-17 13:41:21,318 - INFO - Number of columns: 11
+2026-12-17 13:41:21,318 - INFO - Maximum allowed parents: 1
+2026-12-17 13:41:21,318 - INFO - Training data shape: (1000, 11)
+2026-12-17 13:41:21,318 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:41:21,318 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:41:21,318 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:41:21,325 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-17 13:41:22,293 - INFO - TRAINING FINISHED | Dataset: ycsb_dataset | Observations: 1000 | Max parents: 1 | Duration: 0.97 seconds.
+2026-12-17 13:41:22,497 - WARNING - Probability values don't exactly sum to 1. Differ by: -4.440892098500626e-16. Adjusting values.
+2026-12-17 13:41:23,003 - INFO - GENERATION FINISHED | Dataset: ycsb_dataset | Generated observations: 1000 | Duration: 0.71 seconds.
+2026-12-17 13:41:23,026 - INFO - MODEL SAVED: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:41:23,026 - INFO - SYNTHETIC DATA SAVED: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:41:23,056 - INFO - Finished dataset directory: ycsb_dataset
+2026-12-17 13:41:23,056 - INFO - Starting dataset directory: scikit_airlines
+2026-12-17 13:41:23,056 - INFO - Found 3 CSV files in scikit_airlines
+2026-12-17 13:41:23,056 - INFO - ======================================================================
+2026-12-17 13:41:23,056 - INFO - PROCESSING CSV: scikit_airlines/output.csv
+2026-12-17 13:41:23,056 - INFO - ======================================================================
+2026-12-17 13:41:23,078 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-17 13:41:23,090 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=output
+2026-12-17 13:41:23,091 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:41:23,091 - INFO - STARTING TRAINING STEP
+2026-12-17 13:41:23,091 - INFO - Dataset: scikit_airlines/output.csv
+2026-12-17 13:41:23,091 - INFO - Dataset directory: scikit_airlines
+2026-12-17 13:41:23,091 - INFO - Filename: output
+2026-12-17 13:41:23,091 - INFO - Training configuration: 1/1
+2026-12-17 13:41:23,091 - INFO - Training observations: 1000
+2026-12-17 13:41:23,091 - INFO - Available observations: 539383
+2026-12-17 13:41:23,091 - INFO - Number of columns: 8
+2026-12-17 13:41:23,091 - INFO - Maximum allowed parents: 1
+2026-12-17 13:41:23,091 - INFO - Training data shape: (1000, 8)
+2026-12-17 13:41:23,091 - INFO - Model output: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:41:23,091 - INFO - Synthetic output: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:41:23,091 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:41:23,092 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 13:41:23,168 - INFO - TRAINING FINISHED | Dataset: output | Observations: 1000 | Max parents: 1 | Duration: 0.08 seconds.
+2026-12-17 13:41:23,176 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,205 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,206 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,206 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,206 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,206 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,206 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,206 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,206 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,207 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,210 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,210 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,210 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,210 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,211 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,211 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,211 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,211 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,211 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,212 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,222 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,222 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,222 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,222 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,222 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,222 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,223 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,223 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-17 13:41:23,235 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,236 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,236 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,239 - INFO - GENERATION FINISHED | Dataset: output | Generated observations: 1000 | Duration: 0.07 seconds.
+2026-12-17 13:41:23,251 - INFO - MODEL SAVED: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:41:23,251 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:41:23,251 - INFO - ======================================================================
+2026-12-17 13:41:23,251 - INFO - PROCESSING CSV: scikit_airlines/generated.csv
+2026-12-17 13:41:23,251 - INFO - ======================================================================
+2026-12-17 13:41:23,273 - INFO - Dataset contains 269691 observations and 8 columns.
+2026-12-17 13:41:23,279 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=generated
+2026-12-17 13:41:23,279 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:41:23,279 - INFO - STARTING TRAINING STEP
+2026-12-17 13:41:23,279 - INFO - Dataset: scikit_airlines/generated.csv
+2026-12-17 13:41:23,279 - INFO - Dataset directory: scikit_airlines
+2026-12-17 13:41:23,279 - INFO - Filename: generated
+2026-12-17 13:41:23,279 - INFO - Training configuration: 1/1
+2026-12-17 13:41:23,279 - INFO - Training observations: 1000
+2026-12-17 13:41:23,279 - INFO - Available observations: 269691
+2026-12-17 13:41:23,279 - INFO - Number of columns: 8
+2026-12-17 13:41:23,279 - INFO - Maximum allowed parents: 1
+2026-12-17 13:41:23,279 - INFO - Training data shape: (1000, 8)
+2026-12-17 13:41:23,279 - INFO - Model output: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:41:23,279 - INFO - Synthetic output: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:41:23,279 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:41:23,280 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 13:41:23,339 - INFO - TRAINING FINISHED | Dataset: generated | Observations: 1000 | Max parents: 1 | Duration: 0.06 seconds.
+2026-12-17 13:41:23,347 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,348 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,377 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,377 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,377 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,377 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,377 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,378 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,378 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,378 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,382 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,382 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,382 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,382 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,382 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,382 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,382 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,382 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,384 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,384 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,384 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,393 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,393 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,393 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,393 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,393 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,393 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,394 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,394 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,394 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,401 - INFO - GENERATION FINISHED | Dataset: generated | Generated observations: 1000 | Duration: 0.06 seconds.
+2026-12-17 13:41:23,403 - INFO - MODEL SAVED: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:41:23,403 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:41:23,403 - INFO - ======================================================================
+2026-12-17 13:41:23,403 - INFO - PROCESSING CSV: scikit_airlines/airlines.csv
+2026-12-17 13:41:23,403 - INFO - ======================================================================
+2026-12-17 13:41:23,424 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-17 13:41:23,435 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=airlines
+2026-12-17 13:41:23,436 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:41:23,436 - INFO - STARTING TRAINING STEP
+2026-12-17 13:41:23,436 - INFO - Dataset: scikit_airlines/airlines.csv
+2026-12-17 13:41:23,436 - INFO - Dataset directory: scikit_airlines
+2026-12-17 13:41:23,436 - INFO - Filename: airlines
+2026-12-17 13:41:23,436 - INFO - Training configuration: 1/1
+2026-12-17 13:41:23,436 - INFO - Training observations: 1000
+2026-12-17 13:41:23,436 - INFO - Available observations: 539383
+2026-12-17 13:41:23,436 - INFO - Number of columns: 8
+2026-12-17 13:41:23,436 - INFO - Maximum allowed parents: 1
+2026-12-17 13:41:23,436 - INFO - Training data shape: (1000, 8)
+2026-12-17 13:41:23,436 - INFO - Model output: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:41:23,436 - INFO - Synthetic output: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:41:23,436 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:41:23,437 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 13:41:23,483 - INFO - TRAINING FINISHED | Dataset: airlines | Observations: 1000 | Max parents: 1 | Duration: 0.05 seconds.
+2026-12-17 13:41:23,489 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,509 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,509 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,509 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,509 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,509 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,513 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,513 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,513 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,513 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,514 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,514 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,514 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,514 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,514 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,515 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,525 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,525 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,525 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,525 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,525 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,525 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,525 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:41:23,526 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-17 13:41:23,532 - INFO - GENERATION FINISHED | Dataset: airlines | Generated observations: 1000 | Duration: 0.05 seconds.
+2026-12-17 13:41:23,534 - INFO - MODEL SAVED: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:41:23,534 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:41:23,534 - INFO - Finished dataset directory: scikit_airlines
+2026-12-17 13:41:23,534 - INFO - Starting dataset directory: debs_zenodo_trading
+2026-12-17 13:41:23,534 - INFO - Found 1 CSV files in debs_zenodo_trading
+2026-12-17 13:41:23,534 - INFO - ======================================================================
+2026-12-17 13:41:23,534 - INFO - PROCESSING CSV: debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
+2026-12-17 13:41:23,534 - INFO - ======================================================================
+2026-12-17 13:41:23,550 - WARNING - Dataset is empty: debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
+2026-12-17 13:41:23,550 - INFO - Finished dataset directory: debs_zenodo_trading
+2026-12-17 13:41:23,550 - INFO - Starting dataset directory: beam_nexmark_events
+2026-12-17 13:41:23,550 - INFO - Found 1 CSV files in beam_nexmark_events
+2026-12-17 13:41:23,550 - INFO - ======================================================================
+2026-12-17 13:41:23,550 - INFO - PROCESSING CSV: beam_nexmark_events/events.csv
+2026-12-17 13:41:23,550 - INFO - ======================================================================
+2026-12-17 13:41:23,640 - WARNING - Dataset is empty: beam_nexmark_events/events.csv
+2026-12-17 13:41:23,640 - INFO - Finished dataset directory: beam_nexmark_events
+2026-12-17 13:41:23,640 - INFO - ======================================================================
+2026-12-17 13:41:23,640 - INFO - COMPLETE EXPERIMENT FINISHED | Total duration: 0h 0m 2.74s
+2026-12-17 13:41:23,640 - INFO - ======================================================================
+2026-12-17 13:50:44,467 - INFO - ======================================================================
+2026-12-17 13:50:44,467 - INFO - STARTING COMPLETE EXPERIMENT
+2026-12-17 13:50:44,467 - INFO - ======================================================================
+2026-12-17 13:50:44,468 - INFO - Starting dataset directory: ycsb_dataset
+2026-12-17 13:50:44,468 - INFO - Found 1 CSV files in ycsb_dataset
+2026-12-17 13:50:44,468 - INFO - ======================================================================
+2026-12-17 13:50:44,468 - INFO - PROCESSING CSV: ycsb_dataset/ycsb_dataset.csv
+2026-12-17 13:50:44,468 - INFO - ======================================================================
+2026-12-17 13:50:44,854 - INFO - Dataset contains 100000 observations and 11 columns.
+2026-12-17 13:50:44,880 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=ycsb_dataset
+2026-12-17 13:50:44,880 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:50:44,880 - INFO - STARTING TRAINING STEP
+2026-12-17 13:50:44,880 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-17 13:50:44,880 - INFO - Dataset directory: ycsb_dataset
+2026-12-17 13:50:44,880 - INFO - Filename: ycsb_dataset
+2026-12-17 13:50:44,880 - INFO - Training configuration: 1/1
+2026-12-17 13:50:44,880 - INFO - Training observations: 1000
+2026-12-17 13:50:44,880 - INFO - Available observations: 100000
+2026-12-17 13:50:44,880 - INFO - Number of columns: 11
+2026-12-17 13:50:44,880 - INFO - Maximum allowed parents: 1
+2026-12-17 13:50:44,880 - INFO - Training data shape: (1000, 11)
+2026-12-17 13:50:44,880 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:50:44,880 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:50:44,880 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:50:44,887 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-17 13:50:45,903 - INFO - TRAINING FINISHED | Dataset: ycsb_dataset | Observations: 1000 | Max parents: 1 | Duration: 1.02 seconds.
+2026-12-17 13:50:46,110 - WARNING - Probability values don't exactly sum to 1. Differ by: -4.440892098500626e-16. Adjusting values.
+2026-12-17 13:50:46,625 - INFO - GENERATION FINISHED | Dataset: ycsb_dataset | Generated observations: 1000 | Duration: 0.72 seconds.
+2026-12-17 13:50:46,646 - INFO - MODEL SAVED: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:50:46,647 - INFO - SYNTHETIC DATA SAVED: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:50:46,677 - INFO - Finished dataset directory: ycsb_dataset
+2026-12-17 13:50:46,677 - INFO - Starting dataset directory: scikit_airlines
+2026-12-17 13:50:46,677 - INFO - Found 3 CSV files in scikit_airlines
+2026-12-17 13:50:46,677 - INFO - ======================================================================
+2026-12-17 13:50:46,677 - INFO - PROCESSING CSV: scikit_airlines/output.csv
+2026-12-17 13:50:46,677 - INFO - ======================================================================
+2026-12-17 13:50:46,700 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-17 13:50:46,712 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=output
+2026-12-17 13:50:46,712 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:50:46,712 - INFO - STARTING TRAINING STEP
+2026-12-17 13:50:46,712 - INFO - Dataset: scikit_airlines/output.csv
+2026-12-17 13:50:46,712 - INFO - Dataset directory: scikit_airlines
+2026-12-17 13:50:46,712 - INFO - Filename: output
+2026-12-17 13:50:46,712 - INFO - Training configuration: 1/1
+2026-12-17 13:50:46,712 - INFO - Training observations: 1000
+2026-12-17 13:50:46,713 - INFO - Available observations: 539383
+2026-12-17 13:50:46,713 - INFO - Number of columns: 8
+2026-12-17 13:50:46,713 - INFO - Maximum allowed parents: 1
+2026-12-17 13:50:46,713 - INFO - Training data shape: (1000, 8)
+2026-12-17 13:50:46,713 - INFO - Model output: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:50:46,713 - INFO - Synthetic output: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:50:46,713 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:50:46,714 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 13:50:46,789 - INFO - TRAINING FINISHED | Dataset: output | Observations: 1000 | Max parents: 1 | Duration: 0.08 seconds.
+2026-12-17 13:50:46,798 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,827 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,828 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,828 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,828 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,828 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,828 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,828 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,828 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,829 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,833 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,833 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,833 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,833 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,833 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,833 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,833 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,833 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,833 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,835 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,844 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,844 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,844 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,844 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,844 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,845 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,845 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,845 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-17 13:50:46,860 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,860 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,860 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,864 - INFO - GENERATION FINISHED | Dataset: output | Generated observations: 1000 | Duration: 0.07 seconds.
+2026-12-17 13:50:46,865 - INFO - MODEL SAVED: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:50:46,866 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:50:46,866 - INFO - ======================================================================
+2026-12-17 13:50:46,866 - INFO - PROCESSING CSV: scikit_airlines/generated.csv
+2026-12-17 13:50:46,866 - INFO - ======================================================================
+2026-12-17 13:50:46,889 - INFO - Dataset contains 269691 observations and 8 columns.
+2026-12-17 13:50:46,895 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=generated
+2026-12-17 13:50:46,895 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:50:46,895 - INFO - STARTING TRAINING STEP
+2026-12-17 13:50:46,895 - INFO - Dataset: scikit_airlines/generated.csv
+2026-12-17 13:50:46,895 - INFO - Dataset directory: scikit_airlines
+2026-12-17 13:50:46,895 - INFO - Filename: generated
+2026-12-17 13:50:46,895 - INFO - Training configuration: 1/1
+2026-12-17 13:50:46,895 - INFO - Training observations: 1000
+2026-12-17 13:50:46,895 - INFO - Available observations: 269691
+2026-12-17 13:50:46,895 - INFO - Number of columns: 8
+2026-12-17 13:50:46,895 - INFO - Maximum allowed parents: 1
+2026-12-17 13:50:46,895 - INFO - Training data shape: (1000, 8)
+2026-12-17 13:50:46,895 - INFO - Model output: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:50:46,895 - INFO - Synthetic output: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:50:46,895 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:50:46,896 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 13:50:46,955 - INFO - TRAINING FINISHED | Dataset: generated | Observations: 1000 | Max parents: 1 | Duration: 0.06 seconds.
+2026-12-17 13:50:46,962 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,962 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,991 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,991 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,992 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,992 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,992 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,992 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,992 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,992 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,996 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,996 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,996 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,996 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,996 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,996 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,996 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,996 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,998 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,998 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:46,998 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,007 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,007 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,007 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,008 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,008 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,008 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,008 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,008 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,008 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,016 - INFO - GENERATION FINISHED | Dataset: generated | Generated observations: 1000 | Duration: 0.06 seconds.
+2026-12-17 13:50:47,017 - INFO - MODEL SAVED: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:50:47,017 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:50:47,017 - INFO - ======================================================================
+2026-12-17 13:50:47,017 - INFO - PROCESSING CSV: scikit_airlines/airlines.csv
+2026-12-17 13:50:47,017 - INFO - ======================================================================
+2026-12-17 13:50:47,036 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-17 13:50:47,047 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=airlines
+2026-12-17 13:50:47,047 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:50:47,048 - INFO - STARTING TRAINING STEP
+2026-12-17 13:50:47,048 - INFO - Dataset: scikit_airlines/airlines.csv
+2026-12-17 13:50:47,048 - INFO - Dataset directory: scikit_airlines
+2026-12-17 13:50:47,048 - INFO - Filename: airlines
+2026-12-17 13:50:47,048 - INFO - Training configuration: 1/1
+2026-12-17 13:50:47,048 - INFO - Training observations: 1000
+2026-12-17 13:50:47,048 - INFO - Available observations: 539383
+2026-12-17 13:50:47,048 - INFO - Number of columns: 8
+2026-12-17 13:50:47,048 - INFO - Maximum allowed parents: 1
+2026-12-17 13:50:47,048 - INFO - Training data shape: (1000, 8)
+2026-12-17 13:50:47,048 - INFO - Model output: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:50:47,048 - INFO - Synthetic output: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:50:47,048 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:50:47,049 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 13:50:47,095 - INFO - TRAINING FINISHED | Dataset: airlines | Observations: 1000 | Max parents: 1 | Duration: 0.05 seconds.
+2026-12-17 13:50:47,101 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,121 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,121 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,121 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,121 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,121 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,125 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,125 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,125 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,125 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,125 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,125 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,125 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,125 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,125 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,127 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,135 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,136 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,136 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,136 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,136 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,136 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,136 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:50:47,136 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-17 13:50:47,143 - INFO - GENERATION FINISHED | Dataset: airlines | Generated observations: 1000 | Duration: 0.05 seconds.
+2026-12-17 13:50:47,144 - INFO - MODEL SAVED: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:50:47,144 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:50:47,144 - INFO - Finished dataset directory: scikit_airlines
+2026-12-17 13:50:47,144 - INFO - Starting dataset directory: debs_zenodo_trading
+2026-12-17 13:50:47,144 - INFO - Found 1 CSV files in debs_zenodo_trading
+2026-12-17 13:50:47,144 - INFO - ======================================================================
+2026-12-17 13:50:47,144 - INFO - PROCESSING CSV: debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
+2026-12-17 13:50:47,144 - INFO - ======================================================================
+2026-12-17 13:50:47,160 - WARNING - Dataset is empty: debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
+2026-12-17 13:50:47,160 - INFO - Finished dataset directory: debs_zenodo_trading
+2026-12-17 13:50:47,161 - INFO - Starting dataset directory: beam_nexmark_events
+2026-12-17 13:50:47,161 - INFO - Found 1 CSV files in beam_nexmark_events
+2026-12-17 13:50:47,161 - INFO - ======================================================================
+2026-12-17 13:50:47,161 - INFO - PROCESSING CSV: beam_nexmark_events/events.csv
+2026-12-17 13:50:47,161 - INFO - ======================================================================
+2026-12-17 13:50:47,254 - WARNING - Dataset is empty: beam_nexmark_events/events.csv
+2026-12-17 13:50:47,254 - INFO - Finished dataset directory: beam_nexmark_events
+2026-12-17 13:50:47,254 - INFO - ======================================================================
+2026-12-17 13:50:47,254 - INFO - COMPLETE EXPERIMENT FINISHED | Total duration: 0h 0m 2.79s
+2026-12-17 13:50:47,254 - INFO - ======================================================================
+2026-12-17 13:53:26,241 - INFO - ======================================================================
+2026-12-17 13:53:26,242 - INFO - STARTING COMPLETE EXPERIMENT
+2026-12-17 13:53:26,242 - INFO - ======================================================================
+2026-12-17 13:53:26,242 - INFO - Starting dataset directory: ycsb_dataset
+2026-12-17 13:53:26,250 - INFO - Found 1 CSV files in ycsb_dataset
+2026-12-17 13:53:26,251 - INFO - ======================================================================
+2026-12-17 13:53:26,251 - INFO - PROCESSING CSV: ycsb_dataset/ycsb_dataset.csv
+2026-12-17 13:53:26,251 - INFO - ======================================================================
+2026-12-17 13:53:26,640 - INFO - Dataset contains 100000 observations and 11 columns.
+2026-12-17 13:53:26,665 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=ycsb_dataset
+2026-12-17 13:53:26,665 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:53:26,665 - INFO - STARTING TRAINING STEP
+2026-12-17 13:53:26,665 - INFO - Dataset: ycsb_dataset/ycsb_dataset.csv
+2026-12-17 13:53:26,665 - INFO - Dataset directory: ycsb_dataset
+2026-12-17 13:53:26,665 - INFO - Filename: ycsb_dataset
+2026-12-17 13:53:26,665 - INFO - Training configuration: 1/1
+2026-12-17 13:53:26,665 - INFO - Training observations: 1000
+2026-12-17 13:53:26,665 - INFO - Available observations: 100000
+2026-12-17 13:53:26,665 - INFO - Number of columns: 11
+2026-12-17 13:53:26,665 - INFO - Maximum allowed parents: 1
+2026-12-17 13:53:26,665 - INFO - Training data shape: (1000, 11)
+2026-12-17 13:53:26,665 - INFO - Model output: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:53:26,665 - INFO - Synthetic output: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:53:26,665 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:53:26,672 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'key': 'C', 'field0': 'C', 'field1': 'C', 'field2': 'C', 'field3': 'C', 'field4': 'C', 'field5': 'C', 'field6': 'C', 'field7': 'C', 'field8': 'C', 'field9': 'C'}
+2026-12-17 13:53:27,686 - INFO - TRAINING FINISHED | Dataset: ycsb_dataset | Observations: 1000 | Max parents: 1 | Duration: 1.02 seconds.
+2026-12-17 13:53:27,893 - WARNING - Probability values don't exactly sum to 1. Differ by: -4.440892098500626e-16. Adjusting values.
+2026-12-17 13:53:28,402 - INFO - GENERATION FINISHED | Dataset: ycsb_dataset | Generated observations: 1000 | Duration: 0.72 seconds.
+2026-12-17 13:53:28,424 - INFO - MODEL SAVED: ycsb_dataset/ycsb_dataset_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:53:28,424 - INFO - SYNTHETIC DATA SAVED: ycsb_dataset/output_data/ycsb_dataset_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:53:28,455 - INFO - Finished dataset directory: ycsb_dataset
+2026-12-17 13:53:28,455 - INFO - Starting dataset directory: scikit_airlines
+2026-12-17 13:53:28,455 - INFO - Found 3 CSV files in scikit_airlines
+2026-12-17 13:53:28,455 - INFO - ======================================================================
+2026-12-17 13:53:28,455 - INFO - PROCESSING CSV: scikit_airlines/output.csv
+2026-12-17 13:53:28,455 - INFO - ======================================================================
+2026-12-17 13:53:28,476 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-17 13:53:28,489 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=output
+2026-12-17 13:53:28,489 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:53:28,489 - INFO - STARTING TRAINING STEP
+2026-12-17 13:53:28,489 - INFO - Dataset: scikit_airlines/output.csv
+2026-12-17 13:53:28,489 - INFO - Dataset directory: scikit_airlines
+2026-12-17 13:53:28,489 - INFO - Filename: output
+2026-12-17 13:53:28,489 - INFO - Training configuration: 1/1
+2026-12-17 13:53:28,489 - INFO - Training observations: 1000
+2026-12-17 13:53:28,489 - INFO - Available observations: 539383
+2026-12-17 13:53:28,489 - INFO - Number of columns: 8
+2026-12-17 13:53:28,489 - INFO - Maximum allowed parents: 1
+2026-12-17 13:53:28,489 - INFO - Training data shape: (1000, 8)
+2026-12-17 13:53:28,489 - INFO - Model output: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:53:28,489 - INFO - Synthetic output: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:53:28,489 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:53:28,490 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 13:53:28,565 - INFO - TRAINING FINISHED | Dataset: output | Observations: 1000 | Max parents: 1 | Duration: 0.08 seconds.
+2026-12-17 13:53:28,573 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,602 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,602 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,602 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,602 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,602 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,603 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,603 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,603 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,603 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,607 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,607 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,607 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,607 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,607 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,607 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,607 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,607 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,607 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,609 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,618 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,618 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,618 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,618 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,618 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,618 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,618 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,618 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-17 13:53:28,630 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,631 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,631 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,634 - INFO - GENERATION FINISHED | Dataset: output | Generated observations: 1000 | Duration: 0.07 seconds.
+2026-12-17 13:53:28,636 - INFO - MODEL SAVED: scikit_airlines/output_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:53:28,636 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/output_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:53:28,636 - INFO - ======================================================================
+2026-12-17 13:53:28,636 - INFO - PROCESSING CSV: scikit_airlines/generated.csv
+2026-12-17 13:53:28,636 - INFO - ======================================================================
+2026-12-17 13:53:28,658 - INFO - Dataset contains 269691 observations and 8 columns.
+2026-12-17 13:53:28,664 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=generated
+2026-12-17 13:53:28,664 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:53:28,664 - INFO - STARTING TRAINING STEP
+2026-12-17 13:53:28,664 - INFO - Dataset: scikit_airlines/generated.csv
+2026-12-17 13:53:28,664 - INFO - Dataset directory: scikit_airlines
+2026-12-17 13:53:28,664 - INFO - Filename: generated
+2026-12-17 13:53:28,664 - INFO - Training configuration: 1/1
+2026-12-17 13:53:28,664 - INFO - Training observations: 1000
+2026-12-17 13:53:28,664 - INFO - Available observations: 269691
+2026-12-17 13:53:28,664 - INFO - Number of columns: 8
+2026-12-17 13:53:28,664 - INFO - Maximum allowed parents: 1
+2026-12-17 13:53:28,664 - INFO - Training data shape: (1000, 8)
+2026-12-17 13:53:28,664 - INFO - Model output: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:53:28,664 - INFO - Synthetic output: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:53:28,664 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:53:28,665 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 13:53:28,723 - INFO - TRAINING FINISHED | Dataset: generated | Observations: 1000 | Max parents: 1 | Duration: 0.06 seconds.
+2026-12-17 13:53:28,730 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,731 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,760 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,760 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,760 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,760 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,760 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,761 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,761 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,761 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,764 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,764 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,765 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,765 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,765 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,765 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,765 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,765 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,766 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,766 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,767 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,775 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,776 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,776 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,776 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,776 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,776 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,776 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,777 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,777 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,784 - INFO - GENERATION FINISHED | Dataset: generated | Generated observations: 1000 | Duration: 0.06 seconds.
+2026-12-17 13:53:28,785 - INFO - MODEL SAVED: scikit_airlines/generated_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:53:28,785 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/generated_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:53:28,786 - INFO - ======================================================================
+2026-12-17 13:53:28,786 - INFO - PROCESSING CSV: scikit_airlines/airlines.csv
+2026-12-17 13:53:28,786 - INFO - ======================================================================
+2026-12-17 13:53:28,807 - INFO - Dataset contains 539383 observations and 8 columns.
+2026-12-17 13:53:28,819 - INFO - Starting configuration 1/1 | max_parents=1 | training_size=1000 | dataset=airlines
+2026-12-17 13:53:28,819 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:53:28,819 - INFO - STARTING TRAINING STEP
+2026-12-17 13:53:28,819 - INFO - Dataset: scikit_airlines/airlines.csv
+2026-12-17 13:53:28,819 - INFO - Dataset directory: scikit_airlines
+2026-12-17 13:53:28,819 - INFO - Filename: airlines
+2026-12-17 13:53:28,819 - INFO - Training configuration: 1/1
+2026-12-17 13:53:28,819 - INFO - Training observations: 1000
+2026-12-17 13:53:28,819 - INFO - Available observations: 539383
+2026-12-17 13:53:28,819 - INFO - Number of columns: 8
+2026-12-17 13:53:28,819 - INFO - Maximum allowed parents: 1
+2026-12-17 13:53:28,819 - INFO - Training data shape: (1000, 8)
+2026-12-17 13:53:28,819 - INFO - Model output: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:53:28,819 - INFO - Synthetic output: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:53:28,819 - INFO - ----------------------------------------------------------------------
+2026-12-17 13:53:28,820 - INFO -  Datatype (N=numerical, C=Categorical Unordered,O=Categorical Ordered)inferred from data: 
+ {'Airline': 'N', 'Flight': 'N', 'AirportFrom': 'N', 'AirportTo': 'N', 'DayOfWeek': 'N', 'Time': 'N', 'Length': 'N', 'Delay': 'N'}
+2026-12-17 13:53:28,866 - INFO - TRAINING FINISHED | Dataset: airlines | Observations: 1000 | Max parents: 1 | Duration: 0.05 seconds.
+2026-12-17 13:53:28,873 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,893 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,893 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,893 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,893 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,893 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,897 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,897 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,897 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,897 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,897 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,897 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,897 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,897 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,897 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,899 - WARNING - Probability values don't exactly sum to 1. Differ by: 2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,907 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,908 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,908 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,908 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,908 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,908 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,908 - WARNING - Probability values don't exactly sum to 1. Differ by: -2.220446049250313e-16. Adjusting values.
+2026-12-17 13:53:28,908 - WARNING - Probability values don't exactly sum to 1. Differ by: 3.3306690738754696e-16. Adjusting values.
+2026-12-17 13:53:28,915 - INFO - GENERATION FINISHED | Dataset: airlines | Generated observations: 1000 | Duration: 0.05 seconds.
+2026-12-17 13:53:28,916 - INFO - MODEL SAVED: scikit_airlines/airlines_bayesian_maxparents_1_observations_1000.bif
+2026-12-17 13:53:28,916 - INFO - SYNTHETIC DATA SAVED: scikit_airlines/output_data/airlines_bayesian_maxparents_1_observations_1000.csv
+2026-12-17 13:53:28,916 - INFO - Finished dataset directory: scikit_airlines
+2026-12-17 13:53:28,916 - INFO - Starting dataset directory: debs_zenodo_trading
+2026-12-17 13:53:28,916 - INFO - Found 1 CSV files in debs_zenodo_trading
+2026-12-17 13:53:28,916 - INFO - ======================================================================
+2026-12-17 13:53:28,916 - INFO - PROCESSING CSV: debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
+2026-12-17 13:53:28,917 - INFO - ======================================================================
+2026-12-17 13:53:28,932 - WARNING - Dataset is empty: debs_zenodo_trading/debs2022-gc-trading-day-12-11-21.csv
+2026-12-17 13:53:28,932 - INFO - Finished dataset directory: debs_zenodo_trading
+2026-12-17 13:53:28,932 - INFO - Starting dataset directory: beam_nexmark_events
+2026-12-17 13:53:28,932 - INFO - Found 1 CSV files in beam_nexmark_events
+2026-12-17 13:53:28,932 - INFO - ======================================================================
+2026-12-17 13:53:28,932 - INFO - PROCESSING CSV: beam_nexmark_events/events.csv
+2026-12-17 13:53:28,932 - INFO - ======================================================================
+2026-12-17 13:53:29,019 - WARNING - Dataset is empty: beam_nexmark_events/events.csv
+2026-12-17 13:53:29,019 - INFO - Finished dataset directory: beam_nexmark_events
+2026-12-17 13:53:29,019 - INFO - ======================================================================
+2026-12-17 13:53:29,019 - INFO - COMPLETE EXPERIMENT FINISHED | Total duration: 0h 0m 2.78s
+2026-12-17 13:53:29,019 - INFO - ======================================================================
