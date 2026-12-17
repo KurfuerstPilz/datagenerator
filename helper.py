@@ -22,19 +22,15 @@ from aggregators import (
     get_top_mcv,
     get_entry_size_stats,
     get_value_range,
-    get_average,
-    get_variance,
     get_quantiles,
     get_interquartile_range,
     get_correlation,
     get_null_correlation,
     get_frequency_distribution,
     get_mutual_information,
-    get_group_sizes,
     get_group_size_distribution,
     get_empirical_copula,
     get_referential_integrity,
-    get_inclusion_dependency,
 )
 
 
@@ -289,8 +285,6 @@ def collect_dataset_metrics(
             column_metrics.update(
                 {
                     "range": {"minimum": _json_value(minimum), "maximum": _json_value(maximum)},
-                    "average": _json_value(get_average(df, column)),
-                    "variance": _json_value(get_variance(df, column)),
                     "quantiles": {
                         str(float(probability)): _json_value(value)
                         for probability, value in quantile_values.items()
@@ -360,15 +354,10 @@ def collect_dataset_metrics(
 
     # Group-size metrics for selected categorical or identifier columns.
     for column in grouped_columns:
-        sizes = get_group_sizes(df, column, include_null_group=include_null_group)
         distribution = get_group_size_distribution(
             df, column, include_null_group=include_null_group, normalize=False
         )
         metrics["groups"][str(column)] = {
-            "group_sizes": [
-                {"group": _json_value(group), "row_count": int(size)}
-                for group, size in sizes.items()
-            ],
             "group_size_distribution": [
                 {"group_size": int(size), "group_count": int(count)}
                 for size, count in distribution.items()
@@ -393,17 +382,23 @@ def collect_dataset_metrics(
         source_columns = relationship["source_columns"]
         target_columns = relationship["target_columns"]
         null_policy = relationship.get("null_policy", "ignore")
+        referential_integrity = get_referential_integrity(
+            source_df,
+            source_columns,
+            target_df,
+            target_columns,
+            null_policy=null_policy,
+        )
+        
         metrics["relationships"][name] = {
             "source_columns": list(source_columns) if isinstance(source_columns, (list, tuple)) else [source_columns],
             "target_columns": list(target_columns) if isinstance(target_columns, (list, tuple)) else [target_columns],
             "source_row_count": int(len(source_df)),
             "target_row_count": int(len(target_df)),
             "null_policy": null_policy,
-            "referential_integrity": _json_value(get_referential_integrity(
-                source_df, source_columns, target_df, target_columns, null_policy=null_policy
-            )),
-            "inclusion_dependency": get_inclusion_dependency(
-                source_df, source_columns, target_df, target_columns, null_policy=null_policy
+            "referential_integrity": _json_value(referential_integrity),
+            "inclusion_dependency": (
+                referential_integrity is None or referential_integrity == 1.0
             ),
         }
 

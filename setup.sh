@@ -51,7 +51,6 @@ python -m ipykernel install \
     --user \
     --name "$KERNEL_NAME" \
     --display-name "Python ($PROJECT_NAME)" \
-    --replace
 
 echo
 echo "Environment successfully created!"

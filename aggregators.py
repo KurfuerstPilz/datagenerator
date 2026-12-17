@@ -37,8 +37,6 @@ __all__ = [
     "count_distinct_values",
     "count_entries",
     "get_value_range",
-    "get_average",
-    "get_variance",
     "get_quantile",
     "get_quantiles",
     "get_interquartile_range",
@@ -49,13 +47,11 @@ __all__ = [
     "get_frequency_distribution",
     "get_join_match_rate",
     "get_join_fanout",
-    "get_group_sizes",
     "get_group_size_distribution",
     "get_mutual_information",
     "get_copula_pseudo_observations",
     "get_empirical_copula",
     "get_referential_integrity",
-    "get_inclusion_dependency",
 ]
 
 
@@ -125,39 +121,6 @@ def get_value_range(
     if values.empty:
         return None, None
     return values.min(), values.max()
-
-
-def get_average(df: pd.DataFrame, column: Hashable) -> Optional[float]:
-    """Return the arithmetic mean of a real numeric column, ignoring NULLs.
-
-    Returns ``None`` if the column contains no non-NULL observations.
-    """
-    _require_real_numeric(df, column)
-    values = df[column].dropna()
-    if values.empty:
-        return None
-    return float(values.mean())
-
-
-def get_variance(
-    df: pd.DataFrame,
-    column: Hashable,
-    ddof: int = 1,
-) -> Optional[float]:
-    """Return variance of a real numeric column, ignoring NULLs.
-
-    ``ddof=1`` gives sample variance; ``ddof=0`` gives population variance.
-    Returns ``None`` when there are not more observations than ``ddof``.
-    """
-    _require_real_numeric(df, column)
-    if isinstance(ddof, bool) or not isinstance(ddof, (int, np.integer)) or ddof < 0:
-        raise ValueError("ddof must be a non-negative integer")
-
-    values = df[column].dropna()
-    if len(values) <= ddof:
-        return None
-    return float(values.var(ddof=int(ddof)))
-
 
 def get_top_mcv(
     df: pd.DataFrame,
@@ -386,53 +349,60 @@ def get_join_fanout(
     return result
 
 
-def get_group_sizes(
-    df: pd.DataFrame,
-    group_column: Hashable,
-    include_null_group: bool = False,
-) -> pd.Series:
-    """Return row counts for observed groups, optionally including one NULL group."""
-    _require_column(df, group_column)
-    return df.groupby(
-        group_column,
-        dropna=not include_null_group,
-        sort=False,
-        observed=True,
-    ).size().rename("group_size")
-
-
 def get_group_size_distribution(
     df: pd.DataFrame,
     group_column: Hashable,
     include_null_group: bool = False,
     normalize: bool = False,
-) -> pd.Series:
+    return_group_sizes: bool = False,
+) -> pd.Series | tuple[pd.Series, pd.Series]:
     """Return a histogram of group sizes, optionally counting the NULL group.
 
     The result is indexed by group size; each value is the number of groups
     having that size. With ``normalize=True``, values are proportions of groups.
+
+    With ``return_group_sizes=True``, also return the size of each individual
+    group, indexed by its group identifier.
+
+    Returns
+    -------
+    pd.Series
+        Group size distribution.
+    tuple[pd.Series, pd.Series]
+        Group size distribution and individual group sizes, when
+        ``return_group_sizes=True``.
     """
-    group_sizes = get_group_sizes(
-        df,
-        group_column,
-        include_null_group=include_null_group,
+    if group_column not in df.columns:
+        raise KeyError(group_column)
+
+    group_sizes = (
+        df.groupby(
+            group_column,
+            dropna=not include_null_group,
+            sort=False,
+            observed=True,
+        )
+        .size()
+        .rename("group_size")
     )
 
     if group_sizes.empty:
-        dtype = float if normalize else "int64"
-        return pd.Series(
-            dtype=dtype,
-            name="group_count",
+        distribution = pd.Series(
+            dtype=float if normalize else "int64",
+            name="group_proportion" if normalize else "group_count",
             index=pd.Index([], name="group_size"),
         )
+    else:
+        distribution = group_sizes.value_counts(sort=False).sort_index()
+        distribution.index.name = "group_size"
+        distribution.name = "group_count"
 
-    distribution = group_sizes.value_counts(sort=False).sort_index()
-    distribution.index.name = "group_size"
-    distribution.name = "group_count"
+        if normalize:
+            distribution = distribution.astype(float) / float(distribution.sum())
+            distribution.name = "group_proportion"
 
-    if normalize:
-        distribution = distribution.astype(float) / float(distribution.sum())
-        distribution.name = "group_proportion"
+    if return_group_sizes:
+        return distribution, group_sizes
 
     return distribution
 
@@ -781,41 +751,3 @@ def get_referential_integrity(
     if denominator == 0:
         return None
     return float(matched / denominator)
-
-
-def get_inclusion_dependency(
-    source_df: pd.DataFrame,
-    source_columns: Hashable | Sequence[Hashable],
-    target_df: pd.DataFrame,
-    target_columns: Hashable | Sequence[Hashable],
-    null_policy: str = "ignore",
-) -> bool:
-    """Check whether distinct source key values are included in target keys.
-
-    This implements the (possibly composite) inclusion dependency
-    source[source_columns] subset-of target[target_columns]. Unlike
-    :func:`get_referential_integrity`, this is an unweighted set-containment
-    check: duplicates do not affect the result. The columns on both sides must
-    have equal arity and corresponding values must be comparable.
-
-    NULL policies are the same as for :func:`get_referential_integrity`. With
-    ``'ignore'`` (default), incomplete source/target key rows are omitted.
-    With ``'unmatched'``, any incomplete source key makes the dependency false.
-    With ``'match'``, NULL components are compared as ordinary sentinel values.
-    With ``'raise'``, NULLs in either key cause an error.
-    """
-    source_cols = _normalize_key_columns(source_columns)
-    target_cols = _normalize_key_columns(target_columns)
-    if len(source_cols) != len(target_cols):
-        raise ValueError("source_columns and target_columns must have equal lengths")
-    for column in source_cols:
-        _require_column(source_df, column)
-    for column in target_cols:
-        _require_column(target_df, column)
-
-    sentinel = object()
-    target_keys, _ = _key_tuples(target_df, target_cols, null_policy, sentinel)
-    source_keys, source_valid = _key_tuples(source_df, source_cols, null_policy, sentinel)
-    if null_policy == "unmatched" and not source_valid.all():
-        return False
-    return set(source_keys).issubset(set(target_keys))
